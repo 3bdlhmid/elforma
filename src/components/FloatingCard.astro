@@ -1,0 +1,26 @@
+---
+/**
+ * Tilted, floating product-UI card used to layer mockups over the hero
+ * and feature focal blocks.
+ */
+interface Props {
+  rotate?: number;
+  tone?: 'surface' | 'cream' | 'ink';
+  class?: string;
+}
+
+const { rotate = 0, tone = 'surface', class: className = '' } = Astro.props;
+
+const tones: Record<string, string> = {
+  surface: 'bg-surface text-ink border-ink/10',
+  cream: 'bg-canvas text-ink border-ink/10',
+  ink: 'bg-ink text-white border-white/10',
+};
+---
+
+<div
+  class:list={['rounded-2xl border p-3.5 shadow-soft', tones[tone], className]}
+  style={`transform: rotate(${rotate}deg)`}
+>
+  <slot />
+</div>

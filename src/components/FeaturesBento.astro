@@ -30,12 +30,8 @@ const exercises = [
 ];
 ---
 
-<section id="features" class="relative overflow-hidden py-20 sm:py-24 lg:py-28">
-  <div aria-hidden="true" class="pointer-events-none absolute inset-0">
-    <div class="absolute -start-24 top-24 size-72 rounded-full bg-orange-200/40 blur-3xl"></div>
-    <div class="absolute -end-24 bottom-20 size-80 rounded-full bg-orange-500/10 blur-3xl"></div>
-  </div>
-  <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+<section id="features" class="relative overflow-hidden py-16 sm:py-20 lg:py-24">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
     <div class="reveal max-w-3xl">
       <SectionHeading
         eyebrow="features.eyebrow"
@@ -45,34 +41,34 @@ const exercises = [
       />
     </div>
 
-    <div class="mt-12 grid gap-4 sm:gap-5 lg:mt-16 lg:grid-cols-6">
+    <div class="mt-12 grid gap-5 lg:mt-16 lg:grid-cols-6">
       <!-- 1. Client profile -->
-      <article class="reveal group flex flex-col overflow-hidden rounded-[1.5rem] border border-stone-200/90 bg-surface p-5 shadow-card transition duration-300 hover:-translate-y-1 hover:border-orange-300 hover:shadow-soft sm:p-6 lg:col-span-3">
+      <article class="reveal group flex flex-col rounded-[1.75rem] border border-ink/10 bg-surface p-5 shadow-card transition duration-500 hover:-translate-y-1.5 hover:shadow-soft sm:p-6 lg:col-span-3 lg:rotate-[-0.7deg]">
         <div class="flex items-start gap-3">
-          <span class="grid size-10 shrink-0 place-items-center rounded-xl bg-orange-500/25 text-ink">
+          <span class="grid size-10 shrink-0 place-items-center rounded-2xl bg-accent-yellow text-ink">
             <UserRound class="size-5" />
           </span>
           <div>
-            <h3 class="text-base font-bold text-ink sm:text-lg" data-i18n="features.cards.0.title">{t('features.cards.0.title')}</h3>
-            <p class="mt-1 text-sm leading-6 text-muted" data-i18n="features.cards.0.desc">{t('features.cards.0.desc')}</p>
+            <h3 class="font-display text-lg font-extrabold leading-tight text-ink" data-i18n="features.cards.0.title">{t('features.cards.0.title')}</h3>
+            <p class="mt-1.5 text-sm leading-6 text-muted" data-i18n="features.cards.0.desc">{t('features.cards.0.desc')}</p>
           </div>
         </div>
 
-        <div class="mt-5 rounded-2xl border border-stone-200/90 bg-canvas p-3.5">
+        <div class="mt-5 rounded-2xl bg-canvas p-3.5">
           <div class="flex items-center justify-between gap-2">
             <div class="flex items-center gap-2.5">
-              <span class="grid size-9 place-items-center rounded-full bg-gradient-to-br from-ink to-stone-600 text-[11px] font-bold text-orange-500" data-i18n="features.cards.0.avatar">{t('features.cards.0.avatar')}</span>
+              <span class="grid size-9 place-items-center rounded-full bg-ink text-[11px] font-bold text-accent-yellow" data-i18n="features.cards.0.avatar">{t('features.cards.0.avatar')}</span>
               <div>
                 <p class="text-xs font-bold text-ink" data-i18n="features.cards.0.name">{t('features.cards.0.name')}</p>
                 <p class="text-[10px] text-muted" data-i18n="features.cards.0.goal">{t('features.cards.0.goal')}</p>
               </div>
             </div>
-            <span class="rounded-full bg-orange-100 px-2 py-0.5 text-[9px] font-bold text-orange-700" data-i18n="features.cards.0.checkin">{t('features.cards.0.checkin')}</span>
+            <span class="rounded-full bg-accent-amber px-2.5 py-1 text-[9px] font-bold uppercase tracking-wider text-ink" data-i18n="features.cards.0.checkin">{t('features.cards.0.checkin')}</span>
           </div>
 
           <div class="mt-2.5 flex flex-wrap gap-1.5">
             {[0, 1, 2].map((index) => (
-              <span class="rounded-full border border-stone-200/90 bg-white px-2 py-0.5 text-[9px] font-medium text-muted">
+              <span class="rounded-full bg-surface px-2.5 py-1 text-[9px] font-medium text-muted">
                 <span data-i18n={`features.cards.0.chips.${index}`}>{t(`features.cards.0.chips.${index}`)}</span>
               </span>
             ))}
@@ -84,113 +80,115 @@ const exercises = [
               { label: 'features.cards.0.fat', value: '18', unit: '%' },
               { label: 'features.cards.0.adherence', value: '92', unit: '%' },
             ].map((stat) => (
-              <div class="rounded-xl border border-stone-200/90 bg-white p-2">
+              <div class="rounded-xl bg-surface p-2.5">
                 <p class="text-[8px] font-medium text-muted" data-i18n={stat.label}>{t(stat.label)}</p>
-                <p class="nums mt-0.5 text-sm font-bold text-ink">{stat.value}<span class="text-[8px] font-semibold text-muted"> {stat.unit}</span></p>
+                <p class="nums mt-0.5 text-sm font-extrabold text-ink">
+                  {stat.value}<span class="text-[8px] font-semibold text-muted"> {stat.unit}</span>
+                </p>
               </div>
             ))}
           </div>
 
           <div class="mt-2 grid grid-cols-2 gap-2">
-            <div class="rounded-xl border border-stone-200/90 bg-gradient-to-b from-stone-100 to-white p-2.5">
+            <div class="rounded-xl bg-surface p-2.5">
               <p class="text-[8px] font-medium text-muted" data-i18n="features.cards.0.before">{t('features.cards.0.before')}</p>
-              <p class="nums mt-1 text-lg font-bold leading-none text-stone-400">24.4%</p>
-              <div class="mt-2 h-1 rounded-full bg-stone-200"><div class="h-full w-4/5 rounded-full bg-stone-300"></div></div>
+              <p class="nums mt-1 text-lg font-extrabold leading-none text-ink/30">24.4%</p>
+              <div class="mt-2 h-1 rounded-full bg-ink/10"><div class="h-full w-4/5 rounded-full bg-ink/25"></div></div>
             </div>
-            <div class="relative rounded-xl border border-orange-700/25 bg-gradient-to-b from-orange-700/10 to-white p-2.5">
+            <div class="relative rounded-xl bg-accent-orange/12 p-2.5">
               <p class="text-[8px] font-medium text-muted" data-i18n="features.cards.0.after">{t('features.cards.0.after')}</p>
-              <p class="nums mt-1 text-lg font-bold leading-none text-orange-700">18.0%</p>
-              <div class="mt-2 h-1 rounded-full bg-orange-700/15"><div class="h-full w-3/5 rounded-full bg-orange-700"></div></div>
-              <span class="nums absolute -top-2 end-2 rounded-full bg-ink px-1.5 py-0.5 text-[8px] font-bold text-orange-500" data-i18n="features.cards.0.delta">{t('features.cards.0.delta')}</span>
+              <p class="nums mt-1 text-lg font-extrabold leading-none text-accent-orange">18.0%</p>
+              <div class="mt-2 h-1 rounded-full bg-accent-orange/20"><div class="h-full w-3/5 rounded-full bg-accent-orange"></div></div>
+              <span class="nums absolute -top-2 end-2 rounded-full bg-ink px-1.5 py-0.5 text-[8px] font-bold text-accent-amber" data-i18n="features.cards.0.delta">{t('features.cards.0.delta')}</span>
             </div>
           </div>
         </div>
       </article>
 
       <!-- 2. Smart plan builder -->
-      <article class="reveal group flex flex-col overflow-hidden rounded-[1.5rem] border border-stone-200/90 bg-surface p-5 shadow-card transition duration-300 hover:-translate-y-1 hover:border-orange-300 hover:shadow-soft sm:p-6 lg:col-span-3" style="--reveal-delay: 80ms">
+      <article class="reveal group flex flex-col rounded-[1.75rem] border border-ink/10 bg-surface p-5 shadow-card transition duration-500 hover:-translate-y-1.5 hover:shadow-soft sm:p-6 lg:col-span-3 lg:rotate-[0.7deg]" style="--reveal-delay: 80ms">
         <div class="flex items-start gap-3">
-          <span class="grid size-10 shrink-0 place-items-center rounded-xl bg-orange-700/10 text-orange-700">
+          <span class="grid size-10 shrink-0 place-items-center rounded-2xl bg-accent-orange text-ink">
             <ClipboardList class="size-5" />
           </span>
           <div>
-            <h3 class="text-base font-bold text-ink sm:text-lg" data-i18n="features.cards.1.title">{t('features.cards.1.title')}</h3>
-            <p class="mt-1 text-sm leading-6 text-muted" data-i18n="features.cards.1.desc">{t('features.cards.1.desc')}</p>
+            <h3 class="font-display text-lg font-extrabold leading-tight text-ink" data-i18n="features.cards.1.title">{t('features.cards.1.title')}</h3>
+            <p class="mt-1.5 text-sm leading-6 text-muted" data-i18n="features.cards.1.desc">{t('features.cards.1.desc')}</p>
           </div>
         </div>
 
         <div class="mt-5 grid flex-1 gap-2.5 sm:grid-cols-[1.15fr_0.85fr]">
-          <div class="rounded-2xl border border-stone-200/90 bg-canvas p-3">
+          <div class="rounded-2xl bg-canvas p-3">
             <div class="flex items-center justify-between gap-2">
               <p class="text-[11px] font-bold text-ink" data-i18n="features.cards.1.planName">{t('features.cards.1.planName')}</p>
-              <span class="rounded-full bg-orange-500/30 px-2 py-0.5 text-[8px] font-bold text-ink">PRO</span>
+              <span class="rounded-full bg-accent-yellow px-2 py-0.5 text-[8px] font-bold uppercase tracking-wider text-ink">PRO</span>
             </div>
             <div class="mt-2.5 space-y-1.5">
               {exercises.map((exercise) => (
-                <div class="flex items-center gap-2 rounded-lg border border-stone-200/90 bg-white px-2 py-1.5">
-                  <GripVertical class="size-3 shrink-0 text-stone-300" />
+                <div class="flex items-center gap-2 rounded-xl bg-surface px-2 py-2">
+                  <GripVertical class="size-3 shrink-0 text-ink/20" />
                   <span class="flex-1 truncate text-[10px] font-medium text-ink" data-i18n={`features.cards.1.rows.${exercise.name}`}>{t(`features.cards.1.rows.${exercise.name}`)}</span>
                   <span class="nums shrink-0 text-[9px] font-semibold text-muted">{exercise.sets}</span>
-                  <Check class="size-3 shrink-0 text-orange-700" />
+                  <Check class="size-3 shrink-0 text-accent-rust" stroke-width={3} />
                 </div>
               ))}
             </div>
-            <button type="button" class="mt-2 flex w-full items-center justify-center gap-1 rounded-lg border border-dashed border-stone-300 bg-white py-1.5 text-[9px] font-semibold text-muted">
+            <button type="button" class="mt-2 flex w-full items-center justify-center gap-1 rounded-xl border border-dashed border-ink/15 py-2 text-[9px] font-semibold text-muted transition hover:border-ink/30 hover:text-ink">
               <Plus class="size-3" />
               <span data-i18n="features.cards.1.add">{t('features.cards.1.add')}</span>
             </button>
           </div>
 
-          <div class="flex flex-col items-center justify-center rounded-2xl border border-stone-200/90 bg-canvas p-3">
+          <div class="flex flex-col items-center justify-center rounded-2xl bg-canvas p-3">
             <p class="self-start text-[9px] font-semibold text-muted" data-i18n="features.cards.1.macros">{t('features.cards.1.macros')}</p>
             <div class="relative mt-1 grid place-items-center">
               <svg viewBox="0 0 120 120" class="size-[92px] -rotate-90" aria-hidden="true">
-                <circle cx="60" cy="60" r="48" fill="none" stroke="#E7E5E4" stroke-width="10"></circle>
-                <circle cx="60" cy="60" r="48" fill="none" stroke="#EA580C" stroke-width="10" stroke-linecap="round" stroke-dasharray="301.6" stroke-dashoffset="70"></circle>
-                <circle cx="60" cy="60" r="48" fill="none" stroke="#F97316" stroke-width="10" stroke-linecap="round" stroke-dasharray="301.6" stroke-dashoffset="210"></circle>
+                <circle cx="60" cy="60" r="48" fill="none" stroke="#E5DDD0" stroke-width="10"></circle>
+                <circle cx="60" cy="60" r="48" fill="none" stroke="#FF7A00" stroke-width="10" stroke-linecap="round" stroke-dasharray="301.6" stroke-dashoffset="70"></circle>
+                <circle cx="60" cy="60" r="48" fill="none" stroke="#FFC83D" stroke-width="10" stroke-linecap="round" stroke-dasharray="301.6" stroke-dashoffset="210"></circle>
               </svg>
               <div class="absolute text-center">
-                <p class="nums text-base font-bold leading-none text-ink">2,450</p>
+                <p class="nums text-base font-extrabold leading-none text-ink">2,450</p>
                 <p class="mt-0.5 text-[8px] text-muted" data-i18n="hero.app.kcal">{t('hero.app.kcal')}</p>
               </div>
             </div>
             <div class="mt-1 w-full space-y-1">
-              <p class="flex items-center gap-1.5 text-[8px] text-muted"><span class="size-1.5 rounded-full bg-orange-700"></span><span class="nums" data-i18n="features.cards.1.protein">{t('features.cards.1.protein')}</span></p>
-              <p class="flex items-center gap-1.5 text-[8px] text-muted"><span class="size-1.5 rounded-full bg-orange-500"></span><span class="nums" data-i18n="features.cards.1.carbs">{t('features.cards.1.carbs')}</span></p>
-              <p class="flex items-center gap-1.5 text-[8px] text-muted"><span class="size-1.5 rounded-full bg-orange-700"></span><span class="nums" data-i18n="features.cards.1.fat">{t('features.cards.1.fat')}</span></p>
+              <p class="flex items-center gap-1.5 text-[8px] text-muted"><span class="size-1.5 rounded-full bg-accent-orange"></span><span class="nums" data-i18n="features.cards.1.protein">{t('features.cards.1.protein')}</span></p>
+              <p class="flex items-center gap-1.5 text-[8px] text-muted"><span class="size-1.5 rounded-full bg-accent-yellow"></span><span class="nums" data-i18n="features.cards.1.carbs">{t('features.cards.1.carbs')}</span></p>
+              <p class="flex items-center gap-1.5 text-[8px] text-muted"><span class="size-1.5 rounded-full bg-accent-rust"></span><span class="nums" data-i18n="features.cards.1.fat">{t('features.cards.1.fat')}</span></p>
             </div>
           </div>
         </div>
       </article>
 
       <!-- 3. Adherence -->
-      <article class="reveal group flex flex-col overflow-hidden rounded-[1.5rem] border border-stone-200/90 bg-surface p-5 shadow-card transition duration-300 hover:-translate-y-1 hover:border-orange-300 hover:shadow-soft sm:p-6 lg:col-span-2">
+      <article class="reveal group flex flex-col rounded-[1.75rem] bg-canvas p-5 shadow-card transition duration-500 hover:-translate-y-1.5 hover:shadow-soft sm:p-6 lg:col-span-2">
         <div class="flex items-start gap-3">
-          <span class="grid size-10 shrink-0 place-items-center rounded-xl bg-orange-100 text-orange-700">
+          <span class="grid size-10 shrink-0 place-items-center rounded-2xl bg-surface text-ink shadow-sm">
             <Activity class="size-5" />
           </span>
           <div>
-            <h3 class="text-base font-bold text-ink" data-i18n="features.cards.2.title">{t('features.cards.2.title')}</h3>
-            <p class="mt-1 text-sm leading-6 text-muted" data-i18n="features.cards.2.desc">{t('features.cards.2.desc')}</p>
+            <h3 class="font-display text-base font-extrabold leading-tight text-ink" data-i18n="features.cards.2.title">{t('features.cards.2.title')}</h3>
+            <p class="mt-1.5 text-sm leading-6 text-muted" data-i18n="features.cards.2.desc">{t('features.cards.2.desc')}</p>
           </div>
         </div>
 
-        <div class="mt-5 flex flex-1 flex-col justify-end rounded-2xl border border-stone-200/90 bg-canvas p-3">
+        <div class="mt-5 flex flex-1 flex-col justify-end rounded-2xl bg-surface p-3">
           <div class="flex items-center justify-between">
             <p class="text-[9px] font-semibold text-muted" data-i18n="features.cards.2.chart">{t('features.cards.2.chart')}</p>
-            <span class="nums inline-flex items-center gap-0.5 text-[9px] font-bold text-orange-700"><TrendingUp class="size-2.5" /> +12%</span>
+            <span class="nums inline-flex items-center gap-0.5 text-[9px] font-bold text-accent-orange"><TrendingUp class="size-2.5" /> +12%</span>
           </div>
           <div class="mt-2.5 flex h-16 items-end gap-1.5">
             {adherenceBars.map((height, index) => (
-              <div class:list={['flex-1 rounded-t-[3px] transition-colors', index === adherenceBars.length - 2 ? 'bg-orange-500' : 'bg-stone-300 hover:bg-orange-200']} style={`height: ${height}%`} />
+              <div class:list={['flex-1 rounded-t-[3px]', index === adherenceBars.length - 2 ? 'bg-accent-orange' : 'bg-ink/10']} style={`height: ${height}%`} />
             ))}
           </div>
-          <div class="mt-3 rounded-xl border border-orange-200 bg-orange-100/80 p-2">
-            <p class="flex items-start gap-1.5 text-[9px] font-medium leading-4 text-orange-900">
+          <div class="mt-3 rounded-xl bg-accent-rust/10 p-2.5">
+            <p class="flex items-start gap-1.5 text-[9px] font-medium leading-4 text-ink">
               <Bell class="mt-0.5 size-2.5 shrink-0" />
               <span data-i18n="features.cards.2.alert">{t('features.cards.2.alert')}</span>
             </p>
-            <button type="button" class="mt-1.5 w-full rounded-md bg-orange-700 py-1 text-[8px] font-bold text-white transition hover:bg-orange-900 focus-visible:ring-2 focus-visible:ring-orange-500 focus-visible:ring-offset-1">
+            <button type="button" class="mt-2 w-full rounded-full bg-ink py-1.5 text-[8px] font-bold uppercase tracking-wider text-accent-yellow transition hover:bg-ink/85 focus-visible:ring-2 focus-visible:ring-accent-orange focus-visible:ring-offset-1">
               <span data-i18n="features.cards.2.action">{t('features.cards.2.action')}</span>
             </button>
           </div>
@@ -198,44 +196,44 @@ const exercises = [
       </article>
 
       <!-- 4. Trainee app -->
-      <article class="reveal group flex flex-col overflow-hidden rounded-[1.5rem] border border-stone-200/90 bg-surface p-5 shadow-card transition duration-300 hover:-translate-y-1 hover:border-orange-300 hover:shadow-soft sm:p-6 lg:col-span-2" style="--reveal-delay: 80ms">
+      <article class="reveal group flex flex-col rounded-[1.75rem] border border-ink/10 bg-surface p-5 shadow-card transition duration-500 hover:-translate-y-1.5 hover:shadow-soft sm:p-6 lg:col-span-2" style="--reveal-delay: 80ms">
         <div class="flex items-start gap-3">
-          <span class="grid size-10 shrink-0 place-items-center rounded-xl bg-ink text-orange-500">
+          <span class="grid size-10 shrink-0 place-items-center rounded-2xl bg-ink text-accent-yellow">
             <Smartphone class="size-5" />
           </span>
           <div>
-            <h3 class="text-base font-bold text-ink" data-i18n="features.cards.3.title">{t('features.cards.3.title')}</h3>
-            <p class="mt-1 text-sm leading-6 text-muted" data-i18n="features.cards.3.desc">{t('features.cards.3.desc')}</p>
-            <span class="mt-2 inline-flex w-fit items-center gap-1.5 rounded-full border border-stone-200/90 bg-canvas px-2.5 py-1 text-[9px] font-bold text-ink">
-              <Smartphone class="size-2.5 text-orange-700" />
+            <h3 class="font-display text-base font-extrabold leading-tight text-ink" data-i18n="features.cards.3.title">{t('features.cards.3.title')}</h3>
+            <p class="mt-1.5 text-sm leading-6 text-muted" data-i18n="features.cards.3.desc">{t('features.cards.3.desc')}</p>
+            <span class="mt-2 inline-flex w-fit items-center gap-1.5 rounded-full bg-canvas px-2.5 py-1 text-[9px] font-bold text-ink">
+              <Smartphone class="size-2.5 text-accent-orange" />
               <span data-i18n="features.cards.3.product">{t('features.cards.3.product')}</span>
             </span>
           </div>
         </div>
 
-        <div class="mt-5 flex flex-1 items-end justify-center rounded-2xl border border-stone-200/90 bg-canvas p-3">
-          <div class="w-full max-w-[210px] rounded-[1.4rem] border-[4px] border-ink bg-ink p-0.5 shadow-lg">
-            <div class="rounded-[1.1rem] bg-white p-3">
+        <div class="mt-5 flex flex-1 items-end justify-center rounded-2xl bg-canvas p-3">
+          <div class="w-full max-w-[210px] rounded-[1.4rem] bg-ink p-1 shadow-lg">
+            <div class="rounded-[1.15rem] bg-surface p-3">
               <div class="flex items-center justify-between">
                 <p class="text-[9px] font-bold text-ink" data-i18n="hero.app.greeting">{t('hero.app.greeting')}</p>
-                <span class="size-1.5 rounded-full bg-orange-700"></span>
+                <span class="size-1.5 rounded-full bg-accent-rust"></span>
               </div>
-              <div class="mt-2.5 rounded-xl bg-ink p-2.5 text-white">
-                <p class="text-[8px] font-bold" data-i18n="features.cards.3.workout">{t('features.cards.3.workout')}</p>
-                <p class="mt-0.5 text-[7px] text-white/60 nums" data-i18n="features.cards.3.done">{t('features.cards.3.done')}</p>
-                <div class="mt-1.5 h-1 rounded-full bg-white/15"><div class="h-full w-1/2 rounded-full bg-orange-500"></div></div>
+              <div class="mt-2.5 rounded-xl bg-ink p-2.5">
+                <p class="text-[8px] font-bold text-accent-yellow" data-i18n="features.cards.3.workout">{t('features.cards.3.workout')}</p>
+                <p class="nums mt-0.5 text-[7px] text-white/55" data-i18n="features.cards.3.done">{t('features.cards.3.done')}</p>
+                <div class="mt-1.5 h-1 rounded-full bg-white/15"><div class="h-full w-1/2 rounded-full bg-accent-orange"></div></div>
               </div>
               <div class="mt-2 grid grid-cols-2 gap-1.5">
-                <div class="rounded-lg border border-stone-200/90 bg-canvas p-2">
+                <div class="rounded-lg bg-canvas p-2">
                   <p class="text-[6px] text-muted" data-i18n="features.cards.3.todayWeight">{t('features.cards.3.todayWeight')}</p>
-                  <p class="nums mt-0.5 text-[10px] font-bold text-ink" data-i18n="features.cards.3.weightValue">{t('features.cards.3.weightValue')}</p>
+                  <p class="nums mt-0.5 text-[10px] font-extrabold text-ink" data-i18n="features.cards.3.weightValue">{t('features.cards.3.weightValue')}</p>
                 </div>
-                <div class="flex flex-col items-center justify-center rounded-lg bg-orange-700 p-2 text-white">
+                <div class="flex flex-col items-center justify-center rounded-lg bg-accent-orange p-2 text-ink">
                   <Plus class="size-3" />
                   <p class="mt-0.5 text-center text-[6px] font-semibold leading-tight" data-i18n="features.cards.3.logMeal">{t('features.cards.3.logMeal')}</p>
                 </div>
               </div>
-              <div class="mt-1.5 flex items-center justify-center gap-1 rounded-lg bg-orange-500 py-1 text-[7px] font-bold text-ink shadow-sm">
+              <div class="mt-1.5 flex items-center justify-center gap-1 rounded-lg bg-accent-yellow py-1 text-[7px] font-bold text-ink">
                 <Check class="size-2.5" stroke-width={3} />
                 <span data-i18n="hero.app.checked">{t('hero.app.checked')}</span>
               </div>
@@ -245,38 +243,38 @@ const exercises = [
       </article>
 
       <!-- 5. Payments -->
-      <article class="reveal group flex flex-col overflow-hidden rounded-[1.5rem] border border-stone-200/90 bg-surface p-5 shadow-card transition duration-300 hover:-translate-y-1 hover:border-orange-300 hover:shadow-soft sm:p-6 lg:col-span-2" style="--reveal-delay: 160ms">
+      <article class="reveal group flex flex-col rounded-[1.75rem] bg-canvas p-5 shadow-card transition duration-500 hover:-translate-y-1.5 hover:shadow-soft sm:p-6 lg:col-span-2" style="--reveal-delay: 160ms">
         <div class="flex items-start gap-3">
-          <span class="grid size-10 shrink-0 place-items-center rounded-xl bg-orange-100 text-orange-700">
+          <span class="grid size-10 shrink-0 place-items-center rounded-2xl bg-surface text-ink shadow-sm">
             <Wallet class="size-5" />
           </span>
           <div>
-            <h3 class="text-base font-bold text-ink" data-i18n="features.cards.4.title">{t('features.cards.4.title')}</h3>
-            <p class="mt-1 text-sm leading-6 text-muted" data-i18n="features.cards.4.desc">{t('features.cards.4.desc')}</p>
-            <span class="mt-2 inline-flex w-fit items-center gap-1.5 rounded-full border border-stone-200/90 bg-canvas px-2.5 py-1 text-[9px] font-bold text-ink">
-              <Wallet class="size-2.5 text-orange-700" />
+            <h3 class="font-display text-base font-extrabold leading-tight text-ink" data-i18n="features.cards.4.title">{t('features.cards.4.title')}</h3>
+            <p class="mt-1.5 text-sm leading-6 text-muted" data-i18n="features.cards.4.desc">{t('features.cards.4.desc')}</p>
+            <span class="mt-2 inline-flex w-fit items-center gap-1.5 rounded-full bg-surface px-2.5 py-1 text-[9px] font-bold text-ink">
+              <Wallet class="size-2.5 text-accent-orange" />
               <span data-i18n="features.cards.4.product">{t('features.cards.4.product')}</span>
             </span>
           </div>
         </div>
 
-        <div class="mt-5 flex flex-1 flex-col justify-end rounded-2xl border border-stone-200/90 bg-canvas p-3">
+        <div class="mt-5 flex flex-1 flex-col justify-end rounded-2xl bg-surface p-3">
           <div class="flex items-center justify-between">
             <p class="text-[9px] font-semibold text-muted" data-i18n="features.cards.4.ledger">{t('features.cards.4.ledger')}</p>
-            <CreditCard class="size-3 text-muted" />
+            <CreditCard class="size-3 text-ink/35" />
           </div>
           <div class="mt-2 space-y-1.5">
             {ledger.map((row) => (
-              <div class="flex items-center gap-2 rounded-lg border border-stone-200/90 bg-white px-2 py-1.5">
-                <span class="grid size-5 shrink-0 place-items-center rounded-full bg-stone-100 text-[7px] font-bold text-ink">
+              <div class="flex items-center gap-2 rounded-xl bg-canvas px-2 py-2">
+                <span class="grid size-5 shrink-0 place-items-center rounded-full bg-ink text-[7px] font-bold text-accent-yellow">
                   {row.name === 0 ? 'A' : row.name === 1 ? 'S' : 'M'}
                 </span>
                 <span class="flex-1 truncate text-[9px] font-medium text-ink" data-i18n={`features.cards.4.names.${row.name}`}>{t(`features.cards.4.names.${row.name}`)}</span>
                 <span class="nums text-[9px] font-bold text-ink">{row.amount}</span>
                 <span
                   class:list={[
-                    'rounded-full px-1.5 py-0.5 text-[7px] font-bold',
-                    row.status === 'paid' ? 'bg-orange-100 text-orange-700' : 'border border-orange-200 bg-white text-orange-900',
+                    'rounded-full px-1.5 py-0.5 text-[7px] font-bold uppercase tracking-wider',
+                    row.status === 'paid' ? 'bg-accent-amber/40 text-ink' : 'bg-accent-yellow/50 text-ink',
                   ]}
                   data-i18n={`features.cards.4.${row.status}`}
                 >
@@ -285,47 +283,47 @@ const exercises = [
               </div>
             ))}
           </div>
-          <div class="mt-2.5 flex items-center justify-between rounded-lg border border-orange-200 bg-orange-100/70 px-2.5 py-2 text-ink">
-            <span class="text-[8px] text-muted" data-i18n="features.cards.4.total">{t('features.cards.4.total')}</span>
-            <span class="nums text-xs font-bold text-orange-900">48,500 <span class="text-[7px] text-orange-900/70" data-i18n="common.egp">{t('common.egp')}</span></span>
+          <div class="mt-2.5 flex items-center justify-between rounded-xl bg-ink px-2.5 py-2">
+            <span class="text-[8px] text-white/55" data-i18n="features.cards.4.total">{t('features.cards.4.total')}</span>
+            <span class="nums text-xs font-extrabold text-accent-yellow">48,500 <span class="text-[7px] text-white/50" data-i18n="common.egp">{t('common.egp')}</span></span>
           </div>
         </div>
       </article>
 
-      <!-- 6. White label -->
-      <article class="reveal group relative overflow-hidden rounded-[1.5rem] border border-stone-200/90 bg-ink p-5 text-white shadow-lift sm:p-7 lg:col-span-6">
-        <div aria-hidden="true" class="pointer-events-none absolute -end-16 -top-24 size-72 rounded-full bg-orange-500/15 blur-3xl"></div>
-        <div class="relative grid items-center gap-6 lg:grid-cols-[0.9fr_1.1fr] lg:gap-10">
+      <!-- 6. White label: orange focal block -->
+      <article class="reveal focal group relative overflow-hidden rounded-[1.75rem] p-5 shadow-glow sm:p-8 lg:col-span-6">
+        <div aria-hidden="true" class="pointer-events-none absolute -end-20 -top-28 size-80 rounded-full bg-white/20 blur-3xl"></div>
+        <div class="relative grid items-center gap-7 lg:grid-cols-[0.92fr_1.08fr] lg:gap-12">
           <div>
-            <span class="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1 text-[10px] font-semibold text-orange-500">
+            <span class="eyebrow inline-flex items-center gap-2 rounded-full bg-ink px-3 py-1.5 text-[9px] text-accent-yellow">
               <Palette class="size-3" />
               WHITE-LABEL
             </span>
-            <h3 class="mt-3 text-xl font-bold text-white sm:text-2xl" data-i18n="features.cards.5.title">{t('features.cards.5.title')}</h3>
-            <p class="mt-2 max-w-md text-sm leading-6 text-white/60" data-i18n="features.cards.5.desc">{t('features.cards.5.desc')}</p>
-            <div class="mt-4 flex items-center gap-2">
-              <span class="size-6 rounded-full bg-orange-500 ring-2 ring-white/20"></span>
-              <span class="size-6 rounded-full bg-orange-700 ring-2 ring-white/20"></span>
-              <span class="size-6 rounded-full bg-orange-700 ring-2 ring-white/20"></span>
-              <span class="size-6 rounded-full bg-white ring-2 ring-white/20"></span>
-              <span class="ms-1 text-[10px] text-white/55" data-i18n="features.cards.5.palette">{t('features.cards.5.palette')}</span>
+            <h3 class="mt-4 font-display text-2xl font-extrabold leading-tight text-ink sm:text-3xl" data-i18n="features.cards.5.title">{t('features.cards.5.title')}</h3>
+            <p class="mt-3 max-w-md text-sm leading-7 text-ink/70" data-i18n="features.cards.5.desc">{t('features.cards.5.desc')}</p>
+            <div class="mt-5 flex items-center gap-2">
+              <span class="size-7 rounded-full bg-ink ring-2 ring-white/40"></span>
+              <span class="size-7 rounded-full bg-accent-yellow ring-2 ring-white/40"></span>
+              <span class="size-7 rounded-full bg-accent-rust ring-2 ring-white/40"></span>
+              <span class="size-7 rounded-full bg-surface ring-2 ring-white/40"></span>
+              <span class="ms-1 text-[10px] font-semibold text-ink/60" data-i18n="features.cards.5.palette">{t('features.cards.5.palette')}</span>
             </div>
           </div>
 
-          <div class="rounded-2xl border border-white/10 bg-white/[0.06] p-3 backdrop-blur sm:p-4">
-            <div class="flex items-center gap-2 rounded-xl border border-white/10 bg-ink/60 px-3 py-2">
-              <Globe class="size-3.5 text-orange-500" />
-              <span class="nums flex-1 text-[10px] text-white/70" data-i18n="features.cards.5.domain">{t('features.cards.5.domain')}</span>
-              <span class="rounded-full bg-orange-500/15 px-2 py-0.5 text-[8px] font-bold text-orange-500" data-i18n="features.cards.5.enabled">{t('features.cards.5.enabled')}</span>
+          <div class="rounded-2xl bg-surface/95 p-3.5 shadow-soft sm:p-4">
+            <div class="flex items-center gap-2 rounded-xl bg-canvas px-3 py-2.5">
+              <Globe class="size-3.5 text-accent-orange" />
+              <span class="nums flex-1 text-[10px] text-ink/70" data-i18n="features.cards.5.domain">{t('features.cards.5.domain')}</span>
+              <span class="rounded-full bg-accent-amber px-2 py-0.5 text-[8px] font-bold uppercase tracking-wider text-ink" data-i18n="features.cards.5.enabled">{t('features.cards.5.enabled')}</span>
             </div>
             <div class="mt-2.5 space-y-1.5">
               {[0, 1, 2].map((index) => (
-                <div class="flex items-center justify-between gap-2 rounded-lg bg-white/[0.06] px-3 py-2">
-                  <span class="text-[10px] text-white/70" data-i18n={`features.cards.5.${['customDomain', 'appBrand', 'landing'][index]}`}>
+                <div class="flex items-center justify-between gap-2 rounded-xl bg-canvas px-3 py-2.5">
+                  <span class="text-[10px] font-medium text-ink/70" data-i18n={`features.cards.5.${['customDomain', 'appBrand', 'landing'][index]}`}>
                     {t(`features.cards.5.${['customDomain', 'appBrand', 'landing'][index]}`)}
                   </span>
-                  <span class="flex h-4 w-7 items-center rounded-full bg-orange-500 p-0.5">
-                    <span class="ms-auto size-3 rounded-full bg-ink"></span>
+                  <span class="flex h-4 w-7 items-center rounded-full bg-ink p-0.5">
+                    <span class="ms-auto size-3 rounded-full bg-accent-yellow"></span>
                   </span>
                 </div>
               ))}

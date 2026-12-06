@@ -9,29 +9,29 @@ const ctaChips = content.faq.cta.chips;
 const successSteps = content.trial.successSteps;
 ---
 
-<section id="faq" class="relative overflow-hidden py-20 sm:py-24 lg:py-28">
+<section id="faq" class="relative overflow-hidden py-16 sm:py-20 lg:py-24">
   <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-    <div class="grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-14">
+    <div class="grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
       <div class="reveal lg:sticky lg:top-28 lg:self-start">
         <SectionHeading eyebrow="faq.eyebrow" title="faq.title" subtitle="faq.subtitle" align="start" />
-        <div class="mt-6 inline-flex items-center gap-2 rounded-full border border-stone-200/90 bg-white px-3.5 py-2 text-xs font-medium text-muted">
-          <ShieldCheck class="size-4 text-orange-700" />
-          <span class="nums">256-bit SSL</span>
-          <span class="h-3 w-px bg-stone-200"></span>
+        <div class="mt-7 inline-flex items-center gap-2 rounded-full bg-surface px-4 py-2.5 text-xs font-medium text-muted">
+          <ShieldCheck class="size-4 text-accent-rust" />
+          <span class="nums font-semibold text-ink">256-bit SSL</span>
+          <span class="h-3 w-px bg-ink/15"></span>
           <span data-i18n="pricing.baselineItems.3">{t('pricing.baselineItems.3')}</span>
         </div>
       </div>
 
       <div class="reveal" style="--reveal-delay: 100ms">
         {faqItems.map((_, index) => (
-          <details class="group border-b border-stone-200/90 first:border-t" open={index === 0}>
-            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 py-5 focus-visible:ring-2 focus-visible:ring-orange-500 focus-visible:ring-offset-2">
+          <details class="group border-b border-ink/10 first:border-t" open={index === 0}>
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 py-5 focus-visible:rounded-lg">
               <span class="text-sm font-semibold leading-6 text-ink sm:text-base" data-i18n={`faq.items.${index}.q`}>{t(`faq.items.${index}.q`)}</span>
-              <span class="grid size-7 shrink-0 place-items-center rounded-full border border-stone-200/90 bg-white text-muted transition group-open:border-orange-700 group-open:bg-orange-700 group-open:text-white">
+              <span class="grid size-8 shrink-0 place-items-center rounded-full border border-ink/15 text-ink transition group-open:border-transparent group-open:bg-accent-yellow">
                 <Plus class="size-3.5 transition-transform duration-300 group-open:rotate-45" />
               </span>
             </summary>
-            <div class="pb-5 pe-10 text-sm leading-7 text-muted">
+            <div class="pb-5 pe-12 text-sm leading-7 text-muted">
               <span data-i18n={`faq.items.${index}.a`}>{t(`faq.items.${index}.a`)}</span>
             </div>
           </details>
@@ -39,45 +39,40 @@ const successSteps = content.trial.successSteps;
       </div>
     </div>
 
-    <div class="reveal relative mt-16 overflow-hidden rounded-[2rem] border border-orange-200/20 bg-ink px-5 py-10 text-white shadow-lift ring-1 ring-white/5 sm:px-9 sm:py-12 lg:mt-20 lg:px-14 lg:py-14">
+    <div class="reveal relative mt-16 overflow-hidden rounded-[2rem] bg-ink px-5 py-10 text-white shadow-lift sm:px-9 sm:py-12 lg:mt-20 lg:px-14 lg:py-14">
       <div aria-hidden="true" class="pointer-events-none absolute inset-0">
-        <div class="absolute -end-24 -top-24 size-80 rounded-full bg-orange-500/20 blur-3xl"></div>
-        <div class="absolute -bottom-24 start-1/4 size-72 rounded-full bg-orange-700/25 blur-3xl"></div>
-        <div class="absolute inset-0 opacity-[0.06] bg-[linear-gradient(to_right,#fff_1px,transparent_1px),linear-gradient(to_bottom,#fff_1px,transparent_1px)] bg-[size:40px_40px]"></div>
+        <div class="absolute -end-24 -top-24 size-80 rounded-[45%] bg-accent-orange/25 blur-3xl"></div>
+        <div class="absolute -bottom-24 start-1/4 size-72 rounded-[45%] bg-accent-yellow/15 blur-3xl"></div>
       </div>
 
       <div class="relative grid items-center gap-10 lg:grid-cols-[1.1fr_0.9fr]">
         <div>
-          <span class="inline-flex items-center gap-2 rounded-full border border-orange-500/30 bg-orange-500/10 px-3.5 py-1.5 text-xs font-semibold text-orange-500">
-            <Sparkles class="size-3.5" />
+          <span class="eyebrow inline-flex items-center gap-2 rounded-full bg-accent-amber px-3.5 py-1.5 text-[9px] text-ink">
+            <Sparkles class="size-3" />
             <span data-i18n="faq.cta.badge">{t('faq.cta.badge')}</span>
           </span>
-          <h2 class="mt-5 max-w-xl text-balance text-3xl font-bold leading-[1.2] text-white sm:text-4xl lg:text-[2.9rem]">
+          <h2 class="display mt-5 max-w-xl text-balance text-[2rem] text-white sm:text-[2.6rem] lg:text-[2.9rem]">
             <span data-i18n="faq.cta.title">{t('faq.cta.title')}</span>
           </h2>
           <p class="mt-4 max-w-lg text-sm leading-7 text-white/60 sm:text-base">
             <span data-i18n="faq.cta.sub">{t('faq.cta.sub')}</span>
           </p>
 
-          <div class="mt-7 flex flex-col items-start gap-3 sm:flex-row sm:items-center">
-            <button
-              type="button"
-              data-open-modal="trial"
-              class="group inline-flex items-center justify-center gap-2.5 rounded-full bg-orange-500 px-6 py-3.5 text-sm font-bold text-ink shadow-[0_18px_40px_-16px_rgba(249,115,22,0.8)] transition hover:-translate-y-0.5 hover:bg-orange-600 focus-visible:ring-2 focus-visible:ring-orange-500 focus-visible:ring-offset-2 focus-visible:ring-offset-ink sm:text-base"
-            >
+          <div class="mt-8 flex flex-col items-start gap-4 sm:flex-row sm:items-center">
+            <button type="button" data-open-modal="trial" class="pill pill-yellow group px-7 py-4">
               <span data-i18n="faq.cta.cta">{t('faq.cta.cta')}</span>
               <ArrowLeft class="size-4 transition-transform group-hover:-translate-x-1 ltr:rotate-180" />
             </button>
-            <p class="flex items-center gap-1.5 text-xs text-white/60">
-              <Check class="size-3.5 text-orange-500" />
+            <p class="flex items-center gap-1.5 text-xs text-white/55">
+              <Check class="size-3.5 text-accent-amber" stroke-width={3} />
               <span data-i18n="faq.cta.note">{t('faq.cta.note')}</span>
             </p>
           </div>
 
-          <div class="mt-6 flex flex-wrap gap-2">
+          <div class="mt-7 flex flex-wrap gap-2">
             {ctaChips.map((_, index) => (
-              <span class="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-[10px] font-medium text-white/60">
-                <Check class="size-3 text-orange-500" />
+              <span class="inline-flex items-center gap-1.5 rounded-full bg-white/[0.07] px-3 py-1.5 text-[10px] font-medium text-white/65">
+                <Check class="size-3 text-accent-amber" stroke-width={3} />
                 <span data-i18n={`faq.cta.chips.${index}`}>{t(`faq.cta.chips.${index}`)}</span>
               </span>
             ))}
@@ -85,44 +80,43 @@ const successSteps = content.trial.successSteps;
         </div>
 
         <div class="relative mx-auto w-full max-w-sm">
-          <div aria-hidden="true" class="absolute -inset-4 rounded-[2rem] bg-orange-500/10 blur-2xl"></div>
-          <div class="relative rounded-3xl border border-white/10 bg-white/[0.07] p-5 backdrop-blur">
+          <div class="relative rotate-[-2deg] rounded-[1.75rem] bg-surface p-5 shadow-lift">
             <div class="flex items-center justify-between">
-              <span class="flex items-center gap-2 text-[10px] font-semibold tracking-widest text-white/60">
-                <span class="grid size-6 place-items-center rounded-md bg-orange-500 text-[9px] font-bold text-ink">E</span>
+              <span class="eyebrow flex items-center gap-2 text-[9px] text-ink/45">
+                <span class="grid size-6 place-items-center rounded-md bg-ink font-display text-[11px] font-extrabold text-accent-yellow">e</span>
                 ELFORMA
               </span>
-              <span class="rounded-full bg-white/10 px-2 py-0.5 text-[9px] font-medium text-orange-500 nums" data-i18n="trial.daysLeft">{t('trial.daysLeft')}</span>
+              <span class="nums rounded-full bg-accent-yellow px-2.5 py-1 text-[9px] font-bold text-ink" data-i18n="trial.daysLeft">{t('trial.daysLeft')}</span>
             </div>
 
             <div class="mt-5 flex items-center gap-3">
-              <span class="grid size-12 place-items-center rounded-full bg-orange-500 text-ink shadow-[0_0_0_6px_rgba(234,88,12,0.12)]">
+              <span class="grid size-12 place-items-center rounded-full bg-accent-amber text-ink">
                 <Check class="size-6" stroke-width={3} />
               </span>
               <div>
-                <p class="text-sm font-bold text-white" data-i18n="trial.ready">{t('trial.ready')}</p>
-                <p class="mt-0.5 text-[10px] text-white/55" data-i18n="trial.eyebrow">{t('trial.eyebrow')}</p>
+                <p class="font-display text-base font-extrabold text-ink" data-i18n="trial.ready">{t('trial.ready')}</p>
+                <p class="mt-0.5 text-[10px] text-muted" data-i18n="trial.eyebrow">{t('trial.eyebrow')}</p>
               </div>
             </div>
 
-            <div class="mt-5 h-1.5 overflow-hidden rounded-full bg-white/10">
-              <div class="h-full w-full rounded-full bg-gradient-to-r from-orange-500 to-orange-700"></div>
+            <div class="mt-5 h-1.5 overflow-hidden rounded-full bg-ink/10">
+              <div class="focal h-full w-full rounded-full"></div>
             </div>
 
             <ul class="mt-4 space-y-2">
               {successSteps.map((_, index) => (
-                <li class="flex items-center gap-2 text-[11px] text-white/60">
-                  <span class="grid size-4 shrink-0 place-items-center rounded-full bg-white/10">
-                    <Check class="size-2.5 text-orange-500" />
+                <li class="flex items-center gap-2 text-[11px] text-muted">
+                  <span class="grid size-4 shrink-0 place-items-center rounded-full bg-canvas">
+                    <Check class="size-2.5 text-accent-orange" stroke-width={3} />
                   </span>
                   <span data-i18n={`trial.successSteps.${index}`}>{t(`trial.successSteps.${index}`)}</span>
                 </li>
               ))}
             </ul>
 
-            <div class="mt-5 flex items-center justify-between rounded-xl bg-white/5 px-3 py-2 text-[10px] text-white/55">
+            <div class="mt-5 flex items-center justify-between rounded-xl bg-canvas px-3 py-2.5 text-[10px] text-muted">
               <span data-i18n="common.ctaNote">{t('common.ctaNote')}</span>
-              <span class="size-1.5 rounded-full bg-orange-700 animate-pulse-dot"></span>
+              <span class="size-1.5 rounded-full bg-accent-orange animate-pulse-dot"></span>
             </div>
           </div>
         </div>

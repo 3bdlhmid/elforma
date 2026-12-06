@@ -1,0 +1,77 @@
+---
+/**
+ * Organic, hand-brushed ink accents.
+ * Strokes inherit `currentColor`, so colour + opacity come from the parent
+ * (e.g. `text-ink/10`, `text-accent-yellow/40`).
+ */
+interface Props {
+  variant?: 'zebra' | 'brush' | 'arc';
+  class?: string;
+}
+
+const { variant = 'zebra', class: className = '' } = Astro.props;
+
+const zebraBands = [
+  { d: 'M6 92c62-52 124-52 184-10s124 40 204-16', width: 26 },
+  { d: 'M2 142c62-52 124-52 184-10s124 40 204-16', width: 12 },
+  { d: 'M8 194c62-52 124-52 184-10s124 40 204-16', width: 22 },
+  { d: 'M4 246c62-52 124-52 184-10s124 40 204-16', width: 10 },
+  { d: 'M10 300c62-52 124-52 184-10s124 40 204-16', width: 18 },
+];
+
+const brushStrokes = [
+  { d: 'M18 40c58 34 96 78 118 132', width: 30 },
+  { d: 'M70 22c52 42 84 92 100 150', width: 14 },
+  { d: 'M124 12c44 48 68 104 76 168', width: 24 },
+  { d: 'M178 20c32 52 48 110 50 176', width: 9 },
+];
+---
+
+{variant === 'zebra' && (
+  <svg viewBox="0 0 400 360" fill="none" aria-hidden="true" class={className}>
+    {zebraBands.map((band) => (
+      <path
+        d={band.d}
+        stroke="currentColor"
+        stroke-width={band.width}
+        stroke-linecap="round"
+      />
+    ))}
+  </svg>
+)}
+
+{variant === 'brush' && (
+  <svg viewBox="0 0 240 230" fill="none" aria-hidden="true" class={className}>
+    {brushStrokes.map((stroke) => (
+      <path
+        d={stroke.d}
+        stroke="currentColor"
+        stroke-width={stroke.width}
+        stroke-linecap="round"
+      />
+    ))}
+  </svg>
+)}
+
+{variant === 'arc' && (
+  <svg viewBox="0 0 300 300" fill="none" aria-hidden="true" class={className}>
+    <path
+      d="M150 24a126 126 0 1 1-89 215"
+      stroke="currentColor"
+      stroke-width="22"
+      stroke-linecap="round"
+    />
+    <path
+      d="M150 62a88 88 0 1 0 62 150"
+      stroke="currentColor"
+      stroke-width="10"
+      stroke-linecap="round"
+    />
+    <path
+      d="M150 96a54 54 0 1 1-38 92"
+      stroke="currentColor"
+      stroke-width="16"
+      stroke-linecap="round"
+    />
+  </svg>
+)}

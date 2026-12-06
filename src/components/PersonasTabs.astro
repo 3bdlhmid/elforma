@@ -8,115 +8,118 @@ const tabCount = 4;
 const itemCount = 4;
 const rowCount = 3;
 const rowStyles = [
-  'bg-orange-700/10 text-orange-700',
-  'bg-orange-500/40 text-ink',
-  'bg-orange-100 text-orange-700',
+  'bg-ink text-accent-yellow',
+  'bg-accent-yellow text-ink',
+  'bg-accent-orange text-ink',
 ];
 ---
 
-<section class="relative overflow-hidden border-y border-stone-200/90 bg-white py-20 sm:py-24 lg:py-28">
-  <div aria-hidden="true" class="pointer-events-none absolute -start-32 top-24 size-80 rounded-full bg-orange-500/10 blur-3xl"></div>
-  <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-    <div class="reveal">
-      <SectionHeading eyebrow="personas.eyebrow" title="personas.title" subtitle="personas.subtitle" />
-    </div>
+<section class="relative py-6 sm:py-8">
+  <div class="mx-auto max-w-7xl px-3 sm:px-6 lg:px-8">
+    <div class="sheet relative overflow-hidden rounded-[36px] px-5 py-14 sm:px-9 sm:py-16 lg:px-12 lg:py-20">
+      <div aria-hidden="true" class="pointer-events-none absolute -start-32 top-24 size-80 rounded-[45%] bg-accent-orange/10 blur-3xl"></div>
 
-    <div data-tabs class="reveal mt-10 lg:mt-12">
-      <div class="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4 pb-2 sm:mx-0 sm:justify-center sm:px-0" role="tablist" aria-label="Coach types">
-        {Array.from({ length: tabCount }).map((_, index) => {
-          const Icon = tabIcons[index];
-          return (
-            <button
-              type="button"
-              role="tab"
-              id={`persona-tab-${index}`}
-              aria-controls={`persona-panel-${index}`}
-              aria-selected={index === 0 ? 'true' : 'false'}
-              tabindex={index === 0 ? 0 : -1}
-              data-tab-target={`persona-${index}`}
-              data-active={index === 0 ? 'true' : 'false'}
-              class="inline-flex shrink-0 items-center gap-2 rounded-full border border-stone-200/90 bg-white px-4 py-2.5 text-xs font-semibold text-muted transition hover:-translate-y-0.5 hover:border-orange-300 hover:text-ink focus-visible:ring-2 focus-visible:ring-orange-500 focus-visible:ring-offset-2 data-[active=true]:border-orange-700 data-[active=true]:bg-orange-700 data-[active=true]:text-white data-[active=true]:shadow-lg sm:text-sm"
-            >
-              <Icon class="size-4" />
-              <span data-i18n={`personas.tabs.${index}.label`}>{t(`personas.tabs.${index}.label`)}</span>
-            </button>
-          );
-        })}
-      </div>
+      <div class="relative">
+        <SectionHeading eyebrow="personas.eyebrow" title="personas.title" subtitle="personas.subtitle" align="start" />
 
-      <div class="mt-4 rounded-[1.75rem] border border-stone-200/90 bg-canvas p-4 sm:p-6 lg:p-8">
-        {Array.from({ length: tabCount }).map((_, index) => (
-          <div
-            role="tabpanel"
-            id={`persona-panel-${index}`}
-            aria-labelledby={`persona-tab-${index}`}
-            data-tab-panel={`persona-${index}`}
-            hidden={index !== 0}
-            class="grid items-center gap-8 lg:grid-cols-2 lg:gap-12"
-          >
-            <div>
-              <p class="text-xs font-semibold uppercase tracking-wider text-orange-700">
-                <span data-i18n={`personas.tabs.${index}.label`}>{t(`personas.tabs.${index}.label`)}</span>
-              </p>
-              <h3 class="mt-2 text-2xl font-bold leading-tight text-ink sm:text-3xl">
-                <span data-i18n={`personas.tabs.${index}.headline`}>{t(`personas.tabs.${index}.headline`)}</span>
-              </h3>
-              <p class="mt-3 text-sm leading-7 text-muted">
-                <span data-i18n={`personas.tabs.${index}.desc`}>{t(`personas.tabs.${index}.desc`)}</span>
-              </p>
-
-              <ul class="mt-5 space-y-2.5">
-                {Array.from({ length: itemCount }).map((__, item) => (
-                  <li class="flex items-start gap-2.5 text-sm text-ink/80">
-                    <span class="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-orange-500/40 text-ink">
-                      <Check class="size-3" stroke-width={2.5} />
-                    </span>
-                    <span data-i18n={`personas.tabs.${index}.items.${item}`}>{t(`personas.tabs.${index}.items.${item}`)}</span>
-                  </li>
-                ))}
-              </ul>
-
-              <div class="mt-6 inline-flex items-center gap-3 rounded-2xl bg-ink px-4 py-3 text-white">
-                <span class="nums text-2xl font-bold text-orange-500" data-i18n={`personas.tabs.${index}.kpi`}>{t(`personas.tabs.${index}.kpi`)}</span>
-                <span class="max-w-[9rem] text-[11px] leading-tight text-white/60" data-i18n={`personas.tabs.${index}.kpiLabel`}>{t(`personas.tabs.${index}.kpiLabel`)}</span>
-                <TrendingUp class="ms-1 size-4 text-orange-700" />
-              </div>
-            </div>
-
-            <div class="relative">
-              <div aria-hidden="true" class="absolute -inset-3 -z-10 rounded-[2rem] bg-gradient-to-br from-orange-500/15 to-orange-700/10 blur-xl"></div>
-              <div class="rounded-2xl border border-stone-200/90 bg-surface p-4 shadow-card transition duration-300 hover:-translate-y-0.5 hover:border-orange-300 hover:shadow-soft sm:p-5">
-                <div class="flex items-center justify-between gap-2 border-b border-stone-100 pb-3">
-                  <div class="flex items-center gap-2">
-                    <span class="grid size-7 place-items-center rounded-lg bg-ink text-[10px] font-bold text-orange-500">E</span>
-                    <p class="text-xs font-bold text-ink" data-i18n={`personas.tabs.${index}.previewTitle`}>{t(`personas.tabs.${index}.previewTitle`)}</p>
-                  </div>
-                  <Ellipsis class="size-4 text-stone-400" />
-                </div>
-
-                <div class="mt-3 space-y-2">
-                  {Array.from({ length: rowCount }).map((__, row) => (
-                    <div class="flex items-center gap-2.5 rounded-xl border border-stone-200/90 bg-canvas/70 p-2.5">
-                      <span class:list={['grid size-8 shrink-0 place-items-center rounded-full', rowStyles[row]]}>
-                        <UserRound class="size-3.5" />
-                      </span>
-                      <div class="min-w-0 flex-1">
-                        <p class="truncate text-[11px] font-semibold text-ink" data-i18n={`personas.tabs.${index}.previewRows.${row}.name`}>{t(`personas.tabs.${index}.previewRows.${row}.name`)}</p>
-                        <p class="truncate text-[9px] text-muted" data-i18n={`personas.tabs.${index}.previewRows.${row}.meta`}>{t(`personas.tabs.${index}.previewRows.${row}.meta`)}</p>
-                      </div>
-                      <span class="nums shrink-0 rounded-full border border-stone-200/90 bg-white px-2 py-0.5 text-[10px] font-bold text-ink" data-i18n={`personas.tabs.${index}.previewRows.${row}.value`}>{t(`personas.tabs.${index}.previewRows.${row}.value`)}</span>
-                    </div>
-                  ))}
-                </div>
-
-                <div class="mt-3 flex items-center justify-between rounded-xl bg-ink px-3 py-2.5">
-                  <span class="text-[10px] text-white/60" data-i18n={`personas.tabs.${index}.previewFooterLabel`}>{t(`personas.tabs.${index}.previewFooterLabel`)}</span>
-                  <span class="nums text-sm font-bold text-orange-500" data-i18n={`personas.tabs.${index}.previewFooterValue`}>{t(`personas.tabs.${index}.previewFooterValue`)}</span>
-                </div>
-              </div>
-            </div>
+        <div data-tabs class="reveal mt-10">
+          <div class="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4 pb-2 sm:mx-0 sm:px-0" role="tablist" aria-label="Coach types">
+            {Array.from({ length: tabCount }).map((_, index) => {
+              const Icon = tabIcons[index];
+              return (
+                <button
+                  type="button"
+                  role="tab"
+                  id={`persona-tab-${index}`}
+                  aria-controls={`persona-panel-${index}`}
+                  aria-selected={index === 0 ? 'true' : 'false'}
+                  tabindex={index === 0 ? 0 : -1}
+                  data-tab-target={`persona-${index}`}
+                  data-active={index === 0 ? 'true' : 'false'}
+                  class="pill shrink-0 gap-2 border border-ink/12 bg-canvas px-4 py-2.5 text-muted hover:text-ink data-[active=true]:border-transparent data-[active=true]:bg-ink data-[active=true]:text-accent-yellow"
+                >
+                  <Icon class="size-3.5" />
+                  <span data-i18n={`personas.tabs.${index}.label`}>{t(`personas.tabs.${index}.label`)}</span>
+                </button>
+              );
+            })}
           </div>
-        ))}
+
+          <div class="mt-5">
+            {Array.from({ length: tabCount }).map((_, index) => (
+              <div
+                role="tabpanel"
+                id={`persona-panel-${index}`}
+                aria-labelledby={`persona-tab-${index}`}
+                data-tab-panel={`persona-${index}`}
+                hidden={index !== 0}
+                class="grid items-center gap-8 lg:grid-cols-2 lg:gap-14"
+              >
+                <div>
+                  <p class="eyebrow text-accent-orange">
+                    <span data-i18n={`personas.tabs.${index}.label`}>{t(`personas.tabs.${index}.label`)}</span>
+                  </p>
+                  <h3 class="display mt-3 text-[1.7rem] text-ink sm:text-[2.1rem]">
+                    <span data-i18n={`personas.tabs.${index}.headline`}>{t(`personas.tabs.${index}.headline`)}</span>
+                  </h3>
+                  <p class="mt-4 text-sm leading-7 text-muted sm:text-base sm:leading-8">
+                    <span data-i18n={`personas.tabs.${index}.desc`}>{t(`personas.tabs.${index}.desc`)}</span>
+                  </p>
+
+                  <ul class="mt-6 space-y-2.5">
+                    {Array.from({ length: itemCount }).map((__, item) => (
+                      <li class="flex items-start gap-2.5 text-sm text-ink/80">
+                        <span class="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-accent-rust/15 text-accent-rust">
+                          <Check class="size-3" stroke-width={3} />
+                        </span>
+                        <span data-i18n={`personas.tabs.${index}.items.${item}`}>{t(`personas.tabs.${index}.items.${item}`)}</span>
+                      </li>
+                    ))}
+                  </ul>
+
+                  <div class="mt-7 inline-flex items-center gap-3 rounded-2xl bg-ink px-4 py-3.5">
+                    <span class="nums font-display text-2xl font-extrabold text-accent-yellow" data-i18n={`personas.tabs.${index}.kpi`}>{t(`personas.tabs.${index}.kpi`)}</span>
+                    <span class="max-w-[9rem] text-[11px] leading-tight text-white/60" data-i18n={`personas.tabs.${index}.kpiLabel`}>{t(`personas.tabs.${index}.kpiLabel`)}</span>
+                    <TrendingUp class="ms-1 size-4 text-accent-amber" />
+                  </div>
+                </div>
+
+                <div class="relative">
+                  <div aria-hidden="true" class="absolute -inset-3 -z-10 rounded-[2rem] bg-accent-orange/10 blur-xl"></div>
+                  <div class="rounded-2xl border border-ink/10 bg-canvas p-4 shadow-card transition duration-500 hover:-translate-y-1 sm:p-5">
+                    <div class="flex items-center justify-between gap-2 border-b border-ink/[0.08] pb-3">
+                      <div class="flex items-center gap-2">
+                        <span class="grid size-7 place-items-center rounded-lg bg-ink font-display text-[11px] font-extrabold text-accent-yellow">e</span>
+                        <p class="text-xs font-bold text-ink" data-i18n={`personas.tabs.${index}.previewTitle`}>{t(`personas.tabs.${index}.previewTitle`)}</p>
+                      </div>
+                      <Ellipsis class="size-4 text-ink/30" />
+                    </div>
+
+                    <div class="mt-3 space-y-2">
+                      {Array.from({ length: rowCount }).map((__, row) => (
+                        <div class="flex items-center gap-2.5 rounded-xl bg-surface p-2.5">
+                          <span class:list={['grid size-8 shrink-0 place-items-center rounded-full', rowStyles[row]]}>
+                            <UserRound class="size-3.5" />
+                          </span>
+                          <div class="min-w-0 flex-1">
+                            <p class="truncate text-[11px] font-semibold text-ink" data-i18n={`personas.tabs.${index}.previewRows.${row}.name`}>{t(`personas.tabs.${index}.previewRows.${row}.name`)}</p>
+                            <p class="truncate text-[9px] text-muted" data-i18n={`personas.tabs.${index}.previewRows.${row}.meta`}>{t(`personas.tabs.${index}.previewRows.${row}.meta`)}</p>
+                          </div>
+                          <span class="nums shrink-0 rounded-full bg-accent-yellow/50 px-2 py-0.5 text-[10px] font-bold text-ink" data-i18n={`personas.tabs.${index}.previewRows.${row}.value`}>{t(`personas.tabs.${index}.previewRows.${row}.value`)}</span>
+                        </div>
+                      ))}
+                    </div>
+
+                    <div class="mt-3 flex items-center justify-between rounded-xl bg-ink px-3 py-2.5">
+                      <span class="text-[10px] text-white/55" data-i18n={`personas.tabs.${index}.previewFooterLabel`}>{t(`personas.tabs.${index}.previewFooterLabel`)}</span>
+                      <span class="nums text-sm font-extrabold text-accent-yellow" data-i18n={`personas.tabs.${index}.previewFooterValue`}>{t(`personas.tabs.${index}.previewFooterValue`)}</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
       </div>
     </div>
   </div>

@@ -1,33 +1,67 @@
 @import "tailwindcss";
 
 @theme {
-  --color-canvas: #f6f4f0;
-  --color-surface: #ffffff;
-  --color-surface-warm: #fff8f3;
-  --color-ink: #141210;
-  --color-muted: #57534e;
+  /* ── Core brand tokens ─────────────────────────────────────────── */
+  --bg-canvas: #f4efe6;
+  --bg-surface: #ffffff;
+  --ink-primary: #18181b;
+  --ink-muted: #52525b;
+  --accent-orange: #ff7a00;
+  --accent-orange-start: #ff8a00;
+  --accent-orange-end: #ff5e00;
+  --accent-yellow: #ffc83d;
+  --accent-rust: #c2410c;
+  --accent-amber: #f59e0b;
 
-  --color-orange-900: #7c2d12;
-  --color-orange-700: #ea580c;
-  --color-orange-500: #f97316;
-  --color-orange-200: #fed7aa;
-  --color-orange-100: #ffedd5;
+  /* ── Tailwind utility aliases ──────────────────────────────────── */
+  --color-canvas: var(--bg-canvas);
+  --color-surface: var(--bg-surface);
+  --color-surface-warm: #fbf5ea;
+  --color-ink: var(--ink-primary);
+  --color-muted: var(--ink-muted);
 
-  --font-heading: "IBM Plex Sans Arabic", "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
-  --font-body: "Alexandria", "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
-  --font-latin: "Plus Jakarta Sans", "Alexandria", ui-sans-serif, system-ui, sans-serif;
+  --color-accent-orange: var(--accent-orange);
+  --color-accent-yellow: var(--accent-yellow);
+  --color-accent-rust: var(--accent-rust);
+  --color-accent-amber: var(--accent-amber);
 
-  --shadow-soft: 0 24px 60px -28px rgb(20 18 16 / 0.16);
-  --shadow-lift: 0 32px 80px -32px rgb(20 18 16 / 0.22);
-  --shadow-card: 0 12px 36px -12px rgb(20 18 16 / 0.08);
-  --shadow-glow: 0 30px 80px -30px rgb(249 115 22 / 0.28);
+  /* Orange scale remapped onto the new brand orange */
+  --color-orange-100: #ffedd9;
+  --color-orange-200: #ffd9b3;
+  --color-orange-300: #ffc48a;
+  --color-orange-500: var(--accent-orange);
+  --color-orange-600: #f26e00;
+  --color-orange-700: #d95b00;
+  --color-orange-900: #8f3b00;
 
-  --animate-float: float 7s ease-in-out infinite;
+  /* Warm neutrals (replaces the cold default stone scale) */
+  --color-stone-50: #fbf7f0;
+  --color-stone-100: #f1ebe1;
+  --color-stone-200: #e5ddd0;
+  --color-stone-300: #d3c9b9;
+  --color-stone-400: #a69c8c;
+  --color-stone-500: #7a7266;
+  --color-stone-600: #56504a;
+
+  /* ── Typography ───────────────────────────────────────────────── */
+  --font-display: "Fraunces", "IBM Plex Sans Arabic", "Alexandria", ui-serif, Georgia, serif;
+  --font-heading: "Fraunces", "IBM Plex Sans Arabic", "Alexandria", ui-serif, Georgia, serif;
+  --font-body: "Plus Jakarta Sans", "Alexandria", "IBM Plex Sans Arabic", ui-sans-serif, system-ui, sans-serif;
+  --font-latin: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-arabic: "Alexandria", "IBM Plex Sans Arabic", ui-sans-serif, system-ui, sans-serif;
+
+  /* ── Depth ────────────────────────────────────────────────────── */
+  --shadow-card: 0 18px 44px -26px rgb(24 24 27 / 0.22);
+  --shadow-soft: 0 30px 70px -34px rgb(24 24 27 / 0.26);
+  --shadow-lift: 0 44px 96px -40px rgb(24 24 27 / 0.3);
+  --shadow-glow: 0 36px 80px -30px rgb(255 122 0 / 0.45);
+
+  --animate-float: float 8s ease-in-out infinite;
   --animate-pulse-dot: pulse-dot 2.4s ease-in-out infinite;
 
   @keyframes float {
     0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-10px); }
+    50% { transform: translateY(-12px); }
   }
 
   @keyframes pulse-dot {
@@ -49,26 +83,40 @@
   }
 
   body {
-    background-color: var(--color-canvas);
-    color: var(--color-ink);
+    background-color: var(--bg-canvas);
+    color: var(--ink-primary);
     font-family: var(--font-body);
+    font-weight: 400;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
   }
 
-  h1, h2, h3, h4, h5 {
-    font-family: var(--font-heading);
-    font-weight: 700;
-    letter-spacing: -0.02em;
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.04;
+  }
+
+  /* Arabic script needs air: no negative tracking, taller leading */
+  html[lang="ar"] :is(h1, h2, h3, h4, h5, h6, .display) {
+    letter-spacing: 0;
+    line-height: 1.24;
+    font-family: var(--font-arabic);
+  }
+
+  html[lang="ar"] .eyebrow,
+  html[lang="ar"] .pill {
+    letter-spacing: 0;
   }
 
   ::selection {
-    background-color: var(--color-orange-500);
-    color: var(--color-ink);
+    background-color: var(--accent-yellow);
+    color: var(--ink-primary);
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-orange-500);
+    outline: 2px solid var(--accent-orange);
     outline-offset: 3px;
   }
 
@@ -91,7 +139,7 @@
   }
 
   dialog::backdrop {
-    background: rgb(20 18 16 / 0.62);
+    background: rgb(24 24 27 / 0.6);
     backdrop-filter: blur(6px);
   }
 
@@ -105,18 +153,102 @@
   }
 }
 
+@layer components {
+  /* High-character editorial headline */
+  .display {
+    font-family: var(--font-display);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 0.98;
+  }
+
+  /* Uppercase micro label */
+  .eyebrow {
+    font-family: var(--font-body);
+    font-size: 0.75rem;
+    font-weight: 700;
+    line-height: 1.25;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
+    border-radius: 9999px;
+    font-family: var(--font-body);
+    font-size: 0.75rem;
+    font-weight: 700;
+    line-height: 1;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    transition:
+      transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+      background-color 0.25s ease,
+      color 0.25s ease,
+      box-shadow 0.25s ease;
+  }
+
+  .pill:hover {
+    transform: translateY(-2px);
+  }
+
+  .pill-dark {
+    background-color: var(--ink-primary);
+    color: var(--accent-yellow);
+  }
+
+  .pill-dark:hover {
+    background-color: #26262b;
+  }
+
+  .pill-yellow {
+    background-color: var(--accent-yellow);
+    color: var(--ink-primary);
+    box-shadow: 0 18px 36px -20px rgb(255 200 61 / 0.9);
+  }
+
+  .pill-yellow:hover {
+    background-color: #ffd464;
+  }
+
+  .pill-orange {
+    background-color: var(--accent-orange);
+    color: #ffffff;
+    box-shadow: 0 18px 36px -20px rgb(255 122 0 / 0.85);
+  }
+
+  .pill-orange:hover {
+    background-color: var(--accent-orange-end);
+  }
+
+  /* White overlapping sheet */
+  .sheet {
+    background-color: var(--bg-surface);
+  }
+
+  /* Hairline edge used across cards */
+  .edge {
+    border: 1px solid rgb(24 24 27 / 0.1);
+  }
+
+  .edge-dashed {
+    border: 1px dashed rgb(24 24 27 / 0.18);
+  }
+
+  .focal {
+    background-image: linear-gradient(135deg, var(--accent-orange-start) 0%, var(--accent-orange-end) 100%);
+    color: var(--ink-primary);
+  }
+}
+
 @layer utilities {
   .nums {
     font-family: var(--font-latin);
     font-variant-numeric: tabular-nums;
     font-feature-settings: "tnum" 1;
-  }
-
-  .bg-grid {
-    background-image:
-      linear-gradient(to right, rgb(231 229 228 / 0.7) 1px, transparent 1px),
-      linear-gradient(to bottom, rgb(231 229 228 / 0.7) 1px, transparent 1px);
-    background-size: 46px 46px;
   }
 
   .mask-fade {
@@ -135,6 +267,10 @@
 
   .text-balance {
     text-wrap: balance;
+  }
+
+  .text-pretty {
+    text-wrap: pretty;
   }
 }
 

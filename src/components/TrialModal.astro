@@ -8,26 +8,26 @@ const steps = content.trial.successSteps;
 ---
 
 <dialog id="trial-modal" data-modal aria-labelledby="trial-title" class="text-start">
-  <div class="relative max-h-[90dvh] overflow-y-auto rounded-3xl border border-stone-200/90 bg-white shadow-2xl">
-    <div class="h-1.5 w-full bg-gradient-to-r from-orange-500 via-orange-200 to-orange-700"></div>
+  <div class="relative max-h-[90dvh] overflow-y-auto rounded-[1.75rem] bg-surface shadow-2xl">
+    <div class="focal h-2 w-full"></div>
     <button
       type="button"
       data-close-modal
-      class="absolute end-4 top-5 grid size-8 place-items-center rounded-full border border-stone-200/90 bg-white text-muted transition hover:bg-stone-100 hover:text-ink focus-visible:ring-2 focus-visible:ring-orange-500 focus-visible:ring-offset-2"
+      class="absolute end-4 top-6 grid size-8 place-items-center rounded-full border border-ink/15 text-ink/60 transition hover:bg-ink hover:text-accent-yellow"
       aria-label="Close"
     >
       <X class="size-4" />
     </button>
 
-    <div class="p-5 pt-7 sm:p-7">
-      <span class="inline-flex items-center gap-2 rounded-full border border-orange-200 bg-surface-warm px-3 py-1 text-[10px] font-bold text-ink">
-        <span class="size-1.5 rounded-full bg-orange-500"></span>
+    <div class="p-5 pt-7 sm:p-8">
+      <span class="eyebrow inline-flex items-center gap-2 rounded-full bg-accent-yellow px-3 py-1.5 text-[9px] text-ink">
+        <span class="size-1.5 rounded-full bg-ink"></span>
         <span data-i18n="trial.eyebrow">{t('trial.eyebrow')}</span>
       </span>
-      <h2 id="trial-title" class="mt-3 pe-8 text-2xl font-bold text-ink sm:text-3xl">
+      <h2 id="trial-title" class="display mt-4 pe-8 text-[1.7rem] text-ink sm:text-[2.1rem]">
         <span data-i18n="trial.title">{t('trial.title')}</span>
       </h2>
-      <p class="mt-2 max-w-md text-sm leading-6 text-muted">
+      <p class="mt-3 max-w-md text-sm leading-6 text-muted">
         <span data-i18n="trial.sub">{t('trial.sub')}</span>
       </p>
 
@@ -41,7 +41,7 @@ const steps = content.trial.successSteps;
                 name="name"
                 required
                 autocomplete="name"
-                class="mt-1.5 w-full rounded-xl border border-stone-200/90 bg-canvas px-3.5 py-2.5 text-sm text-ink outline-none transition placeholder:text-stone-400 focus:border-orange-700 focus:bg-white focus:ring-2 focus:ring-orange-700/15"
+                class="mt-1.5 w-full rounded-xl border border-ink/15 bg-canvas px-3.5 py-2.5 text-sm text-ink outline-none transition placeholder:text-ink/35 focus:border-ink focus:bg-surface focus:ring-2 focus:ring-accent-yellow"
                 data-i18n-placeholder="trial.namePlaceholder"
                 placeholder={t('trial.namePlaceholder')}
               />
@@ -56,7 +56,7 @@ const steps = content.trial.successSteps;
                 autocomplete="tel"
                 dir="ltr"
                 inputmode="tel"
-                class="mt-1.5 w-full rounded-xl border border-stone-200/90 bg-canvas px-3.5 py-2.5 text-sm text-ink outline-none transition placeholder:text-stone-400 focus:border-orange-700 focus:bg-white focus:ring-2 focus:ring-orange-700/15"
+                class="mt-1.5 w-full rounded-xl border border-ink/15 bg-canvas px-3.5 py-2.5 text-sm text-ink outline-none transition placeholder:text-ink/35 focus:border-ink focus:bg-surface focus:ring-2 focus:ring-accent-yellow"
                 data-i18n-placeholder="trial.phonePlaceholder"
                 placeholder={t('trial.phonePlaceholder')}
               />
@@ -68,7 +68,7 @@ const steps = content.trial.successSteps;
             <select
               name="trainees"
               required
-              class="mt-1.5 w-full appearance-none rounded-xl border border-stone-200/90 bg-canvas px-3.5 py-2.5 text-sm text-ink outline-none transition focus:border-orange-700 focus:bg-white focus:ring-2 focus:ring-orange-700/15"
+              class="mt-1.5 w-full appearance-none rounded-xl border border-ink/15 bg-canvas px-3.5 py-2.5 text-sm text-ink outline-none transition focus:border-ink focus:bg-surface focus:ring-2 focus:ring-accent-yellow"
             >
               {options.map((_, index) => (
                 <option value={['under12', '12to40', 'over40'][index]} data-i18n={`trial.traineeOptions.${index}`}>
@@ -78,26 +78,23 @@ const steps = content.trial.successSteps;
             </select>
           </label>
 
-          <button
-            type="submit"
-            class="group inline-flex w-full items-center justify-center gap-2 rounded-full bg-orange-700 px-5 py-3.5 text-sm font-semibold text-white shadow-[0_16px_34px_-14px_rgba(234,88,12,0.9)] transition hover:bg-orange-900 focus-visible:ring-2 focus-visible:ring-orange-500 focus-visible:ring-offset-2"
-          >
+          <button type="submit" class="pill pill-yellow group w-full px-5 py-3.5">
             <span data-i18n="trial.submit">{t('trial.submit')}</span>
             <ArrowLeft class="size-4 transition-transform group-hover:-translate-x-0.5 ltr:rotate-180" />
           </button>
         </form>
 
-        <p class="mt-3 flex items-center justify-center gap-1.5 text-center text-[10px] leading-5 text-stone-400">
-          <ShieldCheck class="size-3.5 shrink-0 text-orange-700" />
+        <p class="mt-3 flex items-center justify-center gap-1.5 text-center text-[10px] leading-5 text-ink/45">
+          <ShieldCheck class="size-3.5 shrink-0 text-accent-rust" />
           <span data-i18n="trial.disclaimer">{t('trial.disclaimer')}</span>
         </p>
       </div>
 
       <div data-trial-success hidden class="mt-6 text-center">
-        <span class="mx-auto grid size-16 place-items-center rounded-full bg-orange-500 text-ink shadow-[0_0_0_8px_rgba(249,115,22,0.18)]">
+        <span class="mx-auto grid size-16 place-items-center rounded-full bg-accent-amber text-ink">
           <Check class="size-8" stroke-width={3} />
         </span>
-        <h3 class="mt-5 text-xl font-bold text-ink sm:text-2xl">
+        <h3 class="display mt-5 text-xl text-ink sm:text-2xl">
           <span data-i18n="trial.successTitle">{t('trial.successTitle')}</span>
         </h3>
         <p class="mx-auto mt-2 max-w-sm text-sm leading-6 text-muted">
@@ -106,18 +103,14 @@ const steps = content.trial.successSteps;
 
         <ol class="mt-6 grid gap-2 text-start sm:grid-cols-3">
           {steps.map((_, index) => (
-            <li class="flex items-center gap-2 rounded-xl border border-stone-200/90 bg-canvas p-2.5">
-              <span class="nums grid size-6 shrink-0 place-items-center rounded-full bg-ink text-[10px] font-bold text-orange-500">{index + 1}</span>
+            <li class="flex items-center gap-2 rounded-xl bg-canvas p-2.5">
+              <span class="nums grid size-6 shrink-0 place-items-center rounded-full bg-ink text-[10px] font-bold text-accent-yellow">{index + 1}</span>
               <span class="text-[10px] font-medium leading-tight text-muted" data-i18n={`trial.successSteps.${index}`}>{t(`trial.successSteps.${index}`)}</span>
             </li>
           ))}
         </ol>
 
-        <button
-          type="button"
-          data-close-modal
-          class="mt-6 inline-flex items-center justify-center rounded-full bg-ink px-6 py-3 text-sm font-semibold text-white transition hover:bg-stone-800"
-        >
+        <button type="button" data-close-modal class="pill pill-dark mt-6 px-6 py-3">
           <span data-i18n="trial.successCta">{t('trial.successCta')}</span>
         </button>
       </div>

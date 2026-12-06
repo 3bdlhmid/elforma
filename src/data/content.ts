@@ -50,6 +50,9 @@ export const content = {
 
   hero: {
     badge: b('منصة إدارة التدريب رقم #1 للكباتن والمدربين العرب', '#1 coaching platform for Arab coaches'),
+    eyebrow: b('نهج جديد في عالم اللياقة', 'New approach to fitness'),
+    joinBadge: b('انضم للفورمة ونتائج بلا حدود.', 'Join Elforma for untamed results.'),
+    kicker: b('كل شغلك في مكان واحد', 'Your whole business, one place'),
     titleLead: b('بطّل تدير تدريبك من على ', 'Stop running your coaching from '),
     titleAccent: b('واتساب وشيتات إكسيل.', 'WhatsApp and Excel sheets.'),
     sub: b(
@@ -85,6 +88,17 @@ export const content = {
       progress: b('3 من 6 تمارين', '3 of 6 exercises'),
       kcal: b('سعرة', 'kcal'),
     },
+  },
+
+  intro: {
+    tag: b('#الفورمة', '#ELFORMA'),
+    mission: b(
+      'الفورمة بُنيت للمدرب العربي اللي عايز يبني شغل حقيقي: متدربين مبسوطين، خطط دقيقة، وتحصيل مظبوط. من غير واتساب فوضى ولا شيتات إكسيل.',
+      'Elforma is built for the coach who wants a real business: happy clients, precise plans, and clean payments. No WhatsApp chaos, no Excel sheets.'
+    ),
+    heading: b('منصة واحدة... تحوّل طريقة شغلك بالكامل.', 'One platform that rewrites how you coach.'),
+    note: b('مصممة للمدربين العرب — عربي كامل، وبأسعار بالجنيه.', 'Built for Arab coaches — fully Arabic, priced in EGP.'),
+    cutoutLabel: b('جاهز للانطلاق', 'Ready to launch'),
   },
 
   pain: {
