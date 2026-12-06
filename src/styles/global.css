@@ -244,33 +244,12 @@
   }
 
   /* ── F-inspired shape language ──────────────────────────────────
-     The mark is built from notched, stepped arms, so focal surfaces
-     take one diagonal cut on their top-end corner. The cut is painted
-     by a masked background layer instead of clip-path on the card, so
-     the card keeps its border-radius, glow and overlaid badges.
-     `html[dir='rtl']` mirrors the cut to the opposite corner.
+     The mark's arms are echoed only by small, crisp geometric accents:
+     a two-corner badge and a stepped rule. Focal surfaces themselves
+     stay smoothly and fully rounded — no diagonal cuts, corner
+     notches or clipping masks — so titles, mockups and badges always
+     keep even padding to the card edge.
   ──────────────────────────────────────────────────────────────── */
-
-  .f-card-cut {
-    --f-notch: 3.75rem;
-    position: relative;
-    isolation: isolate;
-    background-image: none;
-  }
-
-  .f-card-cut::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    border-radius: inherit;
-    background-image: linear-gradient(135deg, var(--accent-orange-start) 0%, var(--accent-orange-end) 100%);
-    mask-image: linear-gradient(to bottom left, transparent 0 var(--f-notch), #000 var(--f-notch));
-  }
-
-  html[dir='rtl'] .f-card-cut::before {
-    mask-image: linear-gradient(to bottom right, transparent 0 var(--f-notch), #000 var(--f-notch));
-  }
 
   /* Logical corners: mirrors with direction, never with a physical side. */
   .f-badge-cut {
@@ -297,11 +276,6 @@
     font-family: var(--font-latin);
     font-variant-numeric: tabular-nums;
     font-feature-settings: "tnum" 1;
-  }
-
-  .mask-fade {
-    mask-image: radial-gradient(ellipse 70% 65% at 50% 40%, black 30%, transparent 78%);
-    -webkit-mask-image: radial-gradient(ellipse 70% 65% at 50% 40%, black 30%, transparent 78%);
   }
 
   .no-scrollbar {
