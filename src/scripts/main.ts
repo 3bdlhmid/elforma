@@ -31,12 +31,14 @@ function applyLanguage(lang: Locale): void {
     btn.setAttribute('aria-pressed', String(active));
   });
 
-  document.title = t('meta.title', lang);
+  document.title = t(document.body.dataset.pageTitle || 'meta.title', lang);
   try {
     localStorage.setItem('elforma-lang', lang);
   } catch {
     /* storage can be unavailable in private mode */
   }
+
+  syncBrandPreview();
 }
 
 const initialLang: Locale = root.dataset.lang === 'en' ? 'en' : 'ar';
@@ -148,14 +150,12 @@ if (pricingRoot) {
 /* Modals                                                              */
 /* ------------------------------------------------------------------ */
 
-const trialForm = document.querySelector<HTMLFormElement>('[data-trial-form]');
-const trialFormWrap = document.querySelector<HTMLElement>('[data-trial-form-wrap]');
-const trialSuccess = document.querySelector<HTMLElement>('[data-trial-success]');
-
 function resetTrial(): void {
-  trialForm?.reset();
-  trialFormWrap?.classList.remove('hidden');
-  if (trialSuccess) trialSuccess.hidden = true;
+  document.querySelectorAll<HTMLFormElement>('[data-trial-form]').forEach((form) => form.reset());
+  document.querySelectorAll<HTMLElement>('[data-trial-form-wrap]').forEach((wrap) => wrap.classList.remove('hidden'));
+  document.querySelectorAll<HTMLElement>('[data-trial-success]').forEach((el) => {
+    el.hidden = true;
+  });
 }
 
 function openModal(name: string): void {
@@ -193,12 +193,48 @@ document.querySelectorAll<HTMLDialogElement>('dialog[data-modal]').forEach((dial
   });
 });
 
-trialForm?.addEventListener('submit', (event) => {
-  event.preventDefault();
-  if (!trialForm.reportValidity()) return;
-  trialFormWrap?.classList.add('hidden');
-  if (trialSuccess) trialSuccess.hidden = false;
+/* Works for the trial dialog and for the dedicated /trial page form alike. */
+document.querySelectorAll<HTMLFormElement>('[data-trial-form]').forEach((form) => {
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    if (!form.reportValidity()) return;
+
+    const wrap = form.closest<HTMLElement>('[data-trial-form-wrap]');
+    const scope = wrap?.parentElement ?? document;
+    const success = scope.querySelector<HTMLElement>('[data-trial-success]');
+
+    wrap?.classList.add('hidden');
+    if (success) success.hidden = false;
+  });
 });
+
+/* ------------------------------------------------------------------ */
+/* Live brand preview (trial page)                                     */
+/* ------------------------------------------------------------------ */
+
+function syncBrandPreview(): void {
+  const input = document.querySelector<HTMLInputElement>('[data-brand-input]');
+  if (!input) return;
+
+  const isEnglish = document.documentElement.lang === 'en';
+  const fallback = isEnglish
+    ? input.dataset.brandFallbackEn ?? 'Your brand'
+    : input.dataset.brandFallback ?? 'Elforma';
+  const label = input.value.trim() || fallback;
+
+  document.querySelectorAll<HTMLElement>('[data-brand-output]').forEach((output) => {
+    output.textContent = label;
+  });
+
+  const initial = document.querySelector<HTMLElement>('[data-brand-initial]');
+  if (initial) initial.textContent = (label.match(/[\p{L}\p{N}]/u)?.[0] ?? 'E').toUpperCase();
+}
+
+document.querySelectorAll<HTMLInputElement>('[data-brand-input]').forEach((input) => {
+  input.addEventListener('input', syncBrandPreview);
+});
+
+syncBrandPreview();
 
 /* ------------------------------------------------------------------ */
 /* Scroll reveal                                                       */

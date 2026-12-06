@@ -1,0 +1,542 @@
+---
+import {
+  ArrowLeft,
+  Bell,
+  Check,
+  ClipboardList,
+  Globe,
+  Palette,
+  Smartphone,
+  Sparkles,
+  UserRound,
+  Wallet,
+} from '@lucide/astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+import PageHero from '../components/PageHero.astro';
+import OrganicStrokes from '../components/OrganicStrokes.astro';
+import { t } from '../lib/i18n';
+import { routes } from '../lib/routes';
+import { content } from '../data/content';
+
+const page = content.featuresPage;
+const pillars = page.pillars;
+const pillarIcons = [UserRound, ClipboardList, Wallet, Smartphone];
+const sets = ['4 × 10', '4 × 12', '3 × 15'];
+---
+
+<BaseLayout
+  title="المميزات | الفورمة"
+  titleKey="featuresPage.metaTitle"
+  description={t('featuresPage.metaDescription')}
+>
+  <Navbar />
+
+  <main id="main">
+    <PageHero
+      eyebrow="featuresPage.eyebrow"
+      title="featuresPage.title"
+      subtitle="featuresPage.subtitle"
+      badge="featuresPage.badge"
+      index={t('featuresPage.index')}
+    />
+
+    <section class="relative">
+      <div class="mx-auto max-w-7xl px-4 pb-10 sm:px-6 lg:px-8">
+        {pillars.map((pillar, index) => {
+          const Icon = pillarIcons[index] ?? UserRound;
+          const flipped = index % 2 === 1;
+
+          /* Narrow one mock shape per pillar so nested callbacks stay type-safe. */
+          const mock = pillar.mock;
+          const profile = mock.kind === 'profile' ? mock : null;
+          const plan = mock.kind === 'plan' ? mock : null;
+          const billing = mock.kind === 'billing' ? mock : null;
+          const brand = mock.kind === 'brand' ? mock : null;
+
+          const profileMetrics = profile ? profile.metrics : [];
+          const planRows = plan ? plan.rows : [];
+          const planMacros = plan ? plan.macros : [];
+          const planMacroValues = plan ? plan.macroValues : [];
+          const billingRows = billing ? billing.rows : [];
+
+          return (
+            <article class="relative border-t border-ink/10 py-12 first:border-t-0 first:pt-2 sm:py-16 lg:py-20">
+              <span
+                aria-hidden="true"
+                class="nums pointer-events-none absolute -top-6 end-0 hidden select-none font-display text-[7rem] font-extrabold leading-none text-ink/[0.06] lg:block"
+              >
+                {String(index + 1).padStart(2, '0')}
+              </span>
+
+              <div class:list={['grid items-center gap-10 lg:grid-cols-[1.02fr_0.98fr] lg:gap-16']}>
+                <div class:list={['reveal', flipped ? 'lg:order-2' : '']}>
+                  <div class="flex items-start gap-3.5">
+                    <span class="grid size-11 shrink-0 place-items-center rounded-2xl bg-ink text-accent-yellow">
+                      <Icon class="size-5" />
+                    </span>
+                    <div>
+                      <p class="eyebrow text-[9px] text-ink/45" data-i18n={`featuresPage.pillars.${index}.label`}>
+                        {t(`featuresPage.pillars.${index}.label`)}
+                      </p>
+                      <h2
+                        class="mt-1.5 font-display text-2xl font-extrabold leading-tight text-ink sm:text-[1.85rem]"
+                        data-i18n={`featuresPage.pillars.${index}.title`}
+                      >
+                        {t(`featuresPage.pillars.${index}.title`)}
+                      </h2>
+                    </div>
+                  </div>
+
+                  <p
+                    class="mt-4 max-w-md text-sm leading-7 text-muted sm:text-base sm:leading-8"
+                    data-i18n={`featuresPage.pillars.${index}.desc`}
+                  >
+                    {t(`featuresPage.pillars.${index}.desc`)}
+                  </p>
+
+                  <ul class="mt-6 space-y-2.5">
+                    {pillar.bullets.map((_, bulletIndex) => (
+                      <li class="flex items-start gap-2.5 text-sm leading-6 text-ink/75">
+                        <span class="mt-0.5 grid size-[1.125rem] shrink-0 place-items-center rounded-full bg-accent-amber/40 text-ink">
+                          <Check class="size-3" stroke-width={3} />
+                        </span>
+                        <span data-i18n={`featuresPage.pillars.${index}.bullets.${bulletIndex}`}>
+                          {t(`featuresPage.pillars.${index}.bullets.${bulletIndex}`)}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div
+                  class:list={['reveal relative', flipped ? 'lg:order-1' : '']}
+                  style={`--reveal-delay: ${index * 60}ms`}
+                >
+                  {index === 0 && profile && (
+                    <div class="relative mx-auto max-w-[420px] lg:mx-0">
+                      <OrganicStrokes
+                        variant="arc"
+                        class="pointer-events-none absolute -end-10 -top-12 w-32 text-accent-orange/25"
+                      />
+                      <div class="rounded-[1.75rem] border border-ink/10 bg-surface p-4 shadow-lift sm:p-5 lg:rotate-[-1.4deg]">
+                        <div class="flex items-center justify-between gap-2">
+                          <div class="flex items-center gap-2.5">
+                            <span class="grid size-10 shrink-0 place-items-center rounded-full bg-ink text-sm font-bold text-accent-yellow">
+                              <span data-i18n={`featuresPage.pillars.${index}.mock.avatar`}>
+                                {t(`featuresPage.pillars.${index}.mock.avatar`)}
+                              </span>
+                            </span>
+                            <div>
+                              <p class="text-xs font-bold text-ink" data-i18n={`featuresPage.pillars.${index}.mock.name`}>
+                                {t(`featuresPage.pillars.${index}.mock.name`)}
+                              </p>
+                              <p class="text-[10px] text-muted" data-i18n={`featuresPage.pillars.${index}.mock.goal`}>
+                                {t(`featuresPage.pillars.${index}.mock.goal`)}
+                              </p>
+                            </div>
+                          </div>
+                          <span
+                            class="shrink-0 rounded-full bg-accent-amber/40 px-2.5 py-1 text-[9px] font-bold text-ink"
+                            data-i18n={`featuresPage.pillars.${index}.mock.status`}
+                          >
+                            {t(`featuresPage.pillars.${index}.mock.status`)}
+                          </span>
+                        </div>
+
+                        <div class="mt-3 flex flex-wrap gap-1.5">
+                          {[0, 1, 2].map((chip) => (
+                            <span
+                              class="rounded-full bg-canvas px-2.5 py-1 text-[9px] font-medium text-muted"
+                              data-i18n={`featuresPage.pillars.${index}.mock.chips.${chip}`}
+                            >
+                              {t(`featuresPage.pillars.${index}.mock.chips.${chip}`)}
+                            </span>
+                          ))}
+                        </div>
+
+                        <div class="mt-3 grid grid-cols-3 gap-2">
+                          {profileMetrics.map((metric, metricIndex) => (
+                            <div class="rounded-xl bg-canvas p-2.5">
+                              <p
+                                class="text-[8px] font-medium text-muted"
+                                data-i18n={`featuresPage.pillars.${index}.mock.metrics.${metricIndex}.label`}
+                              >
+                                {t(`featuresPage.pillars.${index}.mock.metrics.${metricIndex}.label`)}
+                              </p>
+                              <p class="nums mt-0.5 text-sm font-extrabold text-ink">
+                                {metric.value}
+                                <span
+                                  class="text-[8px] font-semibold text-muted"
+                                  data-i18n={`featuresPage.pillars.${index}.mock.metrics.${metricIndex}.unit`}
+                                >
+                                  {metric.unit.ar}
+                                </span>
+                              </p>
+                            </div>
+                          ))}
+                        </div>
+
+                        <div class="mt-2 grid grid-cols-2 gap-2">
+                          <div class="rounded-xl bg-canvas p-2.5">
+                            <p class="text-[9px] font-medium text-muted" data-i18n={`featuresPage.pillars.${index}.mock.before`}>
+                              {t(`featuresPage.pillars.${index}.mock.before`)}
+                            </p>
+                            <p class="nums mt-1 text-lg font-extrabold leading-none text-ink/35">24.4%</p>
+                            <div class="mt-2 h-1 rounded-full bg-ink/10">
+                              <div class="h-full w-4/5 rounded-full bg-ink/25"></div>
+                            </div>
+                          </div>
+                          <div class="relative rounded-xl bg-accent-orange/12 p-2.5">
+                            <p class="text-[9px] font-medium text-muted" data-i18n={`featuresPage.pillars.${index}.mock.after`}>
+                              {t(`featuresPage.pillars.${index}.mock.after`)}
+                            </p>
+                            <p class="nums mt-1 text-lg font-extrabold leading-none text-accent-orange">18.0%</p>
+                            <div class="mt-2 h-1 rounded-full bg-accent-orange/20">
+                              <div class="h-full w-3/5 rounded-full bg-accent-orange"></div>
+                            </div>
+                            <span
+                              class="nums absolute -top-2 end-2 rounded-full bg-ink px-1.5 py-0.5 text-[8px] font-bold text-accent-amber"
+                              data-i18n={`featuresPage.pillars.${index}.mock.delta`}
+                            >
+                              {t(`featuresPage.pillars.${index}.mock.delta`)}
+                            </span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+
+                  {index === 1 && plan && (
+                    <div class="relative mx-auto max-w-[440px] lg:mx-0">
+                      <OrganicStrokes
+                        variant="brush"
+                        class="pointer-events-none absolute -bottom-12 -start-8 w-28 text-accent-yellow/80"
+                      />
+                      <div class="rounded-[1.75rem] border border-ink/10 bg-surface p-4 shadow-lift sm:p-5 lg:rotate-[1.2deg]">
+                        <div class="flex items-center justify-between gap-2">
+                          <p class="text-[11px] font-bold text-ink" data-i18n={`featuresPage.pillars.${index}.mock.planTitle`}>
+                            {t(`featuresPage.pillars.${index}.mock.planTitle`)}
+                          </p>
+                          <span
+                            class="rounded-full bg-accent-yellow px-2 py-0.5 text-[8px] font-bold uppercase tracking-wider text-ink"
+                            data-i18n={`featuresPage.pillars.${index}.mock.badge`}
+                          >
+                            {t(`featuresPage.pillars.${index}.mock.badge`)}
+                          </span>
+                        </div>
+
+                        <div class="mt-3 space-y-1.5">
+                          {planRows.map((row, rowIndex) => (
+                            <div class="flex items-center gap-2 rounded-xl bg-canvas px-2.5 py-2">
+                              <span class="h-4 w-1 shrink-0 rounded-full bg-accent-orange"></span>
+                              <span
+                                class="flex-1 truncate text-[10px] font-medium text-ink"
+                                data-i18n={`featuresPage.pillars.${index}.mock.rows.${rowIndex}`}
+                              >
+                                {row.ar}
+                              </span>
+                              <span class="nums shrink-0 text-[9px] font-semibold text-muted">{sets[rowIndex]}</span>
+                              <Check class="size-3 shrink-0 text-accent-rust" stroke-width={3} />
+                            </div>
+                          ))}
+                        </div>
+
+                        <div class="mt-3 flex items-center gap-4 rounded-xl bg-canvas p-3">
+                          <div class="relative grid shrink-0 place-items-center">
+                            <svg viewBox="0 0 120 120" class="size-[86px] -rotate-90" aria-hidden="true">
+                              <circle cx="60" cy="60" r="48" fill="none" stroke="#E5DDD0" stroke-width="10"></circle>
+                              <circle
+                                cx="60"
+                                cy="60"
+                                r="48"
+                                fill="none"
+                                stroke="#FF7A00"
+                                stroke-width="10"
+                                stroke-linecap="round"
+                                stroke-dasharray="301.6"
+                                stroke-dashoffset="70"></circle>
+                              <circle
+                                cx="60"
+                                cy="60"
+                                r="48"
+                                fill="none"
+                                stroke="#FFC83D"
+                                stroke-width="10"
+                                stroke-linecap="round"
+                                stroke-dasharray="301.6"
+                                stroke-dashoffset="210"></circle>
+                            </svg>
+                            <div class="absolute text-center">
+                              <p class="nums text-sm font-extrabold leading-none text-ink">2,450</p>
+                              <p class="mt-0.5 text-[7px] text-muted" data-i18n="hero.app.kcal">
+                                {t('hero.app.kcal')}
+                              </p>
+                            </div>
+                          </div>
+                          <div class="min-w-0 flex-1 space-y-1.5">
+                            <p
+                              class="text-[9px] font-semibold text-muted"
+                              data-i18n={`featuresPage.pillars.${index}.mock.macrosTitle`}
+                            >
+                              {t(`featuresPage.pillars.${index}.mock.macrosTitle`)}
+                            </p>
+                            {planMacros.map((_, macroIndex) => (
+                              <p class="flex items-center gap-1.5 text-[9px] text-muted">
+                                <span
+                                  class:list={[
+                                    'size-1.5 shrink-0 rounded-full',
+                                    macroIndex === 0
+                                      ? 'bg-accent-orange'
+                                      : macroIndex === 1
+                                        ? 'bg-accent-yellow'
+                                        : 'bg-accent-rust',
+                                  ]}
+                                ></span>
+                                <span
+                                  class="flex-1 truncate"
+                                  data-i18n={`featuresPage.pillars.${index}.mock.macros.${macroIndex}`}
+                                >
+                                  {t(`featuresPage.pillars.${index}.mock.macros.${macroIndex}`)}
+                                </span>
+                                <span class="nums font-semibold text-ink">
+                                  {planMacroValues[macroIndex]}
+                                </span>
+                              </p>
+                            ))}
+                          </div>
+                        </div>
+
+                        <div class="mt-3 flex items-center justify-between gap-2">
+                          <span
+                            class="nums text-[9px] font-semibold text-muted"
+                            data-i18n={`featuresPage.pillars.${index}.mock.calories`}
+                          >
+                            {t(`featuresPage.pillars.${index}.mock.calories`)}
+                          </span>
+                          <span class="inline-flex items-center gap-1.5 rounded-full bg-ink px-3 py-1.5 text-[8px] font-bold uppercase tracking-wider text-accent-yellow">
+                            <span data-i18n={`featuresPage.pillars.${index}.mock.action`}>
+                              {t(`featuresPage.pillars.${index}.mock.action`)}
+                            </span>
+                            <ArrowLeft class="size-2.5 ltr:rotate-180" />
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+
+                  {index === 2 && billing && (
+                    <div class="relative mx-auto max-w-[420px] lg:mx-0">
+                      <OrganicStrokes
+                        variant="zebra"
+                        class="pointer-events-none absolute -bottom-14 -end-10 w-44 rotate-[-7deg] text-ink/[0.07]"
+                      />
+                      <div class="rounded-[1.75rem] border border-ink/10 bg-surface p-4 shadow-lift sm:p-5 lg:rotate-[-1deg]">
+                        <div class="flex items-center justify-between gap-2">
+                          <p class="text-[11px] font-bold text-ink" data-i18n={`featuresPage.pillars.${index}.mock.title`}>
+                            {t(`featuresPage.pillars.${index}.mock.title`)}
+                          </p>
+                          <span
+                            class="rounded-full bg-accent-amber/40 px-2.5 py-1 text-[9px] font-bold text-ink"
+                            data-i18n={`featuresPage.pillars.${index}.mock.badge`}
+                          >
+                            {t(`featuresPage.pillars.${index}.mock.badge`)}
+                          </span>
+                        </div>
+
+                        <div class="mt-3 space-y-1.5">
+                          {billingRows.map((row, rowIndex) => (
+                            <div class="flex items-center gap-2 rounded-xl bg-canvas px-2.5 py-2">
+                              <span class="grid size-5 shrink-0 place-items-center rounded-full bg-ink text-[7px] font-bold text-accent-yellow">
+                                {['A', 'S', 'M'][rowIndex]}
+                              </span>
+                              <span
+                                class="flex-1 truncate text-[10px] font-medium text-ink"
+                                data-i18n={`featuresPage.pillars.${index}.mock.rows.${rowIndex}.name`}
+                              >
+                                {row.name.ar}
+                              </span>
+                              <span class="nums shrink-0 text-[9px] font-bold text-ink">{row.amount}</span>
+                              <span
+                                class:list={[
+                                  'shrink-0 rounded-full px-1.5 py-0.5 text-[7px] font-bold',
+                                  row.paid ? 'bg-accent-amber/40 text-ink' : 'bg-accent-yellow/50 text-ink',
+                                ]}
+                                data-i18n={`featuresPage.pillars.${index}.mock.rows.${rowIndex}.status`}
+                              >
+                                {row.status.ar}
+                              </span>
+                            </div>
+                          ))}
+                        </div>
+
+                        <div class="mt-2 flex items-center gap-2 rounded-xl bg-accent-rust/10 px-2.5 py-2">
+                          <Bell class="size-3 shrink-0 text-accent-rust" />
+                          <span
+                            class="flex-1 text-[9px] font-medium text-ink"
+                            data-i18n={`featuresPage.pillars.${index}.mock.reminder`}
+                          >
+                            {t(`featuresPage.pillars.${index}.mock.reminder`)}
+                          </span>
+                          <span class="size-1.5 shrink-0 rounded-full bg-accent-orange"></span>
+                        </div>
+
+                        <p
+                          class="mt-2 flex items-center gap-1.5 text-[8px] text-muted"
+                          data-i18n={`featuresPage.pillars.${index}.mock.renewal`}
+                        >
+                          {t(`featuresPage.pillars.${index}.mock.renewal`)}
+                        </p>
+
+                        <div class="mt-2 flex items-center justify-between gap-2 rounded-xl bg-ink px-3 py-2.5">
+                          <span
+                            class="text-[8px] text-white/55"
+                            data-i18n={`featuresPage.pillars.${index}.mock.totalLabel`}
+                          >
+                            {t(`featuresPage.pillars.${index}.mock.totalLabel`)}
+                          </span>
+                          <span class="nums text-xs font-extrabold text-accent-yellow">
+                            <span data-i18n={`featuresPage.pillars.${index}.mock.totalValue`}>
+                              {t(`featuresPage.pillars.${index}.mock.totalValue`)}
+                            </span>
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+
+                  {index === 3 && brand && (
+                    <div class="relative mx-auto max-w-[440px] lg:mx-0">
+                      <div class="relative overflow-hidden rounded-[1.75rem] bg-ink p-5 shadow-lift sm:p-7 lg:rotate-[1.4deg]">
+                        <div class="pointer-events-none absolute -end-16 -top-20 size-56 rounded-[45%] bg-accent-orange/25 blur-3xl"></div>
+
+                        <div class="relative">
+                          <span class="eyebrow inline-flex items-center gap-2 rounded-full bg-white/[0.08] px-3 py-1.5 text-[9px] text-accent-yellow">
+                            <Palette class="size-3" />
+                            <span data-i18n={`featuresPage.pillars.${index}.mock.badge`}>
+                              {t(`featuresPage.pillars.${index}.mock.badge`)}
+                            </span>
+                          </span>
+
+                          <div class="mt-4 flex items-center gap-2.5">
+                            <span class="grid size-9 place-items-center rounded-xl bg-accent-orange font-display text-sm font-extrabold text-ink">
+                              e
+                            </span>
+                            <p
+                              class="font-display text-base font-extrabold text-white"
+                              data-i18n={`featuresPage.pillars.${index}.mock.appTitle`}
+                            >
+                              {t(`featuresPage.pillars.${index}.mock.appTitle`)}
+                            </p>
+                          </div>
+
+                          <div class="mt-4 flex items-center gap-2 rounded-xl bg-white/[0.07] px-3 py-2.5">
+                            <Globe class="size-3.5 shrink-0 text-accent-amber" />
+                            <span class="nums flex-1 text-[10px] text-white/70" data-i18n={`featuresPage.pillars.${index}.mock.domainValue`}>
+                              {t(`featuresPage.pillars.${index}.mock.domainValue`)}
+                            </span>
+                            <span class="rounded-full bg-accent-amber px-2 py-0.5 text-[7px] font-bold uppercase tracking-wider text-ink">
+                              <span data-i18n={`featuresPage.pillars.${index}.mock.domainLabel`}>
+                                {t(`featuresPage.pillars.${index}.mock.domainLabel`)}
+                              </span>
+                            </span>
+                          </div>
+
+                          <div class="mt-4 flex items-center gap-2.5">
+                            <span class="size-6 rounded-full bg-surface ring-2 ring-white/30"></span>
+                            <span class="size-6 rounded-full bg-accent-yellow ring-2 ring-white/30"></span>
+                            <span class="size-6 rounded-full bg-accent-rust ring-2 ring-white/30"></span>
+                            <span class="size-6 rounded-full bg-accent-orange ring-2 ring-white/30"></span>
+                            <span
+                              class="ms-1 text-[9px] font-medium text-white/50"
+                              data-i18n={`featuresPage.pillars.${index}.mock.paletteLabel`}
+                            >
+                              {t(`featuresPage.pillars.${index}.mock.paletteLabel`)}
+                            </span>
+                          </div>
+
+                          <div class="mt-4 w-full max-w-[230px] rounded-[1.5rem] bg-white/[0.08] p-1.5">
+                            <div class="rounded-[1.15rem] bg-surface p-3">
+                              <div class="flex items-center justify-between">
+                                <p class="text-[9px] font-bold text-ink" data-i18n={`featuresPage.pillars.${index}.mock.greeting`}>
+                                  {t(`featuresPage.pillars.${index}.mock.greeting`)}
+                                </p>
+                                <span class="size-1.5 rounded-full bg-accent-rust"></span>
+                              </div>
+                              <div class="mt-2 rounded-lg bg-ink p-2">
+                                <p class="text-[8px] font-bold text-accent-yellow" data-i18n={`featuresPage.pillars.${index}.mock.workout`}>
+                                  {t(`featuresPage.pillars.${index}.mock.workout`)}
+                                </p>
+                                <p class="nums mt-0.5 text-[7px] text-white/55" data-i18n={`featuresPage.pillars.${index}.mock.progress`}>
+                                  {t(`featuresPage.pillars.${index}.mock.progress`)}
+                                </p>
+                                <div class="mt-1.5 h-1 rounded-full bg-white/15">
+                                  <div class="h-full w-1/2 rounded-full bg-accent-orange"></div>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+
+                          <p
+                            class="mt-4 flex items-center gap-1.5 text-[9px] font-medium text-white/45"
+                            data-i18n={`featuresPage.pillars.${index}.mock.storeNote`}
+                          >
+                            <Smartphone class="size-3" />
+                            {t(`featuresPage.pillars.${index}.mock.storeNote`)}
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+                </div>
+              </div>
+            </article>
+          );
+        })}
+      </div>
+    </section>
+
+    <section class="relative overflow-hidden pb-20 pt-2 sm:pb-24">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="reveal relative overflow-hidden rounded-[2rem] bg-ink px-6 py-12 text-white shadow-lift sm:px-10 sm:py-14 lg:px-14">
+          <div aria-hidden="true" class="pointer-events-none absolute inset-0">
+            <div class="absolute -end-24 -top-28 size-80 rounded-[45%] bg-accent-orange/25 blur-3xl"></div>
+            <div class="absolute -bottom-28 start-1/4 size-72 rounded-[45%] bg-accent-yellow/15 blur-3xl"></div>
+          </div>
+
+          <div class="relative grid items-center gap-8 lg:grid-cols-[1.1fr_0.9fr]">
+            <div>
+              <span class="eyebrow inline-flex items-center gap-2 rounded-full bg-accent-amber px-3.5 py-1.5 text-[9px] text-ink">
+                <Sparkles class="size-3" />
+                <span data-i18n="featuresPage.badge">{t('featuresPage.badge')}</span>
+              </span>
+              <h2
+                class="display mt-5 max-w-lg text-balance text-[1.9rem] text-white sm:text-[2.4rem]"
+                data-i18n="featuresPage.noteTitle"
+              >
+                {t('featuresPage.noteTitle')}
+              </h2>
+              <p class="mt-4 max-w-lg text-sm leading-7 text-white/65 sm:text-base" data-i18n="featuresPage.note">
+                {t('featuresPage.note')}
+              </p>
+            </div>
+
+            <div class="flex flex-col items-start gap-3 lg:items-end">
+              <a href={routes.trial} class="pill pill-yellow group px-7 py-4">
+                <span data-i18n="featuresPage.cta">{t('featuresPage.cta')}</span>
+                <ArrowLeft class="size-4 transition-transform group-hover:-translate-x-1 ltr:rotate-180" />
+              </a>
+              <p class="flex items-center gap-1.5 text-xs text-white/50">
+                <Check class="size-3.5 text-accent-amber" stroke-width={3} />
+                <span data-i18n="common.ctaNote">{t('common.ctaNote')}</span>
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+</BaseLayout>

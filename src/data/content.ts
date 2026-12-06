@@ -677,6 +677,368 @@ export const content = {
     cta: b('ابدأ تجربتك المجانية', 'Start 14-Day Free Trial'),
     planBadge: b('3 أيام', '3 DAYS'),
   },
+
+  featuresPage: {
+    metaTitle: b('المميزات | الفورمة', 'Features | Elforma'),
+    metaDescription: b(
+      'أربع ركائز في منصة واحدة: ملف متدرب موحد، باني خطط في 3 دقايق، تحصيل اشتراكات أوتوماتيك، وتطبيق موبايل بهويتك.',
+      'Four pillars in one platform: a unified client profile, a three-minute plan builder, automated collection and a white-label trainee app.'
+    ),
+    eyebrow: b('المميزات', 'Features'),
+    title: b('أربع ركائز بتشيل شغلك كله', 'Four pillars that carry your whole business'),
+    subtitle: b(
+      'مش لستة أدوات... دي أساس يومك: ملف واحد لكل متدرب، خطة في 3 دقايق، تحصيل بيشتغل لوحده، وتطبيق باسمك.',
+      'Not a list of tools... this is your working day: one client profile, a three-minute plan, collection that runs itself, and an app under your name.'
+    ),
+    badge: b('4 ركائز • منصة واحدة', '4 pillars • one platform'),
+    index: b('01 / 04', '01 / 04'),
+    pillars: [
+      {
+        label: b('الركيزة 01', 'Pillar 01'),
+        title: b('ملف موحد لكل متدرب', 'One unified client profile'),
+        desc: b(
+          'قياسات، InBody، صور تطور، إصابات وملاحظات... كل حاجة عن المتدرب في شاشة واحدة بدل ما تدور في الواتساب والشيتات.',
+          'Measurements, InBody, progress photos, injuries and notes... everything about a client on one screen instead of digging through WhatsApp and spreadsheets.'
+        ),
+        bullets: [
+          b('قياسات وInBody بتاريخ كامل', 'Measurements and InBody with full history'),
+          b('صور تطور ومقارنة قبل وبعد', 'Progress photos and before/after comparison'),
+          b('إصابات وملاحظات محفوظة لكل متدرب', 'Injuries and notes saved per client'),
+        ],
+        mock: {
+          kind: 'profile' as const,
+          name: b('سلمى حسن', 'Salma Hassan'),
+          avatar: b('س', 'S'),
+          goal: b('هدف: تنشيف وتناسق', 'Goal: cut & tone'),
+          status: b('تشيك إن اليوم', 'Checked in today'),
+          chips: [b('InBody', 'InBody'), b('إصابة قديمة', 'Old injury'), b('ملاحظات', 'Notes')],
+          metrics: [
+            { label: b('الوزن', 'Weight'), value: '82', unit: b('كجم', 'kg') },
+            { label: b('الدهون', 'Body fat'), value: '18', unit: b('%', '%') },
+            { label: b('الالتزام', 'Adherence'), value: '92', unit: b('%', '%') },
+          ],
+          before: b('قبل 3 شهور', '3 months ago'),
+          after: b('النهاردة', 'Today'),
+          delta: b('-6.4 كجم', '-6.4 kg'),
+        },
+      },
+      {
+        label: b('الركيزة 02', 'Pillar 02'),
+        title: b('باني خطط التمرين والدايت في 3 دقايق', 'Workout and diet builder in three minutes'),
+        desc: b(
+          'قالب جاهز، عدّل التمارين، والماكروز بتتحسب لوحدها. الخطة توصل لتطبيق المتدرب على طول من غير PDF.',
+          'Start from a template, tweak exercises, and macros calculate themselves. The plan lands in the trainee app instantly, no PDFs.'
+        ),
+        bullets: [
+          b('قوالب جاهزة لكل هدف: تنشيف أو تضخيم', 'Ready templates for cutting or bulking'),
+          b('حاسبة ماكروز أوتوماتيك', 'Automatic macro calculator'),
+          b('مكتبة تمارين وبدائل واسعة', 'A wide exercise library and swaps'),
+        ],
+        mock: {
+          kind: 'plan' as const,
+          planTitle: b('خطة سلمى • تنشيف', 'Salma’s plan • cutting'),
+          badge: b('جاهزة للإرسال', 'Ready to send'),
+          rows: [b('بنش برس', 'Bench press'), b('سكوات', 'Squat'), b('رفرفة دمبل', 'Dumbbell fly')],
+          sets: ['4 × 10', '4 × 12', '3 × 15'],
+          macrosTitle: b('الماكروز اليومية', 'Daily macros'),
+          macros: [b('بروتين', 'Protein'), b('كارب', 'Carbs'), b('دهون', 'Fats')],
+          macroValues: ['185g', '220g', '65g'],
+          calories: b('2,450 سعرة', '2,450 kcal'),
+          action: b('إرسال للمتدرب', 'Send to client'),
+        },
+      },
+      {
+        label: b('الركيزة 03', 'Pillar 03'),
+        title: b('تحصيل الاشتراكات وتنبيهات التجديد', 'Subscription collection and renewal alerts'),
+        desc: b(
+          'لينكات دفع محلية، تنبيه قبل ما الاشتراك يخلص، ودفتر مالي واضح. مفيش مطاردة على الواتساب ولا تحصيل يدوي.',
+          'Local payment links, an alert before a plan expires, and a clear ledger. No chasing on WhatsApp and no manual collection.'
+        ),
+        bullets: [
+          b('فودافون كاش وإنستاباي وبطاقات', 'Vodafone Cash, InstaPay and cards'),
+          b('تنبيهات تجديد قبل الميعاد', 'Renewal alerts before the due date'),
+          b('دفتر تحصيل لكل شهر', 'A collection ledger for every month'),
+        ],
+        mock: {
+          kind: 'billing' as const,
+          title: b('اشتراكات نوفمبر', 'November subscriptions'),
+          badge: b('متحصّل 92%', '92% collected'),
+          rows: [
+            { name: b('أحمد محمود', 'Ahmed Mahmoud'), amount: '1,200', status: b('مدفوع', 'Paid'), paid: true },
+            { name: b('سارة علي', 'Sara Ali'), amount: '850', status: b('مستحق', 'Due'), paid: false },
+            { name: b('محمد حسن', 'Mohamed Hassan'), amount: '1,500', status: b('مدفوع', 'Paid'), paid: true },
+          ],
+          reminder: b('ابعت تذكير للمتأخرين', 'Send reminders to late payers'),
+          renewal: b('التجديد التلقائي: 1 ديسمبر', 'Auto-renewal: Dec 1'),
+          totalLabel: b('إجمالي الشهر', 'Month total'),
+          totalValue: b('48,500 ج.م', 'EGP 48,500'),
+        },
+      },
+      {
+        label: b('الركيزة 04', 'Pillar 04'),
+        title: b('تطبيق موبايل بهويتك (White-Label)', 'A white-label mobile app'),
+        desc: b(
+          'دومين خاص، ألوانك ولوجو، وتطبيق على App Store و Google Play باسم أكاديميتك. المتدرب بيحمّل تطبيقك إنت.',
+          'Your own domain, your colours and logo, and an app on the App Store and Google Play under your academy. Clients download your app, not ours.'
+        ),
+        bullets: [
+          b('دومين وصفحة هبوط باسمك', 'Your own domain and landing page'),
+          b('هوية كاملة داخل التطبيق', 'Full brand identity inside the app'),
+          b('تطبيق على المتجرين بهويتك', 'An app on both stores under your brand'),
+        ],
+        mock: {
+          kind: 'brand' as const,
+          badge: b('WHITE-LABEL', 'WHITE-LABEL'),
+          appTitle: b('تطبيق أكاديميتك', 'Your academy app'),
+          domainLabel: b('دومينك', 'Your domain'),
+          domainValue: b('app.yourbrand.com', 'app.yourbrand.com'),
+          paletteLabel: b('باليتك', 'Your palette'),
+          storeNote: b('App Store • Google Play', 'App Store • Google Play'),
+          greeting: b('أهلاً كريم 👋', 'Hi Karim 👋'),
+          workout: b('تمرينة اليوم', 'Today’s workout'),
+          progress: b('3 من 6 تمارين', '3 of 6 exercises'),
+        },
+      },
+    ],
+    noteTitle: b('الأربعة مع بعض... مش أربع أدوات', 'The four together... not four separate tools'),
+    note: b(
+      'ملف المتدرب بيغذي الخطة، الخطة بتغذي المتابعة، والمتابعة بتغذي التحصيل. كل خطوة مربوطة بالتانية.',
+      'The profile feeds the plan, the plan feeds the check-ins, and the check-ins feed the collection. Every step is connected.'
+    ),
+    cta: b('جرّب الأربعة على شغلك', 'Try all four on your business'),
+  },
+
+  howPage: {
+    metaTitle: b('كيف يعمل؟ | الفورمة', 'How it works | Elforma'),
+    metaDescription: b(
+      'رحلة واحدة من ناحية الكابتن ومن ناحية المتدرب: من فتح الحساب لحد التحصيل، في أربع خطوات واضحة.',
+      'One journey from the coach side and the trainee side: from opening an account to collection, in four clear steps.'
+    ),
+    eyebrow: b('كيف يعمل؟', 'How it works'),
+    title: b('شوفها من ناحية الكابتن... ومن ناحية المتدرب', 'See it from the coach side... and the trainee side'),
+    subtitle: b(
+      'بدّل بين النظارتين وشوف نفس الرحلة من الاتجاهين: من أول ما تفتح حسابك لحد ما التحصيل يوصل.',
+      'Switch between both views and follow the same journey from either side: from opening your account to the payment landing.'
+    ),
+    badge: b('4 خطوات • نظارتين', '4 steps • two views'),
+    index: b('02 / 04', '02 / 04'),
+    toggleLabel: b('اختار النظرة', 'Choose a view'),
+    views: [
+      { id: 'coach', label: b('الكابتن', 'Coach'), note: b('إنت اللي بتدير', 'You run the show') },
+      { id: 'trainee', label: b('المتدرب', 'Trainee'), note: b('اللي بيستلم', 'They receive it') },
+    ],
+    coachSteps: [
+      {
+        title: b('افتح حسابك وحدد هويتك', 'Open your account and set your identity'),
+        desc: b(
+          'دومين، ألوان، ولوجو... الفورمة بتبقى باسمك من أول دقيقة من غير أي كود.',
+          'Domain, colours and logo... Elforma carries your name from minute one, with no code.'
+        ),
+        chip: b('5 دقايق', '5 minutes'),
+      },
+      {
+        title: b('اجمع متدربينك في مكان واحد', 'Bring your clients into one place'),
+        desc: b(
+          'استورد شيت الإكسيل أو ابعت لينك الدعوة... وكل متدرب يبقى له ملف واشتراك واضح.',
+          'Import your Excel sheet or send an invite link... every client gets a clear profile and subscription.'
+        ),
+        chip: b('استيراد آمن', 'Safe import'),
+      },
+      {
+        title: b('ابنِ الخطط في 3 دقايق', 'Build plans in three minutes'),
+        desc: b(
+          'اختار قالب، عدّل التمارين والماكروز، وابعت الخطة لتطبيق المتدرب بضغطة.',
+          'Pick a template, adjust exercises and macros, and send the plan to the trainee app in one tap.'
+        ),
+        chip: b('قوالب جاهزة', 'Ready templates'),
+      },
+      {
+        title: b('تابع وحصّل من لوحة واحدة', 'Track and collect from one dashboard'),
+        desc: b(
+          'تشيك إن أسبوعي، تنبيهات للمتدربين الغائبين، وتحصيل أوتوماتيك من غير مطاردة.',
+          'Weekly check-ins, alerts for inactive clients, and automated collection without chasing anyone.'
+        ),
+        chip: b('تحصيل أوتوماتيك', 'Automated collection'),
+      },
+    ],
+    traineeSteps: [
+      {
+        title: b('استلم الدعوة على واتساب', 'Get the invite on WhatsApp'),
+        desc: b('دوس على اللينك، اعمل حسابك في التطبيق، وخش على تمرينتك على طول.', 'Tap the link, create your account in the app, and go straight to your workout.'),
+        chip: b('دقيقة واحدة', 'One minute'),
+      },
+      {
+        title: b('شوف تمرينتك وخطتك', 'See your workout and plan'),
+        desc: b('تمارين النهاردة، عدد الجلسات، والسعرات... كله واضح قدامك من غير أسئلة.', 'Today’s exercises, session count and calories... all clear in front of you, no questions needed.'),
+        chip: b('كل يوم', 'Every day'),
+      },
+      {
+        title: b('سجّل وزنك ووجباتك', 'Log your weight and meals'),
+        desc: b('صور تقدم، قياسات، وسجل وجبات بضغطة واحدة — والفريق كله بيشوف فوراً.', 'Progress photos, measurements and a one-tap meal log — your coach sees it instantly.'),
+        chip: b('ضغطة واحدة', 'One tap'),
+      },
+      {
+        title: b('ابعت التشيك إن وكلم كابتنك', 'Send a check-in and talk to your coach'),
+        desc: b('وزن وصور وملاحظات... الكابتن بيشوفها ويظبط خطتك على طول.', 'Weight, photos and notes... your coach reviews them and adjusts your plan right away.'),
+        chip: b('أسبوعياً', 'Weekly'),
+      },
+    ],
+    panels: {
+      coach: {
+        title: b('لوحة الكابتن', 'Coach console'),
+        badge: b('مباشر', 'Live'),
+        rows: [
+          { name: b('سلمى حسن', 'Salma Hassan'), meta: b('تشيك إن اليوم', 'Checked in today'), value: b('92%', '92%') },
+          { name: b('كريم عادل', 'Karim Adel'), meta: b('خطة جديدة', 'New plan'), value: b('88%', '88%') },
+          { name: b('نور الشريف', 'Nour Sherif'), meta: b('اشتراك متأخر', 'Late renewal'), value: b('74%', '74%') },
+        ],
+        footerLabel: b('إيرادات الشهر', 'Monthly revenue'),
+        footerValue: b('48,500 ج.م', 'EGP 48,500'),
+      },
+      trainee: {
+        title: b('تطبيق المتدرب', 'Trainee app'),
+        badge: b('النهاردة', 'Today'),
+        rows: [
+          { name: b('تمرينة صدر وتراي', 'Chest & triceps'), meta: b('6 تمارين', '6 exercises'), value: b('45 د', '45m') },
+          { name: b('بروتين', 'Protein'), meta: b('الهدف اليومي', 'Daily target'), value: b('185g', '185g') },
+          { name: b('تشيك إن الأسبوع', 'Weekly check-in'), meta: b('وزن وصور', 'Weight & photos'), value: b('جاهز', 'Ready') },
+        ],
+        footerLabel: b('الالتزام', 'Adherence'),
+        footerValue: b('94%', '94%'),
+      },
+    },
+    note: b(
+      'نفس البيانات... شاشتين مختلفين. المتدرب بيشوف اللي يخصه بس، وإنت بتشوف كل حاجة.',
+      'Same data... two different screens. The trainee only sees what is theirs, and you see everything.'
+    ),
+    cta: b('ابدأ من ناحيتك', 'Start from your side'),
+  },
+
+  pricingPage: {
+    metaTitle: b('الأسعار | الفورمة', 'Pricing | Elforma'),
+    metaDescription: b(
+      'ثلاث باقات واضحة: ستارتر، برو، وأكاديمية. جرّب 14 يوم مجاناً من غير بطاقة ائتمانية، وبأسعار بالجنيه المصري.',
+      'Three clear plans: Starter, Pro and Academy. Try 14 days free, no credit card, priced in Egyptian pounds.'
+    ),
+    eyebrow: b('الأسعار', 'Pricing'),
+    title: b('باقة على قد شغلك... من غير مفاجآت', 'A plan that fits your business... no surprises'),
+    subtitle: b(
+      'اختار الباقة وابدأ 14 يوم مجاناً. كل الباقات فيها تطبيق المتدرب وباني الخطط والتحصيل.',
+      'Pick a plan and start 14 days free. Every plan includes the trainee app, the plan builder and collection.'
+    ),
+    badge: b('14 يوم مجاناً', '14 days free'),
+    index: b('03 / 04', '03 / 04'),
+    popular: b('الأكثر اختياراً', 'Most popular'),
+    footnote: b(
+      'الأسعار بالجنيه المصري. تقدر تلغي في أي وقت من غير رسوم.',
+      'Prices in Egyptian pounds. Cancel anytime, no fees.'
+    ),
+    tiers: [
+      {
+        name: b('ستارتر', 'Starter'),
+        english: b('STARTER', 'STARTER'),
+        tagline: b('للكابتن اللي بيبدأ لوحده', 'For the coach starting solo'),
+        audience: b('حتى 12 متدرب', 'Up to 12 trainees'),
+        priceMonthly: 850,
+        priceYearly: 680,
+        features: [
+          b('حتى 12 متدرب', 'Up to 12 trainees'),
+          b('ملف موحد وباني خطط', 'Unified profile & plan builder'),
+          b('تطبيق المتدرب', 'Trainee app'),
+          b('تحصيل اشتراكات أساسي', 'Essential subscription collection'),
+        ],
+      },
+      {
+        name: b('برو', 'Pro'),
+        english: b('PRO', 'PRO'),
+        tagline: b('للكابتن اللي شغله بيكبر', 'For the coach scaling up'),
+        audience: b('حتى 40 متدرب', 'Up to 40 trainees'),
+        priceMonthly: 1750,
+        priceYearly: 1400,
+        features: [
+          b('حتى 40 متدرب', 'Up to 40 trainees'),
+          b('تحليلات وتقارير متقدمة', 'Advanced analytics & reports'),
+          b('تنبيهات تجديد أوتوماتيك', 'Automated renewal alerts'),
+          b('دومين وتطبيق بهويتك', 'Custom domain & branded app'),
+          b('دعم أولوية', 'Priority support'),
+        ],
+      },
+      {
+        name: b('أكاديمية', 'Academy'),
+        english: b('ACADEMY', 'ACADEMY'),
+        tagline: b('للجيمات والأكاديميات', 'For gyms and academies'),
+        audience: b('متدربين ومقاعد غير محدودة', 'Unlimited trainees & seats'),
+        priceMonthly: 4500,
+        priceYearly: 3600,
+        features: [
+          b('متدربين ومقاعد غير محدودة', 'Unlimited trainees & coach seats'),
+          b('فروع وتقارير لكل فرع', 'Branches & per-branch reports'),
+          b('White-Label كامل', 'Full white-label'),
+          b('مدير حساب ودعم مخصص', 'Account manager & dedicated support'),
+        ],
+      },
+    ],
+    faqEyebrow: b('قبل ما تختار', 'Before you choose'),
+    faqTitle: b('أسئلة بتتكرر قبل الاشتراك', 'Questions before you subscribe'),
+    faqSubtitle: b(
+      'كل حاجة عن الدفع والتجديد والإلغاء... في مكان واحد.',
+      'Everything about billing, renewals and cancellation... in one place.'
+    ),
+  },
+
+  trialPage: {
+    metaTitle: b('ابدأ تجربتك المجانية | الفورمة', 'Start your free trial | Elforma'),
+    metaDescription: b(
+      'اكتب اسم براندك وشوف تطبيق متدربينك بيتولد، وفعّل تجربة 14 يوم مجاناً من غير بطاقة ائتمانية.',
+      'Type your brand name, see your trainee app appear, and activate a 14-day free trial with no credit card.'
+    ),
+    eyebrow: b('تجربة مجانية 14 يوم', '14-day free trial'),
+    title: b('اكتب اسم براندك... وشوف تطبيقك بيتولد', 'Type your brand name... watch your app appear'),
+    subtitle: b(
+      'من غير كود ومن غير انتظار. اكتب اسم أكاديميتك، شوف شكل تطبيق متدربينك، وبعدها فعّل حسابك التجريبي في دقيقتين.',
+      'No code, no waiting. Type your academy name, see what your trainee app looks like, then activate your trial in two minutes.'
+    ),
+    badge: b('من غير بطاقة ائتمانية', 'No credit card'),
+    index: b('04 / 04', '04 / 04'),
+    brandLabel: b('اسم أكاديميتك أو براندك', 'Your academy or brand name'),
+    brandPlaceholder: b('مثال: كابتن أحمد أو FitZone', 'e.g. Coach Ahmed or FitZone'),
+    brandHint: b('التطبيق بيتغير مع كل حرف بتكتبه.', 'The app updates with every letter you type.'),
+    preview: {
+      fallback: b('براندك', 'Your brand'),
+      deviceLabel: b('تطبيق المتدربين', 'Trainee app'),
+      greeting: b('أهلاً كريم 👋', 'Hi Karim 👋'),
+      workout: b('تمرينة صدر وتراي', 'Chest & triceps'),
+      duration: b('6 تمارين • 45 دقيقة', '6 exercises • 45 min'),
+      macros: b('2,450 سعرة • 185g بروتين', '2,450 kcal • 185g protein'),
+      checked: b('تم التشيك إن', 'Check-in done'),
+      progress: b('3 من 6 تمارين', '3 of 6 exercises'),
+      domainLabel: b('دومينك', 'Your domain'),
+      domainValue: b('app.yourbrand.com', 'app.yourbrand.com'),
+      paletteLabel: b('هويتك', 'Your identity'),
+      storeNote: b('iOS & Android بهويتك', 'iOS & Android under your brand'),
+    },
+    formTitle: b('فعّل تجربتك', 'Activate your trial'),
+    formNote: b(
+      'هنكلمك على واتساب خلال دقايق عشان نفعّل الحساب التجريبي.',
+      'We will reach you on WhatsApp within minutes to activate the trial.'
+    ),
+    successBack: b('رجوع للصفحة الرئيسية', 'Back to the homepage'),
+    includedTitle: b('كل ده من أول يوم', 'All of this from day one'),
+    included: [
+      b('14 يوم كاملة على حسابنا', '14 full days on us'),
+      b('من غير بطاقة ائتمانية', 'No credit card required'),
+      b('استيراد متدربينك من إكسيل', 'Import your clients from Excel'),
+      b('دعم عربي على واتساب', 'Arabic support on WhatsApp'),
+    ],
+    testimonial: {
+      quote: b(
+        'من أول أسبوع بطلت أدور على رسايل... كل حاجة في مكانها والتحصيل بقى يوصلي لوحده.',
+        'By week one I stopped chasing messages... everything is where it should be and payments arrive on their own.'
+      ),
+      name: b('كابتن أحمد', 'Coach Ahmed'),
+      role: b('مدرب أونلاين • القاهرة', 'Online coach • Cairo'),
+    },
+  },
 };
 
 export type Content = typeof content;

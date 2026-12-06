@@ -1,0 +1,69 @@
+---
+import { Sparkles } from '@lucide/astro';
+import OrganicStrokes from './OrganicStrokes.astro';
+import { t } from '../lib/i18n';
+
+/**
+ * Editorial page hero shared by every inner page so the site keeps one voice:
+ * cream canvas, brushed ink accents, a display headline and an optional meta pill.
+ */
+interface Props {
+  eyebrow: string;
+  title: string;
+  subtitle?: string;
+  badge?: string;
+  index?: string;
+}
+
+const { eyebrow, title, subtitle, badge, index } = Astro.props;
+---
+
+<section class="relative overflow-hidden pb-10 pt-8 sm:pb-14 sm:pt-12 lg:pb-16 lg:pt-16">
+  <div aria-hidden="true" class="pointer-events-none absolute inset-0 overflow-hidden">
+    <OrganicStrokes
+      variant="brush"
+      class="absolute -top-24 start-[-7rem] w-[24rem] rotate-[10deg] text-ink/[0.06]"
+    />
+    <OrganicStrokes
+      variant="arc"
+      class="absolute -bottom-44 end-[-11rem] w-[28rem] text-accent-orange/[0.13]"
+    />
+  </div>
+
+  <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="grid items-end gap-8 lg:grid-cols-[1.12fr_0.88fr]">
+      <div class="reveal">
+        <span class="pill border border-ink/12 bg-canvas px-3.5 py-2 text-ink">
+          <Sparkles class="size-3 text-accent-orange" />
+          <span data-i18n={eyebrow}>{t(eyebrow)}</span>
+        </span>
+
+        <h1 class="display mt-6 text-balance text-[2.35rem] text-ink sm:text-[3.1rem] lg:text-[3.8rem]">
+          <span data-i18n={title}>{t(title)}</span>
+        </h1>
+
+        {subtitle && (
+          <p class="mt-5 max-w-xl text-pretty text-base leading-8 text-muted sm:text-lg sm:leading-9">
+            <span data-i18n={subtitle}>{t(subtitle)}</span>
+          </p>
+        )}
+      </div>
+
+      {(badge || index) && (
+        <div class="reveal flex items-center gap-3 lg:justify-end" style="--reveal-delay: 100ms">
+          <span class="f-step-accent shrink-0 text-ink/25" aria-hidden="true"></span>
+          <span class="inline-flex items-center gap-2.5 rounded-full border border-ink/12 bg-surface px-4 py-2.5 text-xs font-semibold text-ink shadow-card">
+            <span class="size-1.5 rounded-full bg-accent-orange"></span>
+            {badge && <span data-i18n={badge}>{t(badge)}</span>}
+            {index && (
+              <>
+                {badge && <span class="h-3 w-px bg-ink/15"></span>}
+                <span class="nums text-ink/35">{index}</span>
+              </>
+            )}
+          </span>
+        </div>
+      )}
+    </div>
+  </div>
+</section>

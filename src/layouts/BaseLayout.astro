@@ -5,11 +5,14 @@ import { t } from '../lib/i18n';
 interface Props {
   title?: string;
   description?: string;
+  /** Content key used to rebuild the document title when switching AR/EN. */
+  titleKey?: string;
 }
 
 const {
   title = 'الفورمة | منصة إدارة التدريب والجيم للمدربين العرب',
   description = 'اجمع مشتركيك، خطط التمرين والتغذية، صور التطور وتحصيل الاشتراكات في منصة واحدة متكاملة باسمك وهويتك.',
+  titleKey = 'meta.title',
 } = Astro.props;
 
 const base = import.meta.env.BASE_URL;
@@ -39,7 +42,7 @@ const schema = {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#F4EFE6" />
     <meta name="generator" content={Astro.generator} />
-    <link rel="icon" type="image/svg+xml" href={`${basePath}favicon.svg`} />
+    <link rel="icon" type="image/svg+xml" href={`${basePath}logo.svg`} />
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta property="og:title" content={title} />
@@ -71,7 +74,7 @@ const schema = {
       rel="stylesheet"
     />
   </head>
-  <body class="min-h-dvh bg-canvas text-ink antialiased">
+  <body class="min-h-dvh bg-canvas text-ink antialiased" data-page-title={titleKey}>
     <a
       href="#main"
       class="sr-only focus:not-sr-only focus:fixed focus:start-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-ink focus:px-5 focus:py-2.5 focus:text-xs focus:font-bold focus:uppercase focus:tracking-widest focus:text-accent-yellow"

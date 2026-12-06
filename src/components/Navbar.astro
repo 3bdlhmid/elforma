@@ -2,13 +2,16 @@
 import { Menu, X, ArrowLeft } from '@lucide/astro';
 import Logo from './Logo.astro';
 import { t } from '../lib/i18n';
+import { isCurrent, routes } from '../lib/routes';
 
 const links = [
-  { href: '#features', key: 'nav.features' },
-  { href: '#how', key: 'nav.how' },
-  { href: '#pricing', key: 'nav.pricing' },
-  { href: '#faq', key: 'nav.faq' },
+  { href: routes.features, key: 'nav.features' },
+  { href: routes.how, key: 'nav.how' },
+  { href: routes.pricing, key: 'nav.pricing' },
+  { href: routes.faq, key: 'nav.faq' },
 ];
+
+const pathname = Astro.url.pathname;
 ---
 
 <header
@@ -22,7 +25,8 @@ const links = [
       {links.map((link) => (
         <a
           href={link.href}
-          class="relative text-sm font-medium text-ink/70 transition-colors hover:text-ink after:absolute after:-bottom-1.5 after:start-0 after:h-[2px] after:w-0 after:rounded-full after:bg-accent-orange after:transition-all after:duration-300 hover:after:w-full"
+          aria-current={isCurrent(link.href, pathname) ? 'page' : undefined}
+          class="relative text-sm font-medium text-ink/70 transition-colors hover:text-ink after:absolute after:-bottom-1.5 after:start-0 after:h-[2px] after:w-0 after:rounded-full after:bg-accent-orange after:transition-all after:duration-300 hover:after:w-full aria-[current=page]:text-ink aria-[current=page]:after:w-full"
         >
           <span data-i18n={link.key}>{t(link.key)}</span>
         </a>
@@ -56,20 +60,19 @@ const links = [
       </div>
 
       <a
-        href="#pricing"
+        href={routes.pricing}
         class="hidden text-sm font-medium text-ink/70 transition-colors hover:text-ink xl:inline-flex"
       >
         <span data-i18n="nav.login">{t('nav.login')}</span>
       </a>
 
-      <button
-        type="button"
-        data-open-modal="trial"
+      <a
+        href={routes.trial}
         class="pill pill-dark group hidden px-6 py-3 sm:inline-flex"
       >
         <span data-i18n="common.ctaPrimary">{t('common.ctaPrimary')}</span>
         <ArrowLeft class="size-3.5 transition-transform group-hover:-translate-x-0.5 ltr:rotate-180" />
-      </button>
+      </a>
 
       <button
         type="button"
@@ -94,13 +97,14 @@ const links = [
         <a
           href={link.href}
           data-close-menu
-          class="rounded-2xl px-3 py-3 text-sm font-semibold text-ink/80 transition hover:bg-surface hover:text-ink"
+          aria-current={isCurrent(link.href, pathname) ? 'page' : undefined}
+          class="rounded-2xl px-3 py-3 text-sm font-semibold text-ink/80 transition hover:bg-surface hover:text-ink aria-[current=page]:bg-surface aria-[current=page]:text-ink"
         >
           <span data-i18n={link.key}>{t(link.key)}</span>
         </a>
       ))}
       <a
-        href="#pricing"
+        href={routes.trial}
         data-close-menu
         class="rounded-2xl px-3 py-3 text-sm font-semibold text-ink/80 transition hover:bg-surface hover:text-ink"
       >
@@ -127,10 +131,10 @@ const links = [
             EN
           </button>
         </div>
-        <button type="button" data-open-modal="trial" class="pill pill-dark px-6 py-3.5">
+        <a href={routes.trial} data-close-menu class="pill pill-dark px-6 py-3.5">
           <span data-i18n="common.ctaPrimary">{t('common.ctaPrimary')}</span>
           <ArrowLeft class="size-3.5 ltr:rotate-180" />
-        </button>
+        </a>
       </div>
     </nav>
   </div>
