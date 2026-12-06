@@ -17,6 +17,9 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    env:
+      PUBLIC_TRIAL_ENDPOINT: ${{ vars.PUBLIC_TRIAL_ENDPOINT }}
+      PUBLIC_WHATSAPP_NUMBER: ${{ vars.PUBLIC_WHATSAPP_NUMBER }}
     steps:
       - name: Checkout your repository using git
         uses: actions/checkout@v4

@@ -628,6 +628,17 @@ export const content = {
       b('أكتر من 40', 'More than 40'),
     ],
     submit: b('ابدأ التجربة المجانية', 'Start my free trial'),
+    sending: b('جاري الإرسال...', 'Sending…'),
+    errorTitle: b('حصلت مشكلة وإحنا بنسجّل طلبك', 'Something went wrong saving your request'),
+    errorBody: b(
+      'جرب تاني بعد لحظة، أو ابعتلنا بياناتك على واتساب وهنكمل معاك من هناك.',
+      'Try again in a moment, or send your details on WhatsApp and we’ll take it from there.'
+    ),
+    whatsappFallback: b('ابعت بياناتك على واتساب', 'Send my details on WhatsApp'),
+    whatsappMessage: b(
+      'عايز أبدأ تجربتي المجانية على الفورمة.\nالاسم: {name}\nعدد المتدربين: {trainees}',
+      'I want to start my Elforma free trial.\nName: {name}\nTrainees: {trainees}'
+    ),
     disclaimer: b('بالمتابعة، أنت موافق على الشروط وسياسة الخصوصية.', 'By continuing you agree to our Terms and Privacy Policy.'),
     successTitle: b('تمام! استلمنا طلبك.', 'Done! We got your request.'),
     successBody: b(

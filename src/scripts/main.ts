@@ -1,5 +1,7 @@
 import { t } from '../lib/i18n';
 import type { Locale } from '../data/content';
+import { track } from '../lib/analytics';
+import { submitLead } from '../lib/leads';
 
 const root = document.documentElement;
 
@@ -150,10 +152,64 @@ if (pricingRoot) {
 /* Modals                                                              */
 /* ------------------------------------------------------------------ */
 
+function currentLang(): Locale {
+  return document.documentElement.lang === 'en' ? 'en' : 'ar';
+}
+
+/** The success/error blocks are siblings of the form wrapper, never inside it. */
+function trialScope(form: HTMLFormElement): HTMLElement | Document {
+  return form.closest('[data-trial-form-wrap]')?.parentElement ?? document;
+}
+
+function setFormBusy(form: HTMLFormElement, busy: boolean): void {
+  form.dataset.busy = String(busy);
+  form.setAttribute('aria-busy', String(busy));
+
+  const button = form.querySelector<HTMLButtonElement>('[data-submit-btn]');
+  if (button) button.disabled = busy;
+
+  form.querySelectorAll<HTMLElement>('[data-submit-spinner]').forEach((el) => el.classList.toggle('hidden', !busy));
+  form.querySelectorAll<HTMLElement>('[data-submit-arrow]').forEach((el) => el.classList.toggle('hidden', busy));
+
+  const label = form.querySelector<HTMLElement>('[data-submit-label]');
+  if (label) label.textContent = t(busy ? 'trial.sending' : 'trial.submit', currentLang());
+}
+
+function toggleTrialError(form: HTMLFormElement, show: boolean): void {
+  const error = trialScope(form).querySelector<HTMLElement>('[data-trial-error]');
+  if (error) error.hidden = !show;
+}
+
+/** Prefill the WhatsApp fallback with whatever the visitor already typed. */
+function syncWhatsappFallback(form: HTMLFormElement): void {
+  const link = trialScope(form).querySelector<HTMLAnchorElement>('[data-whatsapp-fallback]');
+  if (!link) return;
+
+  const base = link.dataset.waBase ?? '';
+  if (!base) return;
+
+  const data = new FormData(form);
+  const name = String(data.get('name') ?? '').trim() || '—';
+  const select = form.querySelector<HTMLSelectElement>('select[name="trainees"]');
+  const trainees = select?.selectedOptions[0]?.textContent?.trim() || '—';
+
+  const message = t('trial.whatsappMessage', currentLang())
+    .replace('{name}', name)
+    .replace('{trainees}', trainees);
+
+  link.href = `${base}?text=${encodeURIComponent(message)}`;
+}
+
 function resetTrial(): void {
-  document.querySelectorAll<HTMLFormElement>('[data-trial-form]').forEach((form) => form.reset());
+  document.querySelectorAll<HTMLFormElement>('[data-trial-form]').forEach((form) => {
+    form.reset();
+    setFormBusy(form, false);
+  });
   document.querySelectorAll<HTMLElement>('[data-trial-form-wrap]').forEach((wrap) => wrap.classList.remove('hidden'));
   document.querySelectorAll<HTMLElement>('[data-trial-success]').forEach((el) => {
+    el.hidden = true;
+  });
+  document.querySelectorAll<HTMLElement>('[data-trial-error]').forEach((el) => {
     el.hidden = true;
   });
 }
@@ -170,6 +226,17 @@ function closeModal(dialog: HTMLDialogElement): void {
   dialog.close();
 }
 
+/** Attribute a conversion to the section (or dialog) the CTA lives in. */
+function triggerLocation(trigger: HTMLElement): string {
+  const section = trigger.closest('section');
+  if (section?.id) return section.id;
+
+  const dialog = trigger.closest('dialog');
+  if (dialog?.id) return dialog.id.replace(/-modal$/, '');
+
+  return window.location.pathname;
+}
+
 document.querySelectorAll<HTMLElement>('[data-open-modal]').forEach((trigger) => {
   trigger.addEventListener('click', (event) => {
     event.preventDefault();
@@ -177,7 +244,10 @@ document.querySelectorAll<HTMLElement>('[data-open-modal]').forEach((trigger) =>
     if (parentDialog instanceof HTMLDialogElement) parentDialog.close();
     setMenu(false);
     const name = trigger.dataset.openModal;
-    if (name) openModal(name);
+    if (name) {
+      track('modal_open', { modal: name, location: triggerLocation(trigger) });
+      openModal(name);
+    }
   });
 });
 
@@ -195,17 +265,44 @@ document.querySelectorAll<HTMLDialogElement>('dialog[data-modal]').forEach((dial
 
 /* Works for the trial dialog and for the dedicated /trial page form alike. */
 document.querySelectorAll<HTMLFormElement>('[data-trial-form]').forEach((form) => {
-  form.addEventListener('submit', (event) => {
+  const source = form.dataset.trialSource ?? 'unknown';
+
+  form.addEventListener('submit', async (event) => {
     event.preventDefault();
-    if (!form.reportValidity()) return;
 
-    const wrap = form.closest<HTMLElement>('[data-trial-form-wrap]');
-    const scope = wrap?.parentElement ?? document;
-    const success = scope.querySelector<HTMLElement>('[data-trial-success]');
+    if (!form.reportValidity()) {
+      track('lead_submit_invalid', { source });
+      return;
+    }
+    if (form.dataset.busy === 'true') return;
 
-    wrap?.classList.add('hidden');
-    if (success) success.hidden = false;
+    toggleTrialError(form, false);
+    setFormBusy(form, true);
+    track('lead_submit', { source });
+
+    const result = await submitLead(form);
+
+    setFormBusy(form, false);
+
+    if (result.ok) {
+      track('lead_submit_success', { source });
+      form.closest<HTMLElement>('[data-trial-form-wrap]')?.classList.add('hidden');
+      const success = trialScope(form).querySelector<HTMLElement>('[data-trial-success]');
+      if (success) success.hidden = false;
+      return;
+    }
+
+    /* Keep what was typed: the error sits above the button so retrying is one click. */
+    track('lead_submit_error', { source, reason: result.reason });
+    syncWhatsappFallback(form);
+    toggleTrialError(form, true);
   });
+
+  trialScope(form)
+    .querySelectorAll<HTMLAnchorElement>('[data-whatsapp-fallback]')
+    .forEach((link) => {
+      link.addEventListener('click', () => track('lead_whatsapp_fallback', { source }));
+    });
 });
 
 /* ------------------------------------------------------------------ */
