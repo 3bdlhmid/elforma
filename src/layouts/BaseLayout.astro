@@ -1,86 +1,165 @@
 ---
 import '../styles/global.css';
 import { t } from '../lib/i18n';
+import { absoluteUrl, basePath, localeAlternates } from '../lib/routes';
+import { content, type Locale } from '../data/content';
+import frauncesLatn from '../assets/fonts/fraunces-latin.woff2?url';
+import jakartaLatn from '../assets/fonts/jakarta-latin.woff2?url';
+import alexandriaArab from '../assets/fonts/alexandria-arabic.woff2?url';
 
 interface Props {
+  /** Locale of the route being rendered. Drives lang/dir, meta and schema. */
+  lang?: Locale;
   title?: string;
   description?: string;
-  /** Content key used to rebuild the document title when switching AR/EN. */
-  titleKey?: string;
+  /** Emit a localized FAQPage node (pages that actually render the FAQ). */
+  faq?: boolean;
+  /** Override the social share image (path under the site base). */
+  ogImage?: string;
+  noindex?: boolean;
 }
 
 const {
-  title = 'الفورمة | منصة إدارة التدريب والجيم للمدربين العرب',
-  description = 'اجمع مشتركيك، خطط التمرين والتغذية، صور التطور وتحصيل الاشتراكات في منصة واحدة متكاملة باسمك وهويتك.',
-  titleKey = 'meta.title',
+  lang = 'ar',
+  title = t('meta.title', lang),
+  description = t('meta.description', lang),
+  faq = false,
+  ogImage,
+  noindex = false,
 } = Astro.props;
 
-const base = import.meta.env.BASE_URL;
-const basePath = base.endsWith('/') ? base : `${base}/`;
-const schema = {
-  '@context': 'https://schema.org',
-  '@type': 'SoftwareApplication',
-  name: 'Elforma',
-  alternateName: 'الفورمة',
-  applicationCategory: 'HealthApplication',
-  operatingSystem: 'Web, iOS, Android',
-  description:
-    'All-in-one fitness coaching and gym management platform for Arab coaches, nutritionists and gym teams.',
-  offers: {
-    '@type': 'Offer',
-    price: '850',
-    priceCurrency: 'EGP',
+const site = Astro.site;
+const canonical = absoluteUrl(Astro.url.pathname, site);
+
+/* Arabic at the base path, English under /en/ — reciprocal and crawlable. */
+const alternates = localeAlternates(Astro.url.pathname);
+const arUrl = absoluteUrl(alternates.ar, site);
+const enUrl = absoluteUrl(alternates.en, site);
+
+const shareImage = absoluteUrl(ogImage ?? `${basePath}og-image.png`, site);
+const homeUrl = absoluteUrl(basePath, site);
+const localeTag = lang === 'ar' ? 'ar_EG' : 'en_US';
+const localeAlt = lang === 'ar' ? 'en_US' : 'ar_EG';
+const appName = lang === 'ar' ? 'الفورمة' : 'Elforma';
+const appNameAlt = lang === 'ar' ? 'Elforma' : 'الفورمة';
+
+const graph: Record<string, unknown>[] = [
+  {
+    '@type': 'Organization',
+    '@id': `${homeUrl}#organization`,
+    name: 'Elforma',
+    alternateName: 'الفورمة',
+    url: homeUrl,
+    logo: absoluteUrl(`${basePath}logo.svg`, site),
+    areaServed: ['EG', 'SA', 'AE'],
   },
-  areaServed: ['EG', 'SA', 'AE'],
-};
+  {
+    '@type': 'SoftwareApplication',
+    '@id': `${homeUrl}#software`,
+    name: appName,
+    alternateName: appNameAlt,
+    url: lang === 'ar' ? arUrl : enUrl,
+    applicationCategory: 'HealthApplication',
+    applicationSubCategory: t('schema.subCategory', lang),
+    operatingSystem: 'Web, iOS, Android',
+    inLanguage: lang,
+    description,
+    publisher: { '@id': `${homeUrl}#organization` },
+    offers: {
+      '@type': 'Offer',
+      name: t('schema.offerName', lang),
+      price: '850',
+      priceCurrency: 'EGP',
+      url: absoluteUrl(`${basePath}${lang === 'ar' ? '' : 'en/'}pricing/`, site),
+      availability: 'https://schema.org/InStock',
+    },
+    aggregateRating: {
+      '@type': 'AggregateRating',
+      ratingValue: '4.9',
+      bestRating: '5',
+      ratingCount: '320',
+    },
+    areaServed: ['EG', 'SA', 'AE'],
+  },
+];
+
+if (faq) {
+  graph.push({
+    '@type': 'FAQPage',
+    '@id': `${canonical}#faq`,
+    inLanguage: lang,
+    mainEntity: content.faq.items.map((item) => ({
+      '@type': 'Question',
+      name: item.q[lang],
+      acceptedAnswer: { '@type': 'Answer', text: item.a[lang] },
+    })),
+  });
+}
+
+const schema = { '@context': 'https://schema.org', '@graph': graph };
+
+/* Only the fonts this locale paints above the fold are preloaded (hash-safe
+   URLs, so the preload always matches the @font-face request). */
+const preloadFonts = lang === 'ar' ? [alexandriaArab, jakartaLatn] : [frauncesLatn, jakartaLatn];
 ---
 
 <!doctype html>
-<html lang="ar" dir="rtl" data-lang="ar">
+<html lang={lang} dir={lang === 'ar' ? 'rtl' : 'ltr'} data-lang={lang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    {preloadFonts.map((href) => (
+      <link rel="preload" href={href} as="font" type="font/woff2" crossorigin="anonymous" />
+    ))}
+
     <meta name="theme-color" content="#F4EFE6" />
     <meta name="generator" content={Astro.generator} />
-    <link rel="icon" type="image/svg+xml" href={`${basePath}logo.svg`} />
+
     <title>{title}</title>
     <meta name="description" content={description} />
+    <meta name="robots" content={noindex ? 'noindex,follow' : 'index,follow,max-image-preview:large'} />
+
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang="ar" href={arUrl} />
+    <link rel="alternate" hreflang="ar-EG" href={arUrl} />
+    <link rel="alternate" hreflang="en" href={enUrl} />
+    <link rel="alternate" hreflang="x-default" href={arUrl} />
+
+    <link rel="icon" type="image/svg+xml" href={`${basePath}logo.svg`} />
+    <link rel="apple-touch-icon" href={`${basePath}logo.svg`} />
+
+    <meta property="og:site_name" content="Elforma" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:type" content="website" />
-    <meta property="og:locale" content="ar_EG" />
+    <meta property="og:locale" content={localeTag} />
+    <meta property="og:locale:alternate" content={localeAlt} />
+    <meta property="og:image" content={shareImage} />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={t('meta.ogAlt', lang)} />
+
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="robots" content="index,follow" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={shareImage} />
+    <meta name="twitter:image:alt" content={t('meta.ogAlt', lang)} />
+
     <script type="application/ld+json" set:html={JSON.stringify(schema)} />
 
     <script is:inline>
-      (function () {
-        try {
-          var lang = localStorage.getItem('elforma-lang');
-          if (lang === 'ar' || lang === 'en') {
-            document.documentElement.lang = lang;
-            document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
-            document.documentElement.dataset.lang = lang;
-          }
-        } catch (error) {}
-        document.documentElement.classList.add('js');
-      })();
+      document.documentElement.classList.add('js');
     </script>
-
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,800;9..144,900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Alexandria:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@600;700&display=swap"
-      rel="stylesheet"
-    />
   </head>
-  <body class="min-h-dvh bg-canvas text-ink antialiased" data-page-title={titleKey}>
+  <body class="min-h-dvh bg-canvas text-ink antialiased">
     <a
       href="#main"
       class="sr-only focus:not-sr-only focus:fixed focus:start-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-ink focus:px-5 focus:py-2.5 focus:text-xs focus:font-bold focus:uppercase focus:tracking-widest focus:text-accent-yellow"
-      data-i18n="common.skip"
     >
-      {t('common.skip')}
+      {t('common.skip', lang)}
     </a>
     <slot />
     <script src="../scripts/main.ts"></script>

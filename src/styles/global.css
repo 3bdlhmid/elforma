@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "./fonts.css";
 
 @theme {
   /* ── Core brand tokens ─────────────────────────────────────────── */
@@ -7,6 +8,8 @@
   --ink-primary: #18181b;
   --ink-muted: #52525b;
   --accent-orange: #ff7a00;
+  /* Deeper tint used only for orange *text*: #ff7a00 is 2.3:1 on the canvas. */
+  --accent-orange-ink: #b84300;
   --accent-orange-start: #ff8a00;
   --accent-orange-end: #ff5e00;
   --accent-yellow: #ffc83d;
@@ -21,6 +24,11 @@
   --color-muted: var(--ink-muted);
 
   --color-accent-orange: var(--accent-orange);
+  /* Orange that is safe as *text*; the bright brand orange stays for fills. */
+  --color-accent-orange-ink: var(--accent-orange-ink);
+  /* Micro copy neutral: ink below 60% opacity falls under AA on the cream
+     canvas, so anything that small uses this solid shade instead of a tint. */
+  --color-ink-soft: #5f5f66;
   --color-accent-yellow: var(--accent-yellow);
   --color-accent-rust: var(--accent-rust);
   --color-accent-amber: var(--accent-amber);
@@ -44,11 +52,10 @@
   --color-stone-600: #56504a;
 
   /* ── Typography ───────────────────────────────────────────────── */
-  --font-display: "Fraunces", "IBM Plex Sans Arabic", "Alexandria", ui-serif, Georgia, serif;
-  --font-heading: "Fraunces", "IBM Plex Sans Arabic", "Alexandria", ui-serif, Georgia, serif;
-  --font-body: "Plus Jakarta Sans", "Alexandria", "IBM Plex Sans Arabic", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Fraunces", "Alexandria", ui-serif, Georgia, serif;
+  --font-body: "Plus Jakarta Sans", "Alexandria", ui-sans-serif, system-ui, sans-serif;
   --font-latin: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
-  --font-arabic: "Alexandria", "IBM Plex Sans Arabic", ui-sans-serif, system-ui, sans-serif;
+  --font-arabic: "Alexandria", ui-sans-serif, system-ui, sans-serif;
 
   /* ── Depth ────────────────────────────────────────────────────── */
   --shadow-card: 0 18px 44px -26px rgb(24 24 27 / 0.22);
@@ -99,9 +106,9 @@
   }
 
   /* Arabic script needs air: no negative tracking, taller leading */
-  html[lang="ar"] :is(h1, h2, h3, h4, h5, h6, .display) {
+  html[lang="ar"] :is(h1, h2, h3, h4, h5, h6) {
     letter-spacing: 0;
-    line-height: 1.24;
+    line-height: 1.3;
     font-family: var(--font-arabic);
   }
 
@@ -159,7 +166,15 @@
     font-family: var(--font-display);
     font-weight: 800;
     letter-spacing: -0.03em;
-    line-height: 0.98;
+    line-height: 1.05;
+  }
+
+  /* Declared after `.display` so Arabic display type keeps its leading and
+     tracking even where the `.display` class is applied. */
+  html[lang="ar"] .display {
+    font-family: var(--font-arabic);
+    letter-spacing: 0;
+    line-height: 1.3;
   }
 
   /* Uppercase micro label */
@@ -272,6 +287,17 @@
 }
 
 @layer utilities {
+  /*
+   * Big sections that start well below the fold skip layout and paint until
+   * they near the viewport. Not for sections holding `position: sticky`
+   * children, nor for a page whose whole body is one section right under the
+   * hero: there the content is already at (or beside) the fold.
+   */
+  .cv-auto {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 900px;
+  }
+
   .nums {
     font-family: var(--font-latin);
     font-variant-numeric: tabular-nums;

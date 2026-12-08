@@ -12,21 +12,23 @@ import FaqAndCta from '../components/FaqAndCta.astro';
 import Footer from '../components/Footer.astro';
 import TrialModal from '../components/TrialModal.astro';
 import PreviewModal from '../components/PreviewModal.astro';
+
+const { lang = 'ar' } = Astro.props as { lang?: 'ar' | 'en' };
 ---
 
-<BaseLayout>
-  <Navbar />
+<BaseLayout lang={lang} faq>
+  <Navbar lang={lang} />
   <main id="main">
-    <Hero />
-    <EditorialIntro />
-    <PainVsSolution />
-    <WorkflowShowcase />
-    <FeaturesBento />
-    <PersonasTabs />
-    <Pricing />
-    <FaqAndCta />
+    <Hero lang={lang} />
+    <EditorialIntro lang={lang} />
+    <PainVsSolution lang={lang} />
+    <WorkflowShowcase lang={lang} />
+    <FeaturesBento lang={lang} />
+    <PersonasTabs lang={lang} />
+    <Pricing lang={lang} />
+    <FaqAndCta lang={lang} />
   </main>
-  <Footer />
-  <TrialModal />
-  <PreviewModal />
+  <Footer lang={lang} />
+  <TrialModal lang={lang} />
+  <PreviewModal lang={lang} />
 </BaseLayout>

@@ -2,6 +2,8 @@
 import { ArrowLeft, Check, ClipboardList, Dumbbell, UserRound, Wallet } from '@lucide/astro';
 import SectionHeading from './SectionHeading.astro';
 import { t } from '../lib/i18n';
+const { lang = 'ar' } = Astro.props as { lang?: 'ar' | 'en' };
+const tr = (key: string, locale: 'ar' | 'en' = lang) => t(key, locale);
 import { content } from '../data/content';
 
 const steps = content.workflow.steps;
@@ -12,7 +14,7 @@ const macroCount = 3;
 const macroValues = ['185g', '220g', '65g'];
 ---
 
-<section class="relative py-6 sm:py-8">
+<section class="cv-auto relative py-6 sm:py-8">
   <div class="mx-auto max-w-7xl px-3 sm:px-6 lg:px-8">
     <div class="reveal sheet relative overflow-hidden rounded-[36px] px-5 py-14 sm:px-9 sm:py-16 lg:px-12 lg:py-20">
       <div aria-hidden="true" class="pointer-events-none absolute inset-0">
@@ -21,10 +23,10 @@ const macroValues = ['185g', '220g', '65g'];
       </div>
 
       <div class="relative">
-        <SectionHeading eyebrow="workflow.eyebrow" title="workflow.title" subtitle="workflow.subtitle" align="start" />
+        <SectionHeading lang={lang} eyebrow="workflow.eyebrow" title="workflow.title" subtitle="workflow.subtitle" align="start" />
 
         <div data-tabs class="reveal mt-10 grid gap-6 lg:mt-12 lg:grid-cols-[0.82fr_1.18fr] lg:gap-10">
-          <div class="space-y-2.5" role="tablist" aria-label="Workflow steps">
+          <div class="space-y-2.5" role="tablist" aria-label={tr('common.labels.workflowSteps')}>
             {steps.map((_, index) => {
               const Icon = stepIcons[index] ?? UserRound;
               return (
@@ -43,14 +45,14 @@ const macroValues = ['185g', '220g', '65g'];
                     <Icon class="size-4" />
                   </span>
                   <span class="min-w-0 flex-1">
-                    <span class="eyebrow block text-[9px] text-ink/45 group-data-[active=true]:text-accent-yellow" data-i18n={`workflow.steps.${index}.label`}>
-                      {t(`workflow.steps.${index}.label`)}
+                    <span class="eyebrow block text-[9px] text-ink-soft group-data-[active=true]:text-accent-yellow" data-i18n={`workflow.steps.${index}.label`}>
+                      {tr(`workflow.steps.${index}.label`)}
                     </span>
                     <span class="mt-1 block truncate font-display text-sm font-extrabold text-ink group-data-[active=true]:text-white" data-i18n={`workflow.steps.${index}.title`}>
-                      {t(`workflow.steps.${index}.title`)}
+                      {tr(`workflow.steps.${index}.title`)}
                     </span>
                   </span>
-                  <ArrowLeft class="size-4 shrink-0 text-ink/20 transition group-data-[active=true]:text-accent-orange ltr:rotate-180" />
+                  <ArrowLeft class="size-4 shrink-0 text-ink/20 transition group-data-[active=true]:text-accent-orange-ink ltr:rotate-180" />
                 </button>
               );
             })}
@@ -58,9 +60,9 @@ const macroValues = ['185g', '220g', '65g'];
             <div class="rounded-2xl bg-accent-amber/20 p-3.5">
               <p class="flex items-center gap-1.5 text-[11px] font-bold text-ink">
                 <Check class="size-3.5 shrink-0" />
-                <span data-i18n="workflow.tipTitle">{t('workflow.tipTitle')}</span>
+                <span data-i18n="workflow.tipTitle">{tr('workflow.tipTitle')}</span>
               </p>
-              <p class="mt-1.5 ps-5 text-[10px] leading-5 text-ink/65" data-i18n="workflow.tipBody">{t('workflow.tipBody')}</p>
+              <p class="mt-1.5 ps-5 text-[10px] leading-5 text-ink/65" data-i18n="workflow.tipBody">{tr('workflow.tipBody')}</p>
             </div>
           </div>
 
@@ -73,7 +75,7 @@ const macroValues = ['185g', '220g', '65g'];
                 </div>
                 <span class="inline-flex items-center gap-1.5 rounded-full bg-white/[0.07] px-2.5 py-1 text-[9px] text-white/60">
                   <span class="size-1.5 rounded-full bg-accent-amber animate-pulse-dot"></span>
-                  <span data-i18n="common.demo">{t('common.demo')}</span>
+                  <span data-i18n="common.demo">{tr('common.demo')}</span>
                 </span>
               </div>
 
@@ -82,20 +84,20 @@ const macroValues = ['185g', '220g', '65g'];
                 <div class="rounded-2xl bg-white/[0.06] p-3.5">
                   <div class="flex items-center justify-between gap-2">
                     <div class="flex items-center gap-2.5">
-                      <span class="grid size-9 place-items-center rounded-full bg-accent-orange text-[11px] font-bold text-ink">ك</span>
+                      <span class="grid size-9 place-items-center rounded-full bg-accent-orange text-[11px] font-bold text-ink">{lang === 'ar' ? 'ك' : 'K'}</span>
                       <div>
-                        <p class="text-[11px] font-bold text-white" data-i18n="workflow.steps.0.mockTitle">{t('workflow.steps.0.mockTitle')}</p>
-                        <p class="mt-0.5 text-[8px] text-white/50" data-i18n="workflow.steps.0.checkinMeta">{t('workflow.steps.0.checkinMeta')}</p>
+                        <p class="text-[11px] font-bold text-white" data-i18n="workflow.steps.0.mockTitle">{tr('workflow.steps.0.mockTitle')}</p>
+                        <p class="mt-0.5 text-[8px] text-white/50" data-i18n="workflow.steps.0.checkinMeta">{tr('workflow.steps.0.checkinMeta')}</p>
                       </div>
                     </div>
-                    <span class="rounded-full bg-accent-amber px-2 py-0.5 text-[8px] font-bold text-ink" data-i18n="workflow.steps.0.mockBadge">{t('workflow.steps.0.mockBadge')}</span>
+                    <span class="rounded-full bg-accent-amber px-2 py-0.5 text-[8px] font-bold text-ink" data-i18n="workflow.steps.0.mockBadge">{tr('workflow.steps.0.mockBadge')}</span>
                   </div>
 
                   <div class="mt-3 grid grid-cols-3 gap-1.5">
                     {Array.from({ length: metricCount }).map((_, metric) => (
                       <div class="rounded-lg bg-white/[0.06] p-2">
-                        <p class="text-[7px] text-white/55" data-i18n={`workflow.steps.0.metrics.${metric}.label`}>{t(`workflow.steps.0.metrics.${metric}.label`)}</p>
-                        <p class="nums mt-0.5 text-[11px] font-bold text-white" data-i18n={`workflow.steps.0.metrics.${metric}.value`}>{t(`workflow.steps.0.metrics.${metric}.value`)}</p>
+                        <p class="text-[7px] text-white/55" data-i18n={`workflow.steps.0.metrics.${metric}.label`}>{tr(`workflow.steps.0.metrics.${metric}.label`)}</p>
+                        <p class="nums mt-0.5 text-[11px] font-bold text-white" data-i18n={`workflow.steps.0.metrics.${metric}.value`}>{tr(`workflow.steps.0.metrics.${metric}.value`)}</p>
                       </div>
                     ))}
                   </div>
@@ -103,14 +105,14 @@ const macroValues = ['185g', '220g', '65g'];
                   <div class="mt-2.5 flex items-center justify-between gap-2 rounded-xl bg-accent-yellow px-3 py-2 text-ink">
                     <span class="flex items-center gap-1.5 text-[9px] font-bold">
                       <Check class="size-3" stroke-width={3} />
-                      <span data-i18n="workflow.steps.0.checkinLabel">{t('workflow.steps.0.checkinLabel')}</span>
+                      <span data-i18n="workflow.steps.0.checkinLabel">{tr('workflow.steps.0.checkinLabel')}</span>
                     </span>
                     <span class="nums text-[8px] font-semibold text-ink/70">92%</span>
                   </div>
 
                   <div class="mt-2 flex items-center gap-1.5 rounded-lg bg-white/[0.06] px-2 py-1.5 text-[8px] text-white/70">
                     <span class="size-1.5 shrink-0 rounded-full bg-accent-orange"></span>
-                    <span data-i18n="workflow.steps.0.note">{t('workflow.steps.0.note')}</span>
+                    <span data-i18n="workflow.steps.0.note">{tr('workflow.steps.0.note')}</span>
                   </div>
                 </div>
               </div>
@@ -119,27 +121,27 @@ const macroValues = ['185g', '220g', '65g'];
               <div role="tabpanel" id="workflow-panel-1" aria-labelledby="workflow-tab-1" data-tab-panel="workflow-1" hidden>
                 <div class="rounded-2xl bg-white/[0.06] p-3.5">
                   <div class="flex items-center justify-between gap-2">
-                    <p class="text-[11px] font-bold text-white" data-i18n="workflow.steps.1.mockTitle">{t('workflow.steps.1.mockTitle')}</p>
-                    <span class="rounded-full bg-accent-amber px-2 py-0.5 text-[8px] font-bold text-ink" data-i18n="workflow.steps.1.mockBadge">{t('workflow.steps.1.mockBadge')}</span>
+                    <p class="text-[11px] font-bold text-white" data-i18n="workflow.steps.1.mockTitle">{tr('workflow.steps.1.mockTitle')}</p>
+                    <span class="rounded-full bg-accent-amber px-2 py-0.5 text-[8px] font-bold text-ink" data-i18n="workflow.steps.1.mockBadge">{tr('workflow.steps.1.mockBadge')}</span>
                   </div>
 
                   <div class="mt-3 space-y-1.5">
                     {Array.from({ length: planRowCount }).map((_, row) => (
                       <div class="flex items-center gap-2 rounded-lg bg-white/[0.06] px-2.5 py-2">
-                        <Dumbbell class="size-3 shrink-0 text-accent-orange" />
-                        <span class="flex-1 truncate text-[10px] font-medium text-white" data-i18n={`workflow.steps.1.planRows.${row}.name`}>{t(`workflow.steps.1.planRows.${row}.name`)}</span>
-                        <span class="nums shrink-0 text-[9px] font-semibold text-white/55" data-i18n={`workflow.steps.1.planRows.${row}.value`}>{t(`workflow.steps.1.planRows.${row}.value`)}</span>
+                        <Dumbbell class="size-3 shrink-0 text-accent-orange-ink" />
+                        <span class="flex-1 truncate text-[10px] font-medium text-white" data-i18n={`workflow.steps.1.planRows.${row}.name`}>{tr(`workflow.steps.1.planRows.${row}.name`)}</span>
+                        <span class="nums shrink-0 text-[9px] font-semibold text-white/55" data-i18n={`workflow.steps.1.planRows.${row}.value`}>{tr(`workflow.steps.1.planRows.${row}.value`)}</span>
                         <Check class="size-3 shrink-0 text-accent-amber" />
                       </div>
                     ))}
                   </div>
 
                   <div class="mt-2.5 rounded-xl bg-white/[0.06] p-2.5">
-                    <p class="text-[8px] font-semibold text-white/55" data-i18n="workflow.steps.1.macrosTitle">{t('workflow.steps.1.macrosTitle')}</p>
+                    <p class="text-[8px] font-semibold text-white/55" data-i18n="workflow.steps.1.macrosTitle">{tr('workflow.steps.1.macrosTitle')}</p>
                     <div class="mt-1.5 grid grid-cols-3 gap-1.5">
                       {Array.from({ length: macroCount }).map((_, macro) => (
                         <div class="rounded-lg bg-white/[0.06] px-2 py-1.5">
-                          <p class="text-[7px] text-white/50" data-i18n={`workflow.steps.1.macros.${macro}.label`}>{t(`workflow.steps.1.macros.${macro}.label`)}</p>
+                          <p class="text-[7px] text-white/50" data-i18n={`workflow.steps.1.macros.${macro}.label`}>{tr(`workflow.steps.1.macros.${macro}.label`)}</p>
                           <p class="nums text-[10px] font-bold text-accent-yellow">{macroValues[macro] ?? ''}</p>
                         </div>
                       ))}
@@ -147,9 +149,9 @@ const macroValues = ['185g', '220g', '65g'];
                   </div>
 
                   <div class="mt-2.5 flex items-center justify-between gap-2">
-                    <span class="nums text-[9px] font-semibold text-white/55" data-i18n="workflow.steps.1.calories">{t('workflow.steps.1.calories')}</span>
+                    <span class="nums text-[9px] font-semibold text-white/55" data-i18n="workflow.steps.1.calories">{tr('workflow.steps.1.calories')}</span>
                     <button type="button" class="rounded-full bg-accent-yellow px-3 py-1.5 text-[8px] font-bold text-ink transition hover:bg-white focus-visible:ring-2 focus-visible:ring-accent-orange focus-visible:ring-offset-2 focus-visible:ring-offset-ink">
-                      <span data-i18n="workflow.steps.1.action">{t('workflow.steps.1.action')}</span>
+                      <span data-i18n="workflow.steps.1.action">{tr('workflow.steps.1.action')}</span>
                     </button>
                   </div>
                 </div>
@@ -160,14 +162,14 @@ const macroValues = ['185g', '220g', '65g'];
                 <div class="space-y-2.5">
                   <div class="rounded-2xl bg-white/[0.06] p-3.5">
                     <div class="flex items-center justify-between gap-2">
-                      <p class="text-[11px] font-bold text-white" data-i18n="workflow.steps.2.mockTitle">{t('workflow.steps.2.mockTitle')}</p>
-                      <span class="rounded-full bg-white/10 px-2 py-0.5 text-[8px] font-bold text-accent-amber" data-i18n="workflow.steps.2.mockBadge">{t('workflow.steps.2.mockBadge')}</span>
+                      <p class="text-[11px] font-bold text-white" data-i18n="workflow.steps.2.mockTitle">{tr('workflow.steps.2.mockTitle')}</p>
+                      <span class="rounded-full bg-white/10 px-2 py-0.5 text-[8px] font-bold text-accent-amber" data-i18n="workflow.steps.2.mockBadge">{tr('workflow.steps.2.mockBadge')}</span>
                     </div>
                     <div class="mt-2.5 grid grid-cols-3 gap-1.5">
                       {Array.from({ length: metricCount }).map((_, metric) => (
                         <div class="rounded-lg bg-white/[0.06] p-2">
-                          <p class="text-[7px] text-white/55" data-i18n={`workflow.steps.2.metrics.${metric}.label`}>{t(`workflow.steps.2.metrics.${metric}.label`)}</p>
-                          <p class="nums mt-0.5 text-[10px] font-bold text-white" data-i18n={`workflow.steps.2.metrics.${metric}.value`}>{t(`workflow.steps.2.metrics.${metric}.value`)}</p>
+                          <p class="text-[7px] text-white/55" data-i18n={`workflow.steps.2.metrics.${metric}.label`}>{tr(`workflow.steps.2.metrics.${metric}.label`)}</p>
+                          <p class="nums mt-0.5 text-[10px] font-bold text-white" data-i18n={`workflow.steps.2.metrics.${metric}.value`}>{tr(`workflow.steps.2.metrics.${metric}.value`)}</p>
                         </div>
                       ))}
                     </div>
@@ -175,14 +177,14 @@ const macroValues = ['185g', '220g', '65g'];
 
                   <div class="focal rounded-2xl p-3.5">
                     <div class="flex items-center justify-between gap-2">
-                      <p class="text-[10px] font-bold text-ink" data-i18n="workflow.steps.2.paymentTitle">{t('workflow.steps.2.paymentTitle')}</p>
-                      <span class="rounded-full bg-ink px-2 py-0.5 text-[8px] font-bold text-accent-amber" data-i18n="workflow.steps.2.paymentStatus">{t('workflow.steps.2.paymentStatus')}</span>
+                      <p class="text-[10px] font-bold text-ink" data-i18n="workflow.steps.2.paymentTitle">{tr('workflow.steps.2.paymentTitle')}</p>
+                      <span class="rounded-full bg-ink px-2 py-0.5 text-[8px] font-bold text-accent-amber" data-i18n="workflow.steps.2.paymentStatus">{tr('workflow.steps.2.paymentStatus')}</span>
                     </div>
-                    <p class="nums mt-1 font-display text-2xl font-extrabold text-ink" data-i18n="workflow.steps.2.paymentValue">{t('workflow.steps.2.paymentValue')}</p>
+                    <p class="nums mt-1 font-display text-2xl font-extrabold text-ink" data-i18n="workflow.steps.2.paymentValue">{tr('workflow.steps.2.paymentValue')}</p>
                     <div class="mt-1.5 flex items-center justify-between gap-2">
-                      <span class="text-[8px] font-medium text-ink/60" data-i18n="workflow.steps.2.renewal">{t('workflow.steps.2.renewal')}</span>
+                      <span class="text-[8px] font-medium text-ink/85" data-i18n="workflow.steps.2.renewal">{tr('workflow.steps.2.renewal')}</span>
                       <button type="button" class="rounded-full bg-ink px-2.5 py-1 text-[8px] font-bold text-accent-yellow transition hover:bg-ink/85 focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2">
-                        <span data-i18n="workflow.steps.2.action">{t('workflow.steps.2.action')}</span>
+                        <span data-i18n="workflow.steps.2.action">{tr('workflow.steps.2.action')}</span>
                       </button>
                     </div>
                   </div>

@@ -2,6 +2,8 @@
 import { ArrowLeft, Check, Plus, ShieldCheck, Sparkles } from '@lucide/astro';
 import SectionHeading from './SectionHeading.astro';
 import { t } from '../lib/i18n';
+const { lang = 'ar' } = Astro.props as { lang?: 'ar' | 'en' };
+const tr = (key: string, locale: 'ar' | 'en' = lang) => t(key, locale);
 import { content } from '../data/content';
 
 const faqItems = content.faq.items;
@@ -13,12 +15,12 @@ const successSteps = content.trial.successSteps;
   <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
     <div class="grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
       <div class="reveal lg:sticky lg:top-28 lg:self-start">
-        <SectionHeading eyebrow="faq.eyebrow" title="faq.title" subtitle="faq.subtitle" align="start" />
+        <SectionHeading lang={lang} eyebrow="faq.eyebrow" title="faq.title" subtitle="faq.subtitle" align="start" />
         <div class="mt-7 inline-flex items-center gap-2 rounded-full bg-surface px-4 py-2.5 text-xs font-medium text-muted">
           <ShieldCheck class="size-4 text-accent-rust" />
           <span class="nums font-semibold text-ink">256-bit SSL</span>
           <span class="h-3 w-px bg-ink/15"></span>
-          <span data-i18n="pricing.baselineItems.3">{t('pricing.baselineItems.3')}</span>
+          <span data-i18n="pricing.baselineItems.3">{tr('pricing.baselineItems.3')}</span>
         </div>
       </div>
 
@@ -26,13 +28,13 @@ const successSteps = content.trial.successSteps;
         {faqItems.map((_, index) => (
           <details class="group border-b border-ink/10 first:border-t" open={index === 0}>
             <summary class="flex cursor-pointer list-none items-center justify-between gap-4 py-5 focus-visible:rounded-lg">
-              <span class="text-sm font-semibold leading-6 text-ink sm:text-base" data-i18n={`faq.items.${index}.q`}>{t(`faq.items.${index}.q`)}</span>
+              <h3 class="font-body text-sm font-semibold leading-6 tracking-normal text-ink sm:text-base" data-i18n={`faq.items.${index}.q`}>{tr(`faq.items.${index}.q`)}</h3>
               <span class="grid size-8 shrink-0 place-items-center rounded-full border border-ink/15 text-ink transition group-open:border-transparent group-open:bg-accent-yellow">
                 <Plus class="size-3.5 transition-transform duration-300 group-open:rotate-45" />
               </span>
             </summary>
             <div class="pb-5 pe-12 text-sm leading-7 text-muted">
-              <span data-i18n={`faq.items.${index}.a`}>{t(`faq.items.${index}.a`)}</span>
+              <span data-i18n={`faq.items.${index}.a`}>{tr(`faq.items.${index}.a`)}</span>
             </div>
           </details>
         ))}
@@ -49,23 +51,23 @@ const successSteps = content.trial.successSteps;
         <div>
           <span class="eyebrow inline-flex items-center gap-2 rounded-full bg-accent-amber px-3.5 py-1.5 text-[9px] text-ink">
             <Sparkles class="size-3" />
-            <span data-i18n="faq.cta.badge">{t('faq.cta.badge')}</span>
+            <span data-i18n="faq.cta.badge">{tr('faq.cta.badge')}</span>
           </span>
           <h2 class="display mt-5 max-w-xl text-balance text-[2rem] text-white sm:text-[2.6rem] lg:text-[2.9rem]">
-            <span data-i18n="faq.cta.title">{t('faq.cta.title')}</span>
+            <span data-i18n="faq.cta.title">{tr('faq.cta.title')}</span>
           </h2>
           <p class="mt-4 max-w-lg text-sm leading-7 text-white/60 sm:text-base">
-            <span data-i18n="faq.cta.sub">{t('faq.cta.sub')}</span>
+            <span data-i18n="faq.cta.sub">{tr('faq.cta.sub')}</span>
           </p>
 
           <div class="mt-8 flex flex-col items-start gap-4 sm:flex-row sm:items-center">
             <button type="button" data-open-modal="trial" class="pill pill-yellow f-badge-cut group px-7 py-4">
-              <span data-i18n="faq.cta.cta">{t('faq.cta.cta')}</span>
+              <span data-i18n="faq.cta.cta">{tr('faq.cta.cta')}</span>
               <ArrowLeft class="size-4 transition-transform group-hover:-translate-x-1 ltr:rotate-180" />
             </button>
             <p class="flex items-center gap-1.5 text-xs text-white/55">
               <Check class="size-3.5 text-accent-amber" stroke-width={3} />
-              <span data-i18n="faq.cta.note">{t('faq.cta.note')}</span>
+              <span data-i18n="faq.cta.note">{tr('faq.cta.note')}</span>
             </p>
           </div>
 
@@ -73,7 +75,7 @@ const successSteps = content.trial.successSteps;
             {ctaChips.map((_, index) => (
               <span class="inline-flex items-center gap-1.5 rounded-full bg-white/[0.07] px-3 py-1.5 text-[10px] font-medium text-white/65">
                 <Check class="size-3 text-accent-amber" stroke-width={3} />
-                <span data-i18n={`faq.cta.chips.${index}`}>{t(`faq.cta.chips.${index}`)}</span>
+                <span data-i18n={`faq.cta.chips.${index}`}>{tr(`faq.cta.chips.${index}`)}</span>
               </span>
             ))}
           </div>
@@ -82,11 +84,11 @@ const successSteps = content.trial.successSteps;
         <div class="relative mx-auto w-full max-w-sm">
           <div class="relative rotate-[-2deg] rounded-[1.75rem] bg-surface p-5 shadow-lift">
             <div class="flex items-center justify-between">
-              <span class="eyebrow flex items-center gap-2 text-[9px] text-ink/45">
+              <span class="eyebrow flex items-center gap-2 text-[9px] text-ink-soft">
                 <span class="grid size-6 place-items-center rounded-md bg-ink font-display text-[11px] font-extrabold text-accent-yellow">e</span>
                 ELFORMA
               </span>
-              <span class="nums rounded-full bg-accent-yellow px-2.5 py-1 text-[9px] font-bold text-ink" data-i18n="trial.daysLeft">{t('trial.daysLeft')}</span>
+              <span class="nums rounded-full bg-accent-yellow px-2.5 py-1 text-[9px] font-bold text-ink" data-i18n="trial.daysLeft">{tr('trial.daysLeft')}</span>
             </div>
 
             <div class="mt-5 flex items-center gap-3">
@@ -94,8 +96,8 @@ const successSteps = content.trial.successSteps;
                 <Check class="size-6" stroke-width={3} />
               </span>
               <div>
-                <p class="font-display text-base font-extrabold text-ink" data-i18n="trial.ready">{t('trial.ready')}</p>
-                <p class="mt-0.5 text-[10px] text-muted" data-i18n="trial.eyebrow">{t('trial.eyebrow')}</p>
+                <p class="font-display text-base font-extrabold text-ink" data-i18n="trial.ready">{tr('trial.ready')}</p>
+                <p class="mt-0.5 text-[10px] text-muted" data-i18n="trial.eyebrow">{tr('trial.eyebrow')}</p>
               </div>
             </div>
 
@@ -107,15 +109,15 @@ const successSteps = content.trial.successSteps;
               {successSteps.map((_, index) => (
                 <li class="flex items-center gap-2 text-[11px] text-muted">
                   <span class="grid size-4 shrink-0 place-items-center rounded-full bg-canvas">
-                    <Check class="size-2.5 text-accent-orange" stroke-width={3} />
+                    <Check class="size-2.5 text-accent-orange-ink" stroke-width={3} />
                   </span>
-                  <span data-i18n={`trial.successSteps.${index}`}>{t(`trial.successSteps.${index}`)}</span>
+                  <span data-i18n={`trial.successSteps.${index}`}>{tr(`trial.successSteps.${index}`)}</span>
                 </li>
               ))}
             </ul>
 
             <div class="mt-5 flex items-center justify-between rounded-xl bg-canvas px-3 py-2.5 text-[10px] text-muted">
-              <span data-i18n="common.ctaNote">{t('common.ctaNote')}</span>
+              <span data-i18n="common.ctaNote">{tr('common.ctaNote')}</span>
               <span class="size-1.5 rounded-full bg-accent-orange animate-pulse-dot"></span>
             </div>
           </div>

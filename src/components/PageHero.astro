@@ -13,9 +13,11 @@ interface Props {
   subtitle?: string;
   badge?: string;
   index?: string;
+  lang?: 'ar' | 'en';
 }
 
-const { eyebrow, title, subtitle, badge, index } = Astro.props;
+const { eyebrow, title, subtitle, badge, index, lang = 'ar' } = Astro.props;
+const tr = (key: string, locale: 'ar' | 'en' = lang) => t(key, locale);
 ---
 
 <section class="relative overflow-hidden pb-10 pt-8 sm:pb-14 sm:pt-12 lg:pb-16 lg:pt-16">
@@ -32,33 +34,33 @@ const { eyebrow, title, subtitle, badge, index } = Astro.props;
 
   <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
     <div class="grid items-end gap-8 lg:grid-cols-[1.12fr_0.88fr]">
-      <div class="reveal">
+      <div>
         <span class="pill border border-ink/12 bg-canvas px-3.5 py-2 text-ink">
-          <Sparkles class="size-3 text-accent-orange" />
-          <span data-i18n={eyebrow}>{t(eyebrow)}</span>
+          <Sparkles class="size-3 text-accent-orange-ink" />
+          <span data-i18n={eyebrow}>{tr(eyebrow)}</span>
         </span>
 
         <h1 class="display mt-6 text-balance text-[2.35rem] text-ink sm:text-[3.1rem] lg:text-[3.8rem]">
-          <span data-i18n={title}>{t(title)}</span>
+          <span data-i18n={title}>{tr(title)}</span>
         </h1>
 
         {subtitle && (
           <p class="mt-5 max-w-xl text-pretty text-base leading-8 text-muted sm:text-lg sm:leading-9">
-            <span data-i18n={subtitle}>{t(subtitle)}</span>
+            <span data-i18n={subtitle}>{tr(subtitle)}</span>
           </p>
         )}
       </div>
 
       {(badge || index) && (
-        <div class="reveal flex items-center gap-3 lg:justify-end" style="--reveal-delay: 100ms">
-          <span class="f-step-accent shrink-0 text-ink/25" aria-hidden="true"></span>
+        <div class="flex items-center gap-3 lg:justify-end">
+          <span class="f-step-accent shrink-0 text-ink-soft" aria-hidden="true"></span>
           <span class="inline-flex items-center gap-2.5 rounded-full border border-ink/12 bg-surface px-4 py-2.5 text-xs font-semibold text-ink shadow-card">
             <span class="size-1.5 rounded-full bg-accent-orange"></span>
-            {badge && <span data-i18n={badge}>{t(badge)}</span>}
+            {badge && <span data-i18n={badge}>{tr(badge)}</span>}
             {index && (
               <>
                 {badge && <span class="h-3 w-px bg-ink/15"></span>}
-                <span class="nums text-ink/35">{index}</span>
+                <span class="nums text-ink-soft">{index}</span>
               </>
             )}
           </span>

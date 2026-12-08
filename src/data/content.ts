@@ -10,13 +10,22 @@ const b = (ar: string, en: string): Bi => ({ ar, en });
 export const content = {
   meta: {
     title: b(
-      'الفورمة | منصة إدارة التدريب والجيم للمدربين العرب',
-      'Elforma | Coaching & Gym Management for Arab Coaches'
+      'الفورمة | برنامج إدارة المشتركين وجداول التمرين والأنظمة الغذائية',
+      'Elforma | Client Management, Workout & Meal Plans for Coaches'
     ),
     description: b(
-      'اجمع متدربينك، خطط التمرين والدايت، صور التطور وتحصيل الاشتراكات في منصة واحدة متكاملة باسمك وهويتك.',
-      'Manage clients, build workout and diet plans, track progress and collect payments in one branded platform.'
+      'إدارة المشتركين، جداول التمرين، الأنظمة الغذائية، متابعة النتائج وتحصيل الاشتراكات — في منصة واحدة باسمك وهويتك.',
+      'Client management, workout and meal plans, progress tracking and subscription collection — one platform under your own brand.'
     ),
+    ogAlt: b(
+      'الفورمة — منصة إدارة المشتركين وجداول التمرين والتغذية للمدربين العرب',
+      'Elforma — client, training and nutrition management for Arab coaches'
+    ),
+  },
+
+  schema: {
+    subCategory: b('إدارة التدريب والتغذية', 'Coaching & nutrition management'),
+    offerName: b('باقة ستارتر — شهري', 'Starter plan — monthly'),
   },
 
   common: {
@@ -34,6 +43,13 @@ export const content = {
     close: b('إغلاق', 'Close'),
     startTrial: b('ابدأ تجربتك المجانية', 'Start your free trial'),
     skip: b('تخطي إلى المحتوى', 'Skip to content'),
+    labels: {
+      coachTypes: b('أنواع المدربين', 'Coach types'),
+      previewSteps: b('خطوات العرض', 'Preview steps'),
+      billingPeriod: b('دورة الفوترة', 'Billing period'),
+      workflowSteps: b('خطوات العمل', 'Workflow steps'),
+      close: b('إغلاق', 'Close'),
+    },
     demo: b('ديمو تفاعلي', 'Interactive demo'),
   },
 
@@ -46,20 +62,22 @@ export const content = {
     menuOpen: b('فتح القائمة', 'Open menu'),
     menuClose: b('إغلاق القائمة', 'Close menu'),
     language: b('تغيير اللغة', 'Change language'),
+    mainLabel: b('القائمة الرئيسية', 'Main navigation'),
+    mobileLabel: b('قائمة الموبايل', 'Mobile navigation'),
   },
 
   hero: {
     badge: b('منصة إدارة التدريب رقم #1 للكباتن والمدربين العرب', '#1 coaching platform for Arab coaches'),
-    eyebrow: b('نهج جديد في عالم اللياقة', 'New approach to fitness'),
+    eyebrow: b('أونلاين كوتشينج وإدارة الجيمات', 'Online coaching and gym management'),
     joinBadge: b('انضم للفورمة ونتائج بلا حدود.', 'Join Elforma for untamed results.'),
     kicker: b('كل شغلك في مكان واحد', 'Your whole business, one place'),
-    titleLead: b('بطّل تدير تدريبك من على ', 'Stop running your coaching from '),
-    titleAccent: b('واتساب وشيتات إكسيل.', 'WhatsApp and Excel sheets.'),
+    titleLead: b('كل شغل الكوتش', 'Your whole coaching business'),
+    titleAccent: b('في منصة واحدة.', 'in one platform.'),
     sub: b(
-      'اجمع كل متدربينك، خطط التمرين والدايت، صور التطور، وتحصيل الاشتراكات في منصة واحدة متكاملة باسمك وهويتك.',
-      'Bring all your clients, workout and diet plans, progress photos, and subscription payments into one platform that carries your name and brand.'
+      'منصة إدارة المشتركين اللي شغالة باسمك وهويتك.',
+      'Client management that runs under your own name and brand.'
     ),
-    trust: b('+2,400 كابتن وجيم بيستخدموا الفورمة', '2,400+ coaches and gyms use Elforma'),
+    trust: b('+2,400 كابتن وجيم في مصر والسعودية والإمارات', '2,400+ coaches and gyms across Egypt, Saudi Arabia and the UAE'),
     reviews: b('من 320+ تقييم', 'from 320+ reviews'),
     dashboard: {
       title: b('لوحة المدرب', 'Coach dashboard'),
@@ -96,17 +114,20 @@ export const content = {
       'الفورمة بُنيت للمدرب العربي اللي عايز يبني شغل حقيقي: متدربين مبسوطين، خطط دقيقة، وتحصيل مظبوط. من غير واتساب فوضى ولا شيتات إكسيل.',
       'Elforma is built for the coach who wants a real business: happy clients, precise plans, and clean payments. No WhatsApp chaos, no Excel sheets.'
     ),
-    heading: b('منصة واحدة... تحوّل طريقة شغلك بالكامل.', 'One platform that rewrites how you coach.'),
-    note: b('مصممة للمدربين العرب — عربي كامل، وبأسعار بالجنيه.', 'Built for Arab coaches — fully Arabic, priced in EGP.'),
+    heading: b('إدارة المشتركين، تصميم برامج التدريب، والأنظمة الغذائية — باسمك.', 'Client management, training programmes and nutrition plans — under your brand.'),
+    note: b(
+      'مصممة للكباتن والجيمات في مصر والسعودية والإمارات — دعم عربي كامل وأسعار واضحة.',
+      'Made for coaches and gyms in Egypt, Saudi Arabia and the UAE — full Arabic support and clear pricing.'
+    ),
     cutoutLabel: b('جاهز للانطلاق', 'Ready to launch'),
   },
 
   pain: {
     eyebrow: b('قبل وبعد الفورمة', 'Before & after Elforma'),
-    title: b('من فوضى الواتساب... لنظام شغال بدالك.', 'From WhatsApp chaos to a system that runs itself.'),
+    title: b('من متابعة المتدربين على واتساب... لنظام شغال بدالك.', 'From chasing clients on WhatsApp... to a system that runs itself.'),
     subtitle: b(
-      'شوف الفرق بين إدارة التدريب بالطريقة القديمة، وبين شغل احترافي منظم على الفورمة.',
-      'See the difference between managing coaching the old way and running a professional operation on Elforma.'
+      'شوف الفرق بين إدارة المشتركين بالطريقة القديمة، وبين متابعة النتائج بشغل منظم على الفورمة.',
+      'See the difference between managing clients the old way and tracking results in an organized way on Elforma.'
     ),
     beforeTitle: b('الطريقة التقليدية', 'The old way'),
     beforeTag: b('فوضى التشتت', 'Scattered chaos'),
@@ -169,8 +190,8 @@ export const content = {
     ),
     steps: [
       {
-        label: b('1. ملف اللاعب', '1. Client Profile'),
-        title: b('كل بيانات اللاعب في مكان واحد', 'Every client detail in one place'),
+        label: b('1. ملف المتدرب', '1. Client Profile'),
+        title: b('ملف المتدرب: صور التطور والقياسات في مكان واحد', 'Client profile: progress photos and measurements in one place'),
         desc: b(
           'قياسات، InBody، صور تقدم، إصابات وملاحظات... ملف واحد واضح بدل ما تدور في الواتساب والشيتات.',
           'Measurements, InBody, progress photos, injuries and notes... one clear profile instead of digging through WhatsApp and spreadsheets.'
@@ -193,14 +214,14 @@ export const content = {
       },
       {
         label: b('2. بناء الخطة', '2. Plan Builder'),
-        title: b('خطة تمرين ودايت في 3 دقايق', 'Workout and diet plan in 3 minutes'),
+        title: b('تصميم برامج التدريب والأنظمة الغذائية في 3 دقايق', 'Training programmes and nutrition plans in three minutes'),
         desc: b(
           'اختار قالب، عدّل التمارين، والماكروز بتتحسب لوحدها. الخطة توصل للاعب في تطبيقه فوراً.',
           'Pick a template, tweak exercises, and macros calculate themselves. The plan reaches your client instantly.'
         ),
         bullets: [
           b('قوالب جاهزة لكل هدف: تنشيف أو تضخيم', 'Ready templates for cutting or bulking'),
-          b('حاسبة ماكروز أوتوماتيك', 'Automatic macro calculator'),
+          b('حساب السعرات والماكروز أوتوماتيك', 'Calories and macros calculated automatically'),
           b('مكتبة تمارين وبدائل واسعة', 'Large exercise library and swaps'),
         ],
         mockTitle: b('خطة كريم • تنشيف', 'Karim’s plan • Cutting'),
@@ -221,7 +242,7 @@ export const content = {
       },
       {
         label: b('3. المتابعة والتحصيل', '3. Check-in & Billing'),
-        title: b('تابع الالتزام وحصّل الاشتراك', 'Track adherence and collect payments'),
+        title: b('متابعة النتائج وتحصيل الاشتراكات', 'Track results and collect subscriptions'),
         desc: b(
           'تشيك إن أسبوعي، تنبيهات للاعبين الغائبين، وتحصيل الاشتراكات من مكان واحد.',
           'Weekly check-ins, alerts for inactive clients, and subscription collection in one place.'
@@ -249,16 +270,16 @@ export const content = {
 
   features: {
     eyebrow: b('كل الأدوات', 'All the tools'),
-    title: b('كل أدوات المدرب المحترف في مكان واحد', 'Every tool a pro coach needs, in one place'),
+    title: b('إدارة المشتركين وجداول التمرين والأنظمة الغذائية في مكان واحد', 'Client management, workout plans and meal plans in one place'),
     subtitle: b(
       'من أول التخطيط لحد التحصيل والمتابعة... الفورمة بتغطي الدورة الكاملة لشغلك.',
       'From planning to payments and follow-up... Elforma covers your entire workflow.'
     ),
     cards: [
       {
-        title: b('ملف موحد لكل متدرب', 'One unified client profile'),
+        title: b('ملف موحد لكل مشترك', 'One unified client profile'),
         desc: b(
-          'قياسات، تاريخ InBody، صور تطور، إصابات وملاحظات... كل حاجة عن المتدرب في شاشة واحدة.',
+          'قياسات، تاريخ InBody، صور التطور، إصابات وملاحظات... كل حاجة عن المتدرب في شاشة واحدة.',
           'Measurements, InBody history, progress photos, injuries and notes... everything about a client in one screen.'
         ),
         chips: [b('InBody', 'InBody'), b('إصابة قديمة', 'Old injury'), b('ملاحظات', 'Notes')],
@@ -274,7 +295,7 @@ export const content = {
         delta: b('-6.4 كجم', '-6.4 kg'),
       },
       {
-        title: b('باني خطط التمرين والدايت الذكي', 'Smart workout & diet builder'),
+        title: b('باني جداول التمرين والأنظمة الغذائية', 'Workout plan and meal plan builder'),
         desc: b(
           'قوالب جاهزة لإعادة الاستخدام، حساب ماكروز أوتوماتيك، ومكتبة تمارين ضخمة.',
           'Reusable templates, automatic macro calculator, and a huge exercise library.'
@@ -292,7 +313,7 @@ export const content = {
         fat: b('65g دهون', '65g fat'),
       },
       {
-        title: b('متابعة الالتزام بالبيانات', 'Data-driven adherence'),
+        title: b('متابعة نسبة الالتزام بالبيانات', 'Data-driven adherence tracking'),
         desc: b(
           'تنبيهات أوتوماتيك للمتدربين الغائبين قبل ما يسيبوك.',
           'Automated alerts for inactive clients before they churn.'
@@ -330,8 +351,8 @@ export const content = {
       {
         title: b('هويتك الخاصة (White-Label)', 'Your own identity (White-Label)'),
         desc: b(
-          'دومين خاص، باندنج للتطبيق، وصفحة هبوط باسمك.',
-          'Custom domain, app branding, and a landing page in your name.'
+          'دومين خاص، لوجو وألوانك، رابط دعوة باسمك، وقوالب تمرين وتغذية جاهزة لشغلك — والمتدرب بيدخل على تطبيقك إنت.',
+          'Your own domain, logo and colours, an invite link in your name, and reusable workout and meal templates — clients open your app, not ours.'
         ),
         domain: b('app.yourbrand.com', 'app.yourbrand.com'),
         customDomain: b('دومين مخصص', 'Custom domain'),
@@ -345,7 +366,7 @@ export const content = {
 
   personas: {
     eyebrow: b('لكل نوع مدرب', 'For every coach'),
-    title: b('مصممة لكل أسلوب عمل', 'Made for every coaching style'),
+    title: b('مصممة للأونلاين كوتشينج ومدربي الجيم وفرق الجيمات', 'Built for online coaching, personal trainers and gym teams'),
     subtitle: b(
       'مش كل مدرب شغله زي التاني. اختار أسلوبك وشوف الفورمة بتظبط معاك إزاي.',
       'Not every coach works the same. Pick your style and see how Elforma adapts.'
@@ -353,7 +374,7 @@ export const content = {
     tabs: [
       {
         label: b('مدربون أونلاين', 'Online coaches'),
-        headline: b('درّب متدربينك من أي مكان', 'Coach clients from anywhere'),
+        headline: b('أونلاين كوتشينج من أي مكان... بمتابعة كاملة', 'Online coaching from anywhere... with full follow-up'),
         desc: b(
           'خطط، متابعة، وشات منظم... كل متدرب أونلاين ليه ملفه وتقدمه الواضح.',
           'Plans, check-ins and organized chat... every online client has a clear profile and progress.'
@@ -376,7 +397,7 @@ export const content = {
         previewFooterValue: b('94%', '94%'),
       },
       {
-        label: b('مدربو الجيم الشخصيون', 'Personal trainers'),
+        label: b('مدربي الجيم', 'Personal trainers'),
         headline: b('حصة واحدة... متابعة كاملة', 'One session... full follow-up'),
         desc: b(
           'احجز الحصص، تابع حضور المتدرب، وابعتله خطته بين الحصص من غير أي ورق.',
@@ -425,7 +446,7 @@ export const content = {
       },
       {
         label: b('فرق الجيمات والأكاديميات', 'Gyms & academies'),
-        headline: b('إدارة الفريق والتحصيل في مكان واحد', 'Run your team and revenue in one place'),
+        headline: b('إدارة الجيم والتحصيل في مكان واحد', 'Run your gym and collections in one place'),
         desc: b(
           'إدارة اللاعبين، مقاعد المدربين، التحصيل، وتقارير إيرادات لكل فرع... بشفافية كاملة.',
           'Manage players, coach seats, collection, and per-branch revenue reports... fully transparent.'
@@ -459,48 +480,6 @@ export const content = {
     ),
     popular: b('الأكثر اختياراً', 'Most popular'),
     billedYearly: b('تُحصّل سنوياً', 'billed annually'),
-    tiers: [
-      {
-        name: b('فردي', 'Starter'),
-        english: b('Starter', 'Starter'),
-        tagline: b('لو لسه بتبدأ لوحدك', 'For coaches starting solo'),
-        priceMonthly: 850,
-        priceYearly: 680,
-        features: [
-          b('حتى 12 متدرب', 'Up to 12 trainees'),
-          b('2 مقعد للمدربين', '2 coach seats'),
-          b('باني تمرين وتغذية غير محدود', 'Unlimited workout & diet builders'),
-          b('وصول كامل لتطبيق المتدربين', 'Full trainee app access'),
-        ],
-      },
-      {
-        name: b('نمو', 'Growth'),
-        english: b('Growth', 'Growth'),
-        tagline: b('للمدرب اللي شغله بيكبر', 'For coaches scaling up'),
-        priceMonthly: 1750,
-        priceYearly: 1400,
-        features: [
-          b('حتى 40 متدرب', 'Up to 40 trainees'),
-          b('10 مقاعد للمدربين', '10 coach seats'),
-          b('تحليلات متقدمة', 'Advanced analytics'),
-          b('تنبيهات تحصيل أوتوماتيك', 'Automated payment reminders'),
-          b('دعم أولوية', 'Priority support'),
-        ],
-      },
-      {
-        name: b('مؤسسة', 'Enterprise'),
-        english: b('Enterprise', 'Enterprise'),
-        tagline: b('للجيمات والأكاديميات', 'For gyms and academies'),
-        priceMonthly: 4500,
-        priceYearly: 3600,
-        features: [
-          b('متدربين ومقاعد غير محدودة', 'Unlimited trainees & seats'),
-          b('White-Label كامل', 'Full White-Label'),
-          b('إزالة علامة الفورمة بالكامل', 'Remove Elforma branding'),
-          b('دومين وتطبيق ولوحة بهويتك', 'Custom domain, app & dashboard identity'),
-        ],
-      },
-    ],
     baseline: b('جميع الباقات تشمل:', 'Every plan includes:'),
     baselineItems: [
       b('باني خطط غير محدود', 'Unlimited plan builder'),
@@ -514,8 +493,8 @@ export const content = {
     eyebrow: b('الأسئلة الشائعة', 'FAQ'),
     title: b('الأسئلة اللي بتتكرر', 'Questions coaches keep asking'),
     subtitle: b(
-      'أهم 6 أسئلة بيسألها كل مدرب قبل ما يبدأ. لو لسه عندك سؤال، فريقنا موجود.',
-      'The 6 questions every coach asks before starting. Still curious? Our team is here.'
+      'الأسئلة اللي بيسألها كل مدرب قبل ما يبدأ. لو لسه عندك سؤال، فريقنا بيرد عليك في نفس يوم العمل.',
+      'The questions coaches ask before they start. Still curious? Our team replies the same working day.'
     ),
     items: [
       {
@@ -528,8 +507,8 @@ export const content = {
       {
         q: b('عندي بياناتي على إكسيل... أقدر أنقلها؟', 'My data is in Excel... can I import it?'),
         a: b(
-          'أيوه. ارفع ملف الإكسيل وفريقنا يساعدك تنقل المتدربين والاشتراكات بأمان، من غير ما تضيع أي بيانات.',
-          'Yes. Upload your Excel file and our team helps you migrate trainees and subscriptions safely, without losing data.'
+          'أيوه. ارفع ملف الإكسيل وفريقنا يساعدك تنقل المشتركين والاشتراكات بأمان، ولو تاريخك كله على واتساب تقدر تبعت روابط دعوة وكل مشترك يبني ملفه بنفسه.',
+          'Yes. Upload your Excel file and our team migrates clients and subscriptions safely — and if your history lives in WhatsApp, invite links let each client set up their own profile.'
         ),
       },
       {
@@ -542,8 +521,8 @@ export const content = {
       {
         q: b('إيه وسائل الدفع المتاحة؟', 'Which payment methods are supported?'),
         a: b(
-          'فودافون كاش، إنستاباي، المحافظ الإلكترونية، بطاقات فيزا/ماستركارد، والتحويلات البنكية.',
-          'Vodafone Cash, InstaPay, e-wallets, Visa/Mastercard, and bank transfers.'
+          'فودافون كاش، إنستاباي، المحافظ الإلكترونية، بطاقات فيزا/ماستركارد، والتحويلات البنكية. والمشتركين من السعودية والإمارات يقدروا يدفعوا بالريال أو الدرهم أو الدولار عبر البطاقة أو التحويل.',
+          'Vodafone Cash, InstaPay, e-wallets, Visa/Mastercard and bank transfers. Clients in Saudi Arabia and the UAE can pay in SAR, AED or USD by card or transfer.'
         ),
       },
       {
@@ -558,6 +537,48 @@ export const content = {
         a: b(
           'البيانات مشفرة أثناء النقل والتخزين، وكل حساب معزول تماماً. إنت الوحيد اللي بيشوف بيانات متدربينك.',
           'Data is encrypted in transit and at rest, and every account is fully isolated. Only you can see your clients’ data.'
+        ),
+      },
+      {
+        q: b('المشترك بيبدأ إزاي؟', 'How does a client get started?'),
+        a: b(
+          'بتبعتله رابط دعوة من المنصة على واتساب. يدوس، يعمل حسابه في تطبيقك في دقيقة، ويستلم جدول التمرين والنظام الغذائي على طول.',
+          'You send an invite link from the platform on WhatsApp. They tap it, create their account in your app in a minute, and get their workout and meal plan instantly.'
+        ),
+      },
+      {
+        q: b('السعرات والماكروز بتتحسب لوحدها؟', 'Are calories and macros calculated automatically?'),
+        a: b(
+          'أيوه. تحدد الوزن والهدف ومستوى النشاط، والمنصة تحسب السعرات والماكروز وتقترح وجبات من مكتبة الأكل، وتراجع الأرقام مع كل تحديث للوزن.',
+          'Yes. Enter weight, goal and activity level and the platform calculates calories and macros, suggests meals from the food library, and updates the numbers as weight changes.'
+        ),
+      },
+      {
+        q: b('أقدر أشغّل المنصة باسم براندي؟', 'Can I run the platform under my own brand?'),
+        a: b(
+          'أيوه. دومين خاص، لوجو وألوانك، رابط دعوة وصفحة دخول باسمك، وقوالب تمرين وتغذية بعلامتك — وباقة الأكاديمية بتشيل علامة الفورمة بالكامل.',
+          'Yes. Your own domain, logo and colours, an invite link and login page in your name, and workout and meal templates branded to you — the Academy plan removes Elforma branding entirely.'
+        ),
+      },
+      {
+        q: b('وبعد الـ 14 يوم؟ والاشتراكات بتتجدد إزاي؟', 'What happens after the 14 days, and how do renewals work?'),
+        a: b(
+          'بعد التجربة تختار باقة وتكمل بنفس الحساب. اشتراكات مشتركيك بتتجدد بتنبيه قبل الميعاد ولينك دفع، ودفتر التحصيل بيوريك مين دفع ومين متأخر. مفيش ارتباط، وتقدر تلغي في أي وقت.',
+          'After the trial you pick a plan and keep the same account. Your clients’ subscriptions renew with a reminder before the due date and a payment link, and the ledger shows who paid and who is late. No lock-in — cancel anytime.'
+        ),
+      },
+      {
+        q: b('أقدر أدير فرق جيمات وفروع متعددة؟', 'Can I manage gym teams and multiple branches?'),
+        a: b(
+          'أيوه. باقة الأكاديمية بتديك مقاعد للمدربين وصلاحيات لكل واحد، وتقارير نسبة التزام وتحصيل لكل فرع على حدة — يعني إدارة الجيم كلها من لوحة واحدة.',
+          'Yes. The Academy plan gives you coach seats with per-coach permissions, plus adherence and collection reports for each branch — the whole gym run from one dashboard.'
+        ),
+      },
+      {
+        q: b('بتوفر قوالب جاهزة لتصميم برامج التدريب والأنظمة الغذائية؟', 'Do you offer ready templates for training programmes and meal plans?'),
+        a: b(
+          'أيوه. مكتبة قوالب جاهزة للتمرين والتغذية لكل هدف، تعدّل عليها وتبعتها باسمك في دقايق، وحساب السعرات والماكروز بيتم أوتوماتيك لكل متدرب.',
+          'Yes. A library of ready workout and meal templates for every goal — adjust them and send them under your brand in minutes, with calories and macros calculated automatically per client.'
         ),
       },
     ],
@@ -586,6 +607,7 @@ export const content = {
     platformTitle: b('المنصة', 'Platform'),
     companyTitle: b('الشركة', 'Company'),
     legalTitle: b('قانوني', 'Legal'),
+    socialLabel: b('حسابات الفورمة', 'Elforma on social'),
     platform: [
       b('المميزات', 'Features'),
       b('كيف يعمل؟', 'How it works'),
@@ -686,7 +708,7 @@ export const content = {
       },
     ],
     cta: b('ابدأ تجربتك المجانية', 'Start 14-Day Free Trial'),
-    planBadge: b('3 أيام', '3 DAYS'),
+    planBadge: b('اليوم 3', 'DAY 3'),
   },
 
   featuresPage: {
@@ -696,7 +718,7 @@ export const content = {
       'Four pillars in one platform: a unified client profile, a three-minute plan builder, automated collection and a white-label trainee app.'
     ),
     eyebrow: b('المميزات', 'Features'),
-    title: b('أربع ركائز بتشيل شغلك كله', 'Four pillars that carry your whole business'),
+    title: b('أربع ركائز لإدارة المشتركين والخطط والتحصيل', 'Four pillars for clients, plans and payments'),
     subtitle: b(
       'مش لستة أدوات... دي أساس يومك: ملف واحد لكل متدرب، خطة في 3 دقايق، تحصيل بيشتغل لوحده، وتطبيق باسمك.',
       'Not a list of tools... this is your working day: one client profile, a three-minute plan, collection that runs itself, and an app under your name.'
@@ -706,7 +728,7 @@ export const content = {
     pillars: [
       {
         label: b('الركيزة 01', 'Pillar 01'),
-        title: b('ملف موحد لكل متدرب', 'One unified client profile'),
+        title: b('ملف موحد لكل مشترك', 'One unified client profile'),
         desc: b(
           'قياسات، InBody، صور تطور، إصابات وملاحظات... كل حاجة عن المتدرب في شاشة واحدة بدل ما تدور في الواتساب والشيتات.',
           'Measurements, InBody, progress photos, injuries and notes... everything about a client on one screen instead of digging through WhatsApp and spreadsheets.'
@@ -735,14 +757,14 @@ export const content = {
       },
       {
         label: b('الركيزة 02', 'Pillar 02'),
-        title: b('باني خطط التمرين والدايت في 3 دقايق', 'Workout and diet builder in three minutes'),
+        title: b('باني جداول التمرين والأنظمة الغذائية في 3 دقايق', 'Workout and meal plan builder in three minutes'),
         desc: b(
           'قالب جاهز، عدّل التمارين، والماكروز بتتحسب لوحدها. الخطة توصل لتطبيق المتدرب على طول من غير PDF.',
           'Start from a template, tweak exercises, and macros calculate themselves. The plan lands in the trainee app instantly, no PDFs.'
         ),
         bullets: [
           b('قوالب جاهزة لكل هدف: تنشيف أو تضخيم', 'Ready templates for cutting or bulking'),
-          b('حاسبة ماكروز أوتوماتيك', 'Automatic macro calculator'),
+          b('حساب السعرات والماكروز أوتوماتيك', 'Calories and macros calculated automatically'),
           b('مكتبة تمارين وبدائل واسعة', 'A wide exercise library and swaps'),
         ],
         mock: {
@@ -789,8 +811,8 @@ export const content = {
         label: b('الركيزة 04', 'Pillar 04'),
         title: b('تطبيق موبايل بهويتك (White-Label)', 'A white-label mobile app'),
         desc: b(
-          'دومين خاص، ألوانك ولوجو، وتطبيق على App Store و Google Play باسم أكاديميتك. المتدرب بيحمّل تطبيقك إنت.',
-          'Your own domain, your colours and logo, and an app on the App Store and Google Play under your academy. Clients download your app, not ours.'
+          'دومين خاص، ألوانك ولوجو، رابط دعوة باسمك، وتطبيق على App Store و Google Play باسم أكاديميتك — وقوالب تمرين وتغذية تحمل علامتك. المتدرب بيحمّل تطبيقك إنت.',
+          'Your own domain, colours and logo, an invite link in your name, and an app on the App Store and Google Play under your academy — with workout and meal templates carrying your brand. Clients download your app, not ours.'
         ),
         bullets: [
           b('دومين وصفحة هبوط باسمك', 'Your own domain and landing page'),
@@ -856,7 +878,7 @@ export const content = {
         chip: b('استيراد آمن', 'Safe import'),
       },
       {
-        title: b('ابنِ الخطط في 3 دقايق', 'Build plans in three minutes'),
+        title: b('ابنِ جداول التمرين والأنظمة الغذائية في 3 دقايق', 'Build workout and meal plans in three minutes'),
         desc: b(
           'اختار قالب، عدّل التمارين والماكروز، وابعت الخطة لتطبيق المتدرب بضغطة.',
           'Pick a template, adjust exercises and macros, and send the plan to the trainee app in one tap.'
@@ -864,7 +886,7 @@ export const content = {
         chip: b('قوالب جاهزة', 'Ready templates'),
       },
       {
-        title: b('تابع وحصّل من لوحة واحدة', 'Track and collect from one dashboard'),
+        title: b('تابع النتائج وحصّل الاشتراكات من لوحة واحدة', 'Track results and collect subscriptions from one dashboard'),
         desc: b(
           'تشيك إن أسبوعي، تنبيهات للمتدربين الغائبين، وتحصيل أوتوماتيك من غير مطاردة.',
           'Weekly check-ins, alerts for inactive clients, and automated collection without chasing anyone.'
@@ -941,8 +963,8 @@ export const content = {
     index: b('03 / 04', '03 / 04'),
     popular: b('الأكثر اختياراً', 'Most popular'),
     footnote: b(
-      'الأسعار بالجنيه المصري. تقدر تلغي في أي وقت من غير رسوم.',
-      'Prices in Egyptian pounds. Cancel anytime, no fees.'
+      'الأسعار بالجنيه المصري، والدفع متاح بفودافون كاش وإنستاباي والبطاقات والتحويل البنكي — ولعملائنا في الخليج بالريال أو الدرهم أو الدولار. تقدر تلغي في أي وقت من غير رسوم.',
+      'Prices are in Egyptian pounds; pay by Vodafone Cash, InstaPay, card or bank transfer — GCC clients can also pay in SAR, AED or USD. Cancel anytime, no fees.'
     ),
     tiers: [
       {

@@ -9,49 +9,14 @@ const root = document.documentElement;
 /* Language                                                            */
 /* ------------------------------------------------------------------ */
 
-function applyLanguage(lang: Locale): void {
-  root.lang = lang;
-  root.dir = lang === 'ar' ? 'rtl' : 'ltr';
-  root.dataset.lang = lang;
-
-  document.querySelectorAll<HTMLElement>('[data-i18n]').forEach((el) => {
-    const key = el.dataset.i18n;
-    if (key) el.textContent = t(key, lang);
-  });
-
-  document.querySelectorAll<HTMLElement>('[data-i18n-placeholder]').forEach((el) => {
-    const key = el.dataset.i18nPlaceholder;
-    if (!key) return;
-    if (el instanceof HTMLInputElement || el instanceof HTMLTextAreaElement) {
-      el.placeholder = t(key, lang);
-    }
-  });
-
-  document.querySelectorAll<HTMLElement>('[data-lang-btn]').forEach((btn) => {
-    const active = btn.dataset.langBtn === lang;
-    btn.dataset.active = String(active);
-    btn.setAttribute('aria-pressed', String(active));
-  });
-
-  document.title = t(document.body.dataset.pageTitle || 'meta.title', lang);
-  try {
-    localStorage.setItem('elforma-lang', lang);
-  } catch {
-    /* storage can be unavailable in private mode */
-  }
-
-  syncBrandPreview();
+/*
+ * Arabic and English are separate static routes (`/` and `/en/`), so every
+ * string is already server-rendered in the right language and the switcher is
+ * a normal link. We only read the locale back for runtime-generated strings.
+ */
+function currentLang(): Locale {
+  return root.lang === 'en' ? 'en' : 'ar';
 }
-
-const initialLang: Locale = root.dataset.lang === 'en' ? 'en' : 'ar';
-applyLanguage(initialLang);
-
-document.querySelectorAll<HTMLElement>('[data-lang-btn]').forEach((btn) => {
-  btn.addEventListener('click', () => {
-    const lang = btn.dataset.langBtn;
-    if (lang === 'ar' || lang === 'en') applyLanguage(lang);
-  });
-});
 
 /* ------------------------------------------------------------------ */
 /* Mobile menu                                                         */
@@ -151,10 +116,6 @@ if (pricingRoot) {
 /* ------------------------------------------------------------------ */
 /* Modals                                                              */
 /* ------------------------------------------------------------------ */
-
-function currentLang(): Locale {
-  return document.documentElement.lang === 'en' ? 'en' : 'ar';
-}
 
 /** The success/error blocks are siblings of the form wrapper, never inside it. */
 function trialScope(form: HTMLFormElement): HTMLElement | Document {
@@ -313,7 +274,7 @@ function syncBrandPreview(): void {
   const input = document.querySelector<HTMLInputElement>('[data-brand-input]');
   if (!input) return;
 
-  const isEnglish = document.documentElement.lang === 'en';
+  const isEnglish = currentLang() === 'en';
   const fallback = isEnglish
     ? input.dataset.brandFallbackEn ?? 'Your brand'
     : input.dataset.brandFallback ?? 'Elforma';
@@ -348,7 +309,10 @@ if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-mot
         observer.unobserve(entry.target);
       });
     },
-    { threshold: 0.12, rootMargin: '0px 0px -40px' }
+    /* Trigger slightly ahead of the viewport: sections below the fold use
+       `content-visibility: auto`, so their children are only laid out once the
+       section nears the viewport. */
+    { threshold: 0.12, rootMargin: '200px 0px 200px 0px' }
   );
   revealItems.forEach((el) => observer.observe(el));
 } else {

@@ -6,7 +6,10 @@ import Footer from '../components/Footer.astro';
 import PageHero from '../components/PageHero.astro';
 import OrganicStrokes from '../components/OrganicStrokes.astro';
 import { t } from '../lib/i18n';
-import { routes } from '../lib/routes';
+const { lang = 'ar' } = Astro.props as { lang?: 'ar' | 'en' };
+const tr = (key: string, locale: 'ar' | 'en' = lang) => t(key, locale);
+const routes = routesFor(lang);
+import { routesFor } from '../lib/routes';
 import { content } from '../data/content';
 
 const page = content.pricingPage;
@@ -17,19 +20,20 @@ const baselineIcons = [Check, Check, Check, ShieldCheck];
 ---
 
 <BaseLayout
-  title="الأسعار | الفورمة"
-  titleKey="pricingPage.metaTitle"
-  description={t('pricingPage.metaDescription')}
+  title={tr('pricingPage.metaTitle')}
+  lang={lang}
+  faq
+  description={tr('pricingPage.metaDescription')}
 >
-  <Navbar />
+  <Navbar lang={lang} />
 
   <main id="main">
-    <PageHero
+    <PageHero lang={lang}
       eyebrow="pricingPage.eyebrow"
       title="pricingPage.title"
       subtitle="pricingPage.subtitle"
       badge="pricingPage.badge"
-      index={t('pricingPage.index')}
+      index={tr('pricingPage.index')}
     />
 
     <section class="relative overflow-hidden pb-14 sm:pb-16">
@@ -39,7 +43,7 @@ const baselineIcons = [Check, Check, Check, ShieldCheck];
             <div
               class="inline-flex items-center gap-1 rounded-full border border-ink/12 bg-surface p-1 shadow-card"
               role="group"
-              aria-label="Billing period"
+              aria-label={tr('common.labels.billingPeriod')}
             >
               <button
                 type="button"
@@ -48,7 +52,7 @@ const baselineIcons = [Check, Check, Check, ShieldCheck];
                 aria-pressed="true"
                 class="pill px-5 py-2.5 text-muted hover:text-ink data-[active=true]:bg-ink data-[active=true]:text-accent-yellow"
               >
-                <span data-i18n="common.monthly">{t('common.monthly')}</span>
+                <span data-i18n="common.monthly">{tr('common.monthly')}</span>
               </button>
               <button
                 type="button"
@@ -57,12 +61,12 @@ const baselineIcons = [Check, Check, Check, ShieldCheck];
                 aria-pressed="false"
                 class="pill gap-2 px-5 py-2.5 text-muted hover:text-ink data-[active=true]:bg-ink data-[active=true]:text-accent-yellow"
               >
-                <span data-i18n="common.yearly">{t('common.yearly')}</span>
+                <span data-i18n="common.yearly">{tr('common.yearly')}</span>
                 <span
                   class="nums rounded-full bg-accent-amber px-1.5 py-0.5 text-[9px] font-bold text-ink"
                   data-i18n="common.save20"
                 >
-                  {t('common.save20')}
+                  {tr('common.save20')}
                 </span>
               </button>
             </div>
@@ -82,26 +86,26 @@ const baselineIcons = [Check, Check, Check, ShieldCheck];
                 {index === 1 && (
                   <span class="eyebrow f-badge-cut absolute -top-3 start-6 inline-flex items-center gap-1.5 bg-accent-yellow px-3 py-1.5 text-[9px] text-ink shadow-[3px_3px_0px_#18181B]">
                     <Sparkles class="size-3" />
-                    <span data-i18n="pricingPage.popular">{t('pricingPage.popular')}</span>
+                    <span data-i18n="pricingPage.popular">{tr('pricingPage.popular')}</span>
                   </span>
                 )}
 
                 <div class="flex items-start justify-between gap-2">
                   <div>
                     <p
-                      class:list={['eyebrow text-[9px]', index === 1 ? 'text-ink/50' : 'text-ink/35']}
+                      class:list={['eyebrow text-[9px]', index === 1 ? 'text-ink/85' : 'text-ink-soft']}
                       data-i18n={`pricingPage.tiers.${index}.english`}
                     >
-                      {t(`pricingPage.tiers.${index}.english`)}
+                      {tr(`pricingPage.tiers.${index}.english`)}
                     </p>
                     <h2 class="mt-1.5 font-display text-2xl font-extrabold text-ink" data-i18n={`pricingPage.tiers.${index}.name`}>
-                      {t(`pricingPage.tiers.${index}.name`)}
+                      {tr(`pricingPage.tiers.${index}.name`)}
                     </h2>
                     <p
-                      class:list={['mt-1.5 text-xs leading-6', index === 1 ? 'text-ink/65' : 'text-muted']}
+                      class:list={['mt-1.5 text-xs leading-6', index === 1 ? 'text-ink/85' : 'text-muted']}
                       data-i18n={`pricingPage.tiers.${index}.tagline`}
                     >
-                      {t(`pricingPage.tiers.${index}.tagline`)}
+                      {tr(`pricingPage.tiers.${index}.tagline`)}
                     </p>
                   </div>
                   <span
@@ -124,18 +128,18 @@ const baselineIcons = [Check, Check, Check, ShieldCheck];
                     {fmt(tier.priceMonthly)}
                   </span>
                   <span
-                    class:list={['nums text-xs font-semibold', index === 1 ? 'text-ink/60' : 'text-muted']}
+                    class:list={['nums text-xs font-semibold', index === 1 ? 'text-ink/85' : 'text-muted']}
                     data-i18n="common.perMonth"
                   >
-                    {t('common.perMonth')}
+                    {tr('common.perMonth')}
                   </span>
                 </div>
                 <p
-                  class:list={['mt-1 text-[10px]', index === 1 ? 'text-ink/50' : 'text-ink/35']}
+                  class:list={['mt-1 text-[10px]', index === 1 ? 'text-ink/85' : 'text-ink-soft']}
                   data-billing-note
                   hidden
                 >
-                  <span data-i18n="pricing.billedYearly">{t('pricing.billedYearly')}</span>
+                  <span data-i18n="pricing.billedYearly">{tr('pricing.billedYearly')}</span>
                 </p>
 
                 <span
@@ -145,7 +149,7 @@ const baselineIcons = [Check, Check, Check, ShieldCheck];
                   ]}
                   data-i18n={`pricingPage.tiers.${index}.audience`}
                 >
-                  {t(`pricingPage.tiers.${index}.audience`)}
+                  {tr(`pricingPage.tiers.${index}.audience`)}
                 </span>
 
                 <div class:list={['my-5 h-px w-full', index === 1 ? 'bg-ink/15' : 'bg-ink/10']}></div>
@@ -162,10 +166,10 @@ const baselineIcons = [Check, Check, Check, ShieldCheck];
                         <Check class="size-3" stroke-width={3} />
                       </span>
                       <span
-                        class:list={['text-xs leading-5', index === 1 ? 'text-ink/75' : 'text-muted']}
+                        class:list={['text-xs leading-5', index === 1 ? 'text-ink/85' : 'text-muted']}
                         data-i18n={`pricingPage.tiers.${index}.features.${featureIndex}`}
                       >
-                        {t(`pricingPage.tiers.${index}.features.${featureIndex}`)}
+                        {tr(`pricingPage.tiers.${index}.features.${featureIndex}`)}
                       </span>
                     </li>
                   ))}
@@ -178,7 +182,7 @@ const baselineIcons = [Check, Check, Check, ShieldCheck];
                     index === 1 ? 'bg-ink text-accent-yellow hover:bg-ink/85' : 'pill-yellow',
                   ]}
                 >
-                  <span data-i18n="common.ctaPrimaryFull">{t('common.ctaPrimaryFull')}</span>
+                  <span data-i18n="common.ctaPrimaryFull">{tr('common.ctaPrimaryFull')}</span>
                   <ArrowLeft class="size-4 transition-transform group-hover:-translate-x-0.5 ltr:rotate-180" />
                 </a>
               </div>
@@ -187,13 +191,13 @@ const baselineIcons = [Check, Check, Check, ShieldCheck];
 
           <div class="reveal mt-8 rounded-[1.75rem] bg-surface p-5 sm:p-6">
             <div class="flex flex-col items-center justify-center gap-3 text-center sm:flex-row sm:flex-wrap sm:gap-x-7 sm:gap-y-2">
-              <span class="eyebrow text-ink" data-i18n="pricing.baseline">{t('pricing.baseline')}</span>
+              <span class="eyebrow text-ink" data-i18n="pricing.baseline">{tr('pricing.baseline')}</span>
               {content.pricing.baselineItems.map((_, index) => {
                 const Icon = baselineIcons[index] ?? Check;
                 return (
                   <span class="inline-flex items-center gap-1.5 text-[11px] font-medium text-muted">
-                    <Icon class="size-3.5 text-accent-orange" />
-                    <span data-i18n={`pricing.baselineItems.${index}`}>{t(`pricing.baselineItems.${index}`)}</span>
+                    <Icon class="size-3.5 text-accent-orange-ink" />
+                    <span data-i18n={`pricing.baselineItems.${index}`}>{tr(`pricing.baselineItems.${index}`)}</span>
                   </span>
                 );
               })}
@@ -201,7 +205,7 @@ const baselineIcons = [Check, Check, Check, ShieldCheck];
           </div>
 
           <p class="reveal mt-5 text-center text-xs text-muted" data-i18n="pricingPage.footnote">
-            {t('pricingPage.footnote')}
+            {tr('pricingPage.footnote')}
           </p>
         </div>
       </div>
@@ -216,17 +220,17 @@ const baselineIcons = [Check, Check, Check, ShieldCheck];
 
         <div class="relative mx-auto max-w-4xl">
           <div class="reveal max-w-2xl">
-            <span class="eyebrow inline-flex items-center gap-2.5 text-ink/55">
+            <span class="eyebrow inline-flex items-center gap-2.5 text-ink-soft">
               <span class="grid size-5 place-items-center rounded-full bg-accent-yellow">
                 <span class="size-1.5 rounded-full bg-ink"></span>
               </span>
-              <span data-i18n="pricingPage.faqEyebrow">{t('pricingPage.faqEyebrow')}</span>
+              <span data-i18n="pricingPage.faqEyebrow">{tr('pricingPage.faqEyebrow')}</span>
             </span>
             <h2 class="display mt-4 text-balance text-[1.9rem] text-ink sm:text-[2.4rem]" data-i18n="pricingPage.faqTitle">
-              {t('pricingPage.faqTitle')}
+              {tr('pricingPage.faqTitle')}
             </h2>
             <p class="mt-4 max-w-xl text-sm leading-7 text-muted" data-i18n="pricingPage.faqSubtitle">
-              {t('pricingPage.faqSubtitle')}
+              {tr('pricingPage.faqSubtitle')}
             </p>
           </div>
 
@@ -238,21 +242,21 @@ const baselineIcons = [Check, Check, Check, ShieldCheck];
                     class="text-sm font-semibold leading-6 text-ink sm:text-base"
                     data-i18n={`faq.items.${index}.q`}
                   >
-                    {t(`faq.items.${index}.q`)}
+                    {tr(`faq.items.${index}.q`)}
                   </span>
                   <span class="grid size-8 shrink-0 place-items-center rounded-full border border-ink/15 text-ink transition group-open:border-transparent group-open:bg-accent-yellow">
                     <Plus class="size-3.5 transition-transform duration-300 group-open:rotate-45" />
                   </span>
                 </summary>
                 <div class="pb-5 pe-12 text-sm leading-7 text-muted" data-i18n={`faq.items.${index}.a`}>
-                  {t(`faq.items.${index}.a`)}
+                  {tr(`faq.items.${index}.a`)}
                 </div>
               </details>
             ))}
           </div>
 
           <a href={routes.trial} class="pill pill-dark group mt-10 px-7 py-4">
-            <span data-i18n="common.ctaPrimary">{t('common.ctaPrimary')}</span>
+            <span data-i18n="common.ctaPrimary">{tr('common.ctaPrimary')}</span>
             <ArrowLeft class="size-4 transition-transform group-hover:-translate-x-1 ltr:rotate-180" />
           </a>
         </div>
@@ -260,5 +264,5 @@ const baselineIcons = [Check, Check, Check, ShieldCheck];
     </section>
   </main>
 
-  <Footer />
+  <Footer lang={lang} />
 </BaseLayout>

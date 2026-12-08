@@ -2,23 +2,25 @@
 import { ArrowLeft, Check, ShieldCheck, Sparkles } from '@lucide/astro';
 import SectionHeading from './SectionHeading.astro';
 import { t } from '../lib/i18n';
+const { lang = 'ar' } = Astro.props as { lang?: 'ar' | 'en' };
+const tr = (key: string, locale: 'ar' | 'en' = lang) => t(key, locale);
 import { content } from '../data/content';
 
 const fmt = (value: number): string => value.toLocaleString('en-US');
-const tiers = content.pricing.tiers;
+const tiers = content.pricingPage.tiers;
 const baselineIcons = [Check, Check, Check, ShieldCheck];
 ---
 
-<section id="pricing" class="relative overflow-hidden py-16 sm:py-20 lg:py-24">
+<section id="pricing" class="cv-auto relative overflow-hidden py-16 sm:py-20 lg:py-24">
   <div aria-hidden="true" class="pointer-events-none absolute -end-24 top-24 size-80 rounded-[45%] bg-accent-yellow/25 blur-3xl"></div>
   <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
     <div class="reveal">
-      <SectionHeading eyebrow="pricing.eyebrow" title="pricing.title" subtitle="pricing.subtitle" />
+      <SectionHeading lang={lang} eyebrow="pricing.eyebrow" title="pricing.title" subtitle="pricing.subtitle" />
     </div>
 
     <div data-pricing class="mt-9 lg:mt-12">
       <div class="reveal flex justify-center">
-        <div class="inline-flex items-center gap-1 rounded-full border border-ink/12 bg-surface p-1 shadow-card" role="group" aria-label="Billing period">
+        <div class="inline-flex items-center gap-1 rounded-full border border-ink/12 bg-surface p-1 shadow-card" role="group" aria-label={tr('common.labels.billingPeriod')}>
           <button
             type="button"
             data-billing="monthly"
@@ -26,7 +28,7 @@ const baselineIcons = [Check, Check, Check, ShieldCheck];
             aria-pressed="true"
             class="pill px-5 py-2.5 text-muted hover:text-ink data-[active=true]:bg-ink data-[active=true]:text-accent-yellow"
           >
-            <span data-i18n="common.monthly">{t('common.monthly')}</span>
+            <span data-i18n="common.monthly">{tr('common.monthly')}</span>
           </button>
           <button
             type="button"
@@ -35,8 +37,8 @@ const baselineIcons = [Check, Check, Check, ShieldCheck];
             aria-pressed="false"
             class="pill gap-2 px-5 py-2.5 text-muted hover:text-ink data-[active=true]:bg-ink data-[active=true]:text-accent-yellow"
           >
-            <span data-i18n="common.yearly">{t('common.yearly')}</span>
-            <span class="nums rounded-full bg-accent-amber px-1.5 py-0.5 text-[9px] font-bold text-ink" data-i18n="common.save20">{t('common.save20')}</span>
+            <span data-i18n="common.yearly">{tr('common.yearly')}</span>
+            <span class="nums rounded-full bg-accent-amber px-1.5 py-0.5 text-[9px] font-bold text-ink" data-i18n="common.save20">{tr('common.save20')}</span>
           </button>
         </div>
       </div>
@@ -55,17 +57,17 @@ const baselineIcons = [Check, Check, Check, ShieldCheck];
             {index === 1 && (
               <span class="eyebrow absolute -top-3 start-6 inline-flex items-center gap-1.5 rounded-full bg-ink px-3 py-1.5 text-[9px] text-accent-yellow shadow-sm">
                 <Sparkles class="size-3" />
-                <span data-i18n="pricing.popular">{t('pricing.popular')}</span>
+                <span data-i18n="pricing.popular">{tr('pricing.popular')}</span>
               </span>
             )}
 
             <div class="flex items-start justify-between gap-2">
               <div>
                 <h3 class="font-display text-xl font-extrabold text-ink">
-                  <span data-i18n={`pricing.tiers.${index}.name`}>{t(`pricing.tiers.${index}.name`)}</span>
+                  <span data-i18n={`pricingPage.tiers.${index}.name`}>{tr(`pricingPage.tiers.${index}.name`)}</span>
                 </h3>
-                <p class:list={['eyebrow mt-1 text-[9px]', index === 1 ? 'text-ink/50' : 'text-ink/35']}>
-                  <span data-i18n={`pricing.tiers.${index}.english`}>{t(`pricing.tiers.${index}.english`)}</span>
+                <p class:list={['eyebrow mt-1 text-[9px]', index === 1 ? 'text-ink/85' : 'text-ink-soft']}>
+                  <span data-i18n={`pricingPage.tiers.${index}.english`}>{tr(`pricingPage.tiers.${index}.english`)}</span>
                 </p>
               </div>
               <span class:list={['grid size-9 place-items-center rounded-xl', index === 1 ? 'bg-ink text-accent-yellow' : 'bg-canvas text-ink']}>
@@ -73,8 +75,8 @@ const baselineIcons = [Check, Check, Check, ShieldCheck];
               </span>
             </div>
 
-            <p class:list={['mt-2 text-xs leading-6', index === 1 ? 'text-ink/65' : 'text-muted']}>
-              <span data-i18n={`pricing.tiers.${index}.tagline`}>{t(`pricing.tiers.${index}.tagline`)}</span>
+            <p class:list={['mt-2 text-xs leading-6', index === 1 ? 'text-ink/85' : 'text-muted']}>
+              <span data-i18n={`pricingPage.tiers.${index}.tagline`}>{tr(`pricingPage.tiers.${index}.tagline`)}</span>
             </p>
 
             <div class="mt-6 flex flex-wrap items-baseline gap-x-2 gap-y-1">
@@ -86,12 +88,12 @@ const baselineIcons = [Check, Check, Check, ShieldCheck];
               >
                 {fmt(tier.priceMonthly)}
               </span>
-              <span class:list={['nums text-xs font-semibold', index === 1 ? 'text-ink/60' : 'text-muted']} data-i18n="common.perMonth">
-                {t('common.perMonth')}
+              <span class:list={['nums text-xs font-semibold', index === 1 ? 'text-ink/85' : 'text-muted']} data-i18n="common.perMonth">
+                {tr('common.perMonth')}
               </span>
             </div>
-            <p class:list={['mt-1 text-[10px]', index === 1 ? 'text-ink/50' : 'text-ink/35']} data-billing-note hidden>
-              <span data-i18n="pricing.billedYearly">{t('pricing.billedYearly')}</span>
+            <p class:list={['mt-1 text-[10px]', index === 1 ? 'text-ink/85' : 'text-ink-soft']} data-billing-note hidden>
+              <span data-i18n="pricing.billedYearly">{tr('pricing.billedYearly')}</span>
             </p>
 
             <div class:list={['my-5 h-px w-full', index === 1 ? 'bg-ink/15' : 'bg-ink/10']}></div>
@@ -102,8 +104,8 @@ const baselineIcons = [Check, Check, Check, ShieldCheck];
                   <span class:list={['mt-0.5 grid size-4.5 shrink-0 place-items-center rounded-full', index === 1 ? 'bg-ink/85 text-accent-amber' : 'bg-accent-rust/15 text-accent-rust']}>
                     <Check class="size-3" stroke-width={3} />
                   </span>
-                  <span class:list={['text-xs leading-5', index === 1 ? 'text-ink/75' : 'text-muted']} data-i18n={`pricing.tiers.${index}.features.${featureIndex}`}>
-                    {t(`pricing.tiers.${index}.features.${featureIndex}`)}
+                  <span class:list={['text-xs leading-5', index === 1 ? 'text-ink/85' : 'text-muted']} data-i18n={`pricingPage.tiers.${index}.features.${featureIndex}`}>
+                    {tr(`pricingPage.tiers.${index}.features.${featureIndex}`)}
                   </span>
                 </li>
               ))}
@@ -117,7 +119,7 @@ const baselineIcons = [Check, Check, Check, ShieldCheck];
                 index === 1 ? 'bg-ink text-accent-yellow hover:bg-ink/85' : 'pill-yellow',
               ]}
             >
-              <span data-i18n="common.ctaPrimaryFull">{t('common.ctaPrimaryFull')}</span>
+              <span data-i18n="common.ctaPrimaryFull">{tr('common.ctaPrimaryFull')}</span>
               <ArrowLeft class="size-4 transition-transform group-hover:-translate-x-0.5 ltr:rotate-180" />
             </button>
           </div>
@@ -126,13 +128,13 @@ const baselineIcons = [Check, Check, Check, ShieldCheck];
 
       <div class="reveal mt-6 rounded-[1.75rem] bg-surface p-5 sm:p-6">
         <div class="flex flex-col items-center justify-center gap-3 text-center sm:flex-row sm:flex-wrap sm:gap-x-7 sm:gap-y-2">
-          <span class="eyebrow text-ink" data-i18n="pricing.baseline">{t('pricing.baseline')}</span>
+          <span class="eyebrow text-ink" data-i18n="pricing.baseline">{tr('pricing.baseline')}</span>
           {content.pricing.baselineItems.map((_, index) => {
             const Icon = baselineIcons[index];
             return (
               <span class="inline-flex items-center gap-1.5 text-[11px] font-medium text-muted">
-                <Icon class="size-3.5 text-accent-orange" />
-                <span data-i18n={`pricing.baselineItems.${index}`}>{t(`pricing.baselineItems.${index}`)}</span>
+                <Icon class="size-3.5 text-accent-orange-ink" />
+                <span data-i18n={`pricing.baselineItems.${index}`}>{tr(`pricing.baselineItems.${index}`)}</span>
               </span>
             );
           })}

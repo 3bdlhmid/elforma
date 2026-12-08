@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# Astro emits sitemap-index.xml at the project base path.
+Sitemap: https://3bdelhamed.github.io/elforma/sitemap-index.xml

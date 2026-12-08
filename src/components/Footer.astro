@@ -2,17 +2,42 @@
 import Logo from './Logo.astro';
 import OrganicStrokes from './OrganicStrokes.astro';
 import { t } from '../lib/i18n';
-import { routes } from '../lib/routes';
+import { routesFor } from '../lib/routes';
 import { content } from '../data/content';
 
-const columns = [
+const { lang = 'ar' } = Astro.props as { lang?: 'ar' | 'en' };
+const tr = (key: string, locale: 'ar' | 'en' = lang) => t(key, locale);
+
+const routes = routesFor(lang);
+
+/**
+ * Only ship links that resolve. Legal pages and social profiles do not exist
+ * yet, so those entries stay as plain text instead of dead `#` anchors.
+ */
+type FooterItem = { label: string; href: string | null };
+
+const platformLinks = [routes.features, routes.how, routes.pricing, routes.faq];
+const companyLinks: (string | null)[] = [routes.home, null, null, 'mailto:hello@elforma.io'];
+
+const columns: { title: string; items: FooterItem[] }[] = [
   {
     title: 'footer.platformTitle',
-    items: content.footer.platform,
-    hrefs: [routes.features, routes.how, routes.pricing, routes.faq],
+    items: content.footer.platform.map((item, index) => ({
+      label: item[lang],
+      href: platformLinks[index] ?? null,
+    })),
   },
-  { title: 'footer.companyTitle', items: content.footer.company, hrefs: ['#', '#', '#', '#'] },
-  { title: 'footer.legalTitle', items: content.footer.legal, hrefs: ['#', '#', '#', '#'] },
+  {
+    title: 'footer.companyTitle',
+    items: content.footer.company.map((item, index) => ({
+      label: item[lang],
+      href: companyLinks[index] ?? null,
+    })),
+  },
+  {
+    title: 'footer.legalTitle',
+    items: content.footer.legal.map((item) => ({ label: item[lang], href: null })),
+  },
 ];
 
 const socials = [
@@ -31,37 +56,42 @@ const socials = [
   <div class="relative mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 lg:py-16">
     <div class="grid gap-10 md:grid-cols-2 lg:grid-cols-[1.7fr_1fr_1fr_1fr] lg:gap-8">
       <div>
-        <Logo />
+        <Logo lang={lang} />
         <p class="mt-5 max-w-xs text-sm leading-6 text-muted">
-          <span data-i18n="footer.summary">{t('footer.summary')}</span>
+          <span>{tr('footer.summary')}</span>
         </p>
 
-        <div class="mt-5 flex items-center gap-2">
+        <ul class="mt-5 flex items-center gap-2" aria-label={tr('footer.socialLabel')}>
           {socials.map((social) => (
-            <a
-              href={routes.home}
-              aria-label={social.label}
-              class="grid size-9 place-items-center rounded-full border border-ink/15 text-[10px] font-bold text-ink/60 transition hover:-translate-y-0.5 hover:border-transparent hover:bg-ink hover:text-accent-yellow"
+            <li
+              class="grid size-9 place-items-center rounded-full border border-ink/15 text-[10px] font-bold text-ink-soft"
+              title={social.label}
             >
               {social.short}
-            </a>
+            </li>
           ))}
-        </div>
+        </ul>
 
-        <p class="nums mt-5 text-xs font-semibold text-ink" dir="ltr">hello@elforma.io</p>
+        <a href="mailto:hello@elforma.io" class="nums mt-5 inline-block text-xs font-semibold text-ink hover:text-accent-orange-ink" dir="ltr">
+          hello@elforma.io
+        </a>
       </div>
 
       {columns.map((column) => (
         <div>
-          <h4 class="eyebrow text-[10px] text-ink/45">
-            <span data-i18n={column.title}>{t(column.title)}</span>
+          <h4 class="eyebrow text-[10px] text-ink-soft">
+            <span>{tr(column.title)}</span>
           </h4>
           <ul class="mt-4 space-y-2.5">
-            {column.items.map((_, index) => (
+            {column.items.map((item) => (
               <li>
-                <a href={column.hrefs[index]} class="text-sm text-muted transition hover:text-accent-orange">
-                  <span data-i18n={`${column.title.replace('Title', '')}.${index}`}>{t(`${column.title.replace('Title', '')}.${index}`)}</span>
-                </a>
+                {item.href ? (
+                  <a href={item.href} class="text-sm text-muted transition hover:text-accent-orange-ink">
+                    {item.label}
+                  </a>
+                ) : (
+                  <span class="text-sm text-muted">{item.label}</span>
+                )}
               </li>
             ))}
           </ul>
@@ -70,10 +100,10 @@ const socials = [
     </div>
 
     <div class="mt-12 flex flex-col items-center justify-between gap-3 border-t border-ink/10 pt-6 sm:flex-row">
-      <p class="text-xs text-muted" data-i18n="footer.copyright">{t('footer.copyright')}</p>
+      <p class="text-xs text-muted">{tr('footer.copyright')}</p>
       <p class="flex items-center gap-2 text-xs text-muted">
         <span class="size-1.5 rounded-full bg-accent-rust"></span>
-        <span data-i18n="footer.made">{t('footer.made')}</span>
+        <span>{tr('footer.made')}</span>
       </p>
     </div>
   </div>

@@ -1,29 +1,32 @@
 ---
-import { basePath, routes } from '../lib/routes';
+import { basePath, routesFor } from '../lib/routes';
 
 interface Props {
   class?: string;
   compact?: boolean;
   href?: string;
+  lang?: 'ar' | 'en';
 }
 
-const { class: className = '', compact = false, href = routes.home } = Astro.props;
+const { class: className = '', compact = false, href, lang = 'ar' } = Astro.props;
+const homeHref = href ?? routesFor(lang).home;
 const logoSrc = `${basePath}logo.svg`;
 ---
 
-<a href={href} class:list={['group inline-flex items-center gap-2.5', className]} aria-label="Elforma">
+<a href={homeHref} class:list={['group inline-flex items-center gap-2.5', className]} aria-label="Elforma">
   <img
     src={logoSrc}
     alt=""
     width="28"
     height="36"
+    loading="eager"
     decoding="async"
     class="h-9 w-auto shrink-0 transition-transform duration-300 group-hover:-rotate-6"
     aria-hidden="true"
   />
   <span class="flex flex-col leading-none">
     <span class="font-display text-[1.3rem] font-extrabold tracking-[-0.05em] text-ink">
-      elforma<span class="text-accent-orange">.</span>
+      elforma<span class="text-accent-orange-ink">.</span>
     </span>
     {!compact && (
       <span class="mt-1 text-[9px] font-semibold tracking-[0.28em] text-muted">الفورمة</span>
